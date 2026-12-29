@@ -677,7 +677,7 @@ O `AGI-Alpha-Agent-v0` foi excluído pelos critérios, então a versão "sem AGI
 
 ## 10. Comparação com o piloto
 
-As duas colunas usam a adoção no instante do commit (o artigo do piloto usa a meia-noite; ver seção 3).
+"Piloto recalculado" usa as regras atuais (adoção no instante do commit); o artigo contou a adoção à meia-noite UTC (seção 3). O artigo publicou QP2 e QP4 só com testes.
 
 **QP1: avisos por KLOC, 12 a 15 meses contra o mês −1**
 
@@ -693,43 +693,51 @@ As duas colunas usam a adoção no instante do commit (o artigo do piloto usa a 
 
 No piloto, sem os testes o sinal se inverte em 3 de 5 projetos (numbagg 1%, DDNS 92%, PyAirbyte 11%). No estudo, a mediana continua negativa sem os testes.
 
-**QP2: arquivos existentes no mês −1**
+**QP2: proveniência**
 
-| Testes | Medida | Piloto (5) | Estudo (54) |
-|---|---|---|---|
-| com | avisos/KLOC agregado, agente (A) (KLOC adicionada) | 8,1 (8,36) | 10,2 (564,27) |
-| com | avisos/KLOC agregado, só humanos (H) (KLOC adicionada) | 0,6 (1,75) | 10,1 (398,82) |
-| com | projetos com A acima de H | 3 de 4 | 31 de 51 |
-| com | mediana da diferença A − H | 11,1 | 3,2 |
-| sem | avisos/KLOC agregado, agente (A) (KLOC adicionada) | 8,6 (7,48) | 13,4 (353,28) |
-| sem | avisos/KLOC agregado, só humanos (H) (KLOC adicionada) | 0,6 (1,74) | 13,3 (256,78) |
-| sem | projetos com A acima de H | 3 de 4 | 29 de 51 |
-| sem | mediana da diferença A − H | 13,9 | 2,7 |
+| Testes | Medida | Publicado no artigo (5) | Piloto recalculado (5) | Estudo (54) |
+|---|---|---|---|---|
+| com | total: avisos/KLOC, existentes, agente (A) (KLOC) | 8,1 (8,36) | 8,1 (8,36) | 10,2 (564,27) |
+| com | total: avisos/KLOC, existentes, só humanos (H) (KLOC) | 0,6 (1,75) | 0,6 (1,75) | 10,1 (398,82) |
+| com | total: avisos/KLOC, novos, criados por agente (KLOC) | 5 (39,38) | 5 (40,57) | 7,9 (684,91) |
+| com | total: avisos/KLOC, novos, criados por humanos (KLOC) | 13,1 (42,96) | 13,4 (41,76) | 9,7 (6.367,07) |
+| com | por projeto: quantos têm A acima de H | 3 de 4 | 3 de 4 | 31 de 51 |
+| com | por projeto: mediana das diferenças A − H | não publicada | 11,1 | 3,2 |
+| sem | total: avisos/KLOC, existentes, agente (A) (KLOC) | — | 8,6 (7,48) | 13,4 (353,28) |
+| sem | total: avisos/KLOC, existentes, só humanos (H) (KLOC) | — | 0,6 (1,74) | 13,3 (256,78) |
+| sem | total: avisos/KLOC, novos, criados por agente (KLOC) | — | 5,9 (18,30) | 12 (326,76) |
+| sem | total: avisos/KLOC, novos, criados por humanos (KLOC) | — | 20,7 (16,23) | 14,8 (3.362,70) |
+| sem | por projeto: quantos têm A acima de H | — | 3 de 4 | 29 de 51 |
+| sem | por projeto: mediana das diferenças A − H | — | 13,9 | 2,7 |
 
-**QP4: persistência (identidade por texto, agregado)**
+O artigo comparava **totais** (soma dos avisos sobre a soma das KLOC de todos os projetos). A "mediana das diferenças por projeto" é outra conta, que dá o mesmo peso a cada projeto, e não foi publicada. Entre o publicado e o recalculado, os arquivos existentes dão as mesmas taxas; mudam a contagem de arquivos e, nos novos criados por humanos, a taxa, porque a adoção no instante do commit reclassifica arquivos do dia da adoção.
 
-| Testes | Medida | Piloto (5) | Estudo (54) |
-|---|---|---|---|
-| com | avisos rastreados, agente | 324 | 8.929 |
-| com | avisos rastreados, humano | 235 | 12.034 |
-| com | ainda presentes (%), agente | 74,4 | 77,1 |
-| com | ainda presentes (%), humano | 80,9 | 73,3 |
-| com | S(90), agente | 0,78 | 0,81 |
-| com | S(90), humano | 0,81 | 0,80 |
-| com | S(365), agente | 0,74 | 0,67 |
-| com | S(365), humano | 0,77 | 0,63 |
-| com | remoções feitas por agente (%), agente | 63,9 | 25,5 |
-| com | remoções feitas por agente (%), humano | 31,1 | 18,2 |
-| sem | avisos rastreados, agente | 188 | 6.054 |
-| sem | avisos rastreados, humano | 172 | 8.729 |
-| sem | ainda presentes (%), agente | 75,5 | 73,9 |
-| sem | ainda presentes (%), humano | 77,9 | 74,2 |
-| sem | S(90), agente | 0,80 | 0,80 |
-| sem | S(90), humano | 0,78 | 0,81 |
-| sem | S(365), agente | 0,75 | 0,62 |
-| sem | S(365), humano | 0,71 | 0,64 |
-| sem | remoções feitas por agente (%), agente | 69,6 | 25,2 |
-| sem | remoções feitas por agente (%), humano | 18,4 | 17,1 |
+**QP4: persistência (identidade por texto, total)**
+
+| Testes | Medida | Publicado no artigo (5) | Piloto recalculado (5) | Estudo (54) |
+|---|---|---|---|---|
+| com | avisos rastreados, agente | 324 | 324 | 8.929 |
+| com | avisos rastreados, humano | 235 | 235 | 12.034 |
+| com | ainda presentes (%), agente | 74 | 74,4 | 77,1 |
+| com | ainda presentes (%), humano | 81 | 80,9 | 73,3 |
+| com | S(90), agente | 0,78 | 0,78 | 0,81 |
+| com | S(90), humano | 0,81 | 0,81 | 0,80 |
+| com | S(365), agente | 0,74 | 0,74 | 0,67 |
+| com | S(365), humano | 0,77 | 0,77 | 0,63 |
+| com | remoções feitas por agente (%), agente | 64 | 63,9 | 25,5 |
+| com | remoções feitas por agente (%), humano | 31 | 31,1 | 18,2 |
+| sem | avisos rastreados, agente | — | 188 | 6.054 |
+| sem | avisos rastreados, humano | — | 172 | 8.729 |
+| sem | ainda presentes (%), agente | — | 75,5 | 73,9 |
+| sem | ainda presentes (%), humano | — | 77,9 | 74,2 |
+| sem | S(90), agente | — | 0,80 | 0,80 |
+| sem | S(90), humano | — | 0,78 | 0,81 |
+| sem | S(365), agente | — | 0,75 | 0,62 |
+| sem | S(365), humano | — | 0,71 | 0,64 |
+| sem | remoções feitas por agente (%), agente | — | 69,6 | 25,2 |
+| sem | remoções feitas por agente (%), humano | — | 18,4 | 17,1 |
+
+Na QP4, a regra de adoção não altera os números do piloto: publicado e recalculado coincidem (o publicado está arredondado).
 
 O agregado é dominado pelos projetos com mais avisos; a mediana entre projetos está na seção 8.
 
@@ -741,7 +749,7 @@ O agregado é dominado pelos projetos com mais avisos; a mediana entre projetos 
 | remocoes | 5.258 | 196 |
 | commits_humanos_opcional | 93.043 | 60 |
 
-Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é opcional. Depois de preencher `correto`, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.
+Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é opcional. As definições estão em `validacao/LEIA-ME.md`. Depois de preencher, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.
 
 `segundo_avaliador.csv` tem 25 atribuições e 25 remoções sorteadas (semente 42) das duas amostras, sem as respostas do primeiro avaliador. O `--calcular` reporta a concordância e o kappa de Cohen nos itens julgados pelos dois.
 

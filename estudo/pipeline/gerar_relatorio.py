@@ -1,7 +1,7 @@
 """Monta out_completo/relatorio.md. Todo número vem de um CSV gerado pelo pipeline."""
 import pandas as pd
 
-from comum import OUT
+from comum import ESTUDO, OUT
 
 INF = OUT / 'analises' / 'inferencia'
 DESC = OUT / 'analises' / 'descritivas'
@@ -369,40 +369,64 @@ def piloto():
     pil_alta = ler(PIL / 'sem_testes' / 'qp1_por_projeto.csv')
     pil_alta = pil_alta[(pil_alta.metrica == 'Avisos por KLOC') & (pil_alta.faixa == '12 a 15') & (pil_alta.var_pct > 0)]
 
-    # QP2: arquivos existentes
+    # QP2 e QP4: publicado no artigo (saídas originais do piloto), piloto recalculado e estudo
+    A, H = 'Pós: existentes, tocados por agente (A)', 'Pós: existentes, só humanos (H)'
+    pub2 = ler(ESTUDO / 'out' / 'qp2_taxas.csv').set_index('grupo')
+    pub2p = ler(ESTUDO / 'out' / 'qp2_por_projeto.csv', ).set_index('Unnamed: 0')
+    pub_par = (pub2p.loc[A] - pub2p.loc[H]).dropna()
+
+    def taxa_kloc(x):
+        return f'{fmt(x["avisos novos por KLOC"])} ({fmt(x["KLOC adicionada"], 2)})'
     q2 = []
     for t in ['com', 'sem']:
         por, agr = {}, {}
         for nome, d in [('p', PIL), ('e', DESC)]:
-            a = ler(d / f'{t}_testes' / 'qp2_agregado.csv').set_index('grupo')
-            agr[nome] = a
-            x = ler(d / f'{t}_testes' / 'qp2_por_projeto.csv').pivot(index='projeto', columns='grupo', values='avisos_por_kloc')
-            por[nome] = (x['Pós: existentes, tocados por agente (A)'] - x['Pós: existentes, só humanos (H)']).dropna()
-        for grupo, rot in [('Pós: existentes, tocados por agente (A)', 'agente (A)'),
-                           ('Pós: existentes, só humanos (H)', 'só humanos (H)')]:
-            q2.append([t, f'avisos/KLOC agregado, {rot} (KLOC adicionada)'] +
-                      [f'{fmt(agr[k].loc[grupo, "avisos novos por KLOC"])} ({fmt(agr[k].loc[grupo, "KLOC adicionada"], 2)})'
-                       for k in 'pe'])
-        q2.append([t, 'projetos com A acima de H'] + [f'{fmt((por[k] > 0).sum())} de {fmt(len(por[k]))}' for k in 'pe'])
-        q2.append([t, 'mediana da diferença A − H'] + [fmt(por[k].median()) for k in 'pe'])
+            agr[nome] = ler(d / f'{t}_testes' / 'qp2_agregado.csv').set_index('grupo')
+            x = ler(d / f'{t}_testes' / 'qp2_por_projeto.csv').pivot(index='projeto', columns='grupo',
+                                                                    values='avisos_por_kloc')
+            por[nome] = (x[A] - x[H]).dropna()
+        pub = t == 'com'                                       # o artigo só publicou QP2 com testes
+        for grupo, rot in [(A, 'existentes, agente (A)'), (H, 'existentes, só humanos (H)'),
+                           ('Pós: novos, criados por agente', 'novos, criados por agente'),
+                           ('Pós: novos, criados por humanos', 'novos, criados por humanos')]:
+            q2.append([t, f'total: avisos/KLOC, {rot} (KLOC)', taxa_kloc(pub2.loc[grupo]) if pub else '—']
+                      + [taxa_kloc(agr[k].loc[grupo]) for k in 'pe'])
+        q2.append([t, 'por projeto: quantos têm A acima de H',
+                   f'{fmt((pub_par > 0).sum())} de {fmt(len(pub_par))}' if pub else '—']
+                  + [f'{fmt((por[k] > 0).sum())} de {fmt(len(por[k]))}' for k in 'pe'])
+        q2.append([t, 'por projeto: mediana das diferenças A − H', 'não publicada' if pub else '—']
+                  + [fmt(por[k].median()) for k in 'pe'])
 
-    # QP4
+    pub4 = ler(ESTUDO / 'out' / 'qp4_resumo.csv').set_index('grupo')
+    nomes4 = dict(agente='Introduzidos por agentes', humano='Introduzidos por humanos')
     q4 = []
     for t in ['com', 'sem']:
         a, b = (ler(d / f'{t}_testes' / 'qp4_agregado.csv').set_index('grupo') for d in [PIL, DESC])
-        for col, rot, casas in [('avisos', 'avisos rastreados', 0), ('pct_presentes', 'ainda presentes (%)', 1),
-                                ('s90', 'S(90)', 2), ('s365', 'S(365)', 2),
-                                ('pct_removidos_por_agente', 'remoções feitas por agente (%)', 1)]:
+        for col, col_pub, rot, casas in [
+                ('avisos', 'avisos', 'avisos rastreados', 0), ('pct_presentes', 'ainda presentes', 'ainda presentes (%)', 1),
+                ('s90', 'S(90 dias)', 'S(90)', 2), ('s365', 'S(365 dias)', 'S(365)', 2),
+                ('pct_removidos_por_agente', '% removidos por agente', 'remoções feitas por agente (%)', 1)]:
             for g in ['agente', 'humano']:
-                q4.append([t, f'{rot}, {g}', fmt(a.loc[g, col], casas), fmt(b.loc[g, col], casas)])
+                v = pub4.loc[nomes4[g], col_pub]
+                v = float(v.rstrip('%')) if isinstance(v, str) else v
+                q4.append([t, f'{rot}, {g}', fmt(v, 0 if col.startswith('pct') else casas) if t == 'com' else '—',
+                           fmt(a.loc[g, col], casas), fmt(b.loc[g, col], casas)])
+    cab3 = ['Testes', 'Medida', 'Publicado no artigo (5)', 'Piloto recalculado (5)', f'Estudo ({fmt(n)})']
     return '\n\n'.join([
-        'As duas colunas usam a adoção no instante do commit (o artigo do piloto usa a meia-noite; ver seção 3).',
+        '"Piloto recalculado" usa as regras atuais (adoção no instante do commit); o artigo contou a adoção à '
+        'meia-noite UTC (seção 3). O artigo publicou QP2 e QP4 só com testes.',
         '**QP1: avisos por KLOC, 12 a 15 meses contra o mês −1**', tabela(cab, q1),
         f'No piloto, sem os testes o sinal se inverte em {fmt(len(pil_alta))} de 5 projetos (' +
         ', '.join(f'{r.projeto.split("/")[1]} {fmt(r.var_pct, 0)}%' for r in pil_alta.itertuples()) +
         '). No estudo, a mediana continua negativa sem os testes.',
-        '**QP2: arquivos existentes no mês −1**', tabela(cab, q2),
-        '**QP4: persistência (identidade por texto, agregado)**', tabela(cab, q4),
+        '**QP2: proveniência**', tabela(cab3, q2),
+        'O artigo comparava **totais** (soma dos avisos sobre a soma das KLOC de todos os projetos). A "mediana das '
+        'diferenças por projeto" é outra conta, que dá o mesmo peso a cada projeto, e não foi publicada. Entre o '
+        'publicado e o recalculado, os arquivos existentes dão as mesmas taxas; mudam a contagem de arquivos e, nos '
+        'novos criados por humanos, a taxa, porque a adoção no instante do commit reclassifica arquivos do dia da adoção.',
+        '**QP4: persistência (identidade por texto, total)**', tabela(cab3, q4),
+        'Na QP4, a regra de adoção não altera os números do piloto: publicado e recalculado coincidem (o publicado está '
+        'arredondado).',
         'O agregado é dominado pelos projetos com mais avisos; a mediana entre projetos está na seção 8.'])
 
 
@@ -411,19 +435,20 @@ def validacao():
     precisao = OUT / 'validacao' / 'precisao.csv'
     texto = ('A precisão ainda **não foi medida**: as planilhas estão em `validacao/` para julgamento manual.'
              if not precisao.exists() else tabela(
-                 ['Avaliador', 'Amostra', 'Julgados', 'Precisão', 'IC95%'],
-                 [[fmt(r.avaliador), r.amostra, fmt(r.julgados), fmt(r.precisao, 3), ic(r.ic_inf, r.ic_sup, 3)]
+                 ['Avaliador', 'Amostra', 'Pergunta', 'Recorte', 'Julgados', 'Precisão', 'IC95%'],
+                 [[fmt(r.avaliador), r.amostra, r.pergunta, r.recorte, fmt(r.julgados), fmt(r.precisao, 3),
+                   ic(r.ic_inf, r.ic_sup, 3)]
                   for r in ler(precisao).itertuples()]))
     return '\n\n'.join([
         tabela(['Amostra', 'População', 'Sorteados'], [[r.amostra, fmt(r.populacao), fmt(r.sorteados)] for r in p.itertuples()]),
         'Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é '
-        'opcional. Depois de preencher `correto`, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.',
+        'opcional. As definições estão em `validacao/LEIA-ME.md`. Depois de preencher, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.',
         '`segundo_avaliador.csv` tem 25 atribuições e 25 remoções sorteadas (semente 42) das duas amostras, sem as '
         'respostas do primeiro avaliador. O `--calcular` reporta a concordância e o kappa de Cohen nos itens julgados '
         'pelos dois.',
         texto] + ([] if not (OUT / 'validacao' / 'kappa.csv').exists() else [tabela(
-            ['Amostra', 'Itens', 'Concordância', 'Kappa'],
-            [[r.amostra, fmt(r.itens_dos_dois), fmt(r.concordancia, 3), fmt(r.kappa, 3)]
+            ['Amostra', 'Pergunta', 'Itens', 'Concordância', 'Kappa'],
+            [[r.amostra, r.pergunta, fmt(r.itens_dos_dois), fmt(r.concordancia, 3), fmt(r.kappa, 3)]
              for r in ler(OUT / 'validacao' / 'kappa.csv').itertuples()])]))
 
 
