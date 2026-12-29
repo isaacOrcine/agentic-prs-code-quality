@@ -2,6 +2,10 @@
 suppressMessages(library(did))
 a <- commandArgs(trailingOnly = TRUE)
 d <- read.csv(a[1]); saida <- a[2]
+# "variavel": período de referência variável (padrão do did), como sensibilidade
+variavel <- length(a) > 2 && a[3] == "variavel"
+base <- if (variavel) "varying" else "universal"
+sufixo <- if (variavel) "_variavel" else ""
 desfechos <- setdiff(names(d), c("id", "repo", "g", "t"))
 din <- list(); geral <- list()
 for (y in desfechos) {
@@ -10,7 +14,7 @@ for (y in desfechos) {
   x <- x[x$id %in% completos, ]
   set.seed(42)
   m <- att_gt(yname = y, tname = "t", idname = "id", gname = "g", data = x, control_group = "notyettreated",
-              base_period = "universal", bstrap = TRUE, biters = 1000, cband = TRUE, clustervars = "id")
+              base_period = base, bstrap = TRUE, biters = 1000, cband = TRUE, clustervars = "id")
   e <- aggte(m, type = "dynamic", na.rm = TRUE)
   g <- aggte(m, type = "group", na.rm = TRUE)
   trat <- unique(x[, c("id", "g")])
@@ -22,8 +26,8 @@ for (y in desfechos) {
   geral[[y]] <- data.frame(desfecho = y, att = g$overall.att, se = g$overall.se, projetos = length(completos),
                            media_antes = mean(x[[y]][x$t == x$g - 1]))
 }
-write.csv(do.call(rbind, din), file.path(saida, "cs_dinamico.csv"), row.names = FALSE)
-write.csv(do.call(rbind, geral), file.path(saida, "cs_geral.csv"), row.names = FALSE)
+write.csv(do.call(rbind, din), file.path(saida, paste0("cs_dinamico", sufixo, ".csv")), row.names = FALSE)
+write.csv(do.call(rbind, geral), file.path(saida, paste0("cs_geral", sufixo, ".csv")), row.names = FALSE)
 
 # Diagnóstico: influência de cada projeto (tira um de cada vez), sem bootstrap.
 if (length(a) > 2 && a[3] == "influencia") {

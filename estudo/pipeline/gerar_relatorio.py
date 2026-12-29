@@ -19,7 +19,8 @@ def fmt(v, casas=1):
         return '—'
     if isinstance(v, bool):
         return 'sim' if v else 'não'
-    if float(v).is_integer() and casas <= 1:
+    v = round(float(v), casas) + 0.0          # evita "-0,0"
+    if v.is_integer() and casas <= 1:
         return f'{int(v):,}'.replace(',', '.')
     return f'{v:,.{casas}f}'.replace(',', '§').replace('.', ',').replace('§', '.')
 
@@ -158,10 +159,47 @@ def qp1(t):
         tabela(['Desfecho', 'Média no mês −1', 'ATT geral', 'Erro-padrão', 'ATT ± 1,96 EP'],
                [[r.desfecho, fmt(r.media_antes, 2), fmt(r.att, 3), fmt(r.se, 3),
                  ic(r.att - 1.96 * r.se, r.att + 1.96 * r.se, 3)] for r in g.itertuples()]),
-        'Avisos por KLOC, por mês relativo (banda simultânea):',
+        'Avisos por KLOC, por mês relativo (banda simultânea; **só os meses 0 e 1 têm base**, ver abaixo):',
         tabela(['Mês', 'ATT', 'Banda 95%', 'Tratados'],
                [[fmt(r.e), fmt(r.att, 2), ic(r.att - r.critico * r.se, r.att + r.critico * r.se, 2), fmt(r.tratados)]
                 for r in din.itertuples()])])
+
+
+def base_cs():
+    """Unidade, base e suporte do efeito de Callaway e Sant'Anna."""
+    linhas = []
+    for t in ['com', 'sem']:
+        d = INF / f'base_{t}_testes'
+        p, g, v = ler(d / 'cs_painel.csv'), ler(d / 'cs_geral.csv'), ler(d / 'cs_geral_variavel.csv')
+        trat = p[(p.g < p.g.max()) & (p.t == p.g - 1)]
+        for x, y in zip(g.itertuples(), v.itertuples()):
+            media = trat[x.desfecho].mean()
+            linhas.append([t, x.desfecho, fmt(trat.repo.nunique()), fmt(media, 2), fmt(trat[x.desfecho].median(), 2),
+                           f'{fmt(x.att, 3)} (EP {fmt(x.se, 3)})', f'{fmt(100 * x.att / media)}%',
+                           f'{fmt(y.att, 3)} (EP {fmt(y.se, 3)})'])
+    d = INF / 'base_com_testes'
+    a, b = (ler(d / f'{n}.csv') for n in ['cs_dinamico', 'cs_dinamico_variavel'])
+    a, b = (x[x.desfecho == 'avisos_kloc'] for x in (a, b))
+    h = ler(OUT / 'horizonte_cs.csv').set_index('meses_apos_adocao').projetos_tratados
+    cel = lambda r: f'{fmt(r.att, 2)} {ic(r.att - r.critico * r.se, r.att + r.critico * r.se, 2)}'
+    geral = ler(d / 'cs_geral.csv').set_index('desfecho').loc['avisos_kloc']
+    media = ler(d / 'cs_painel.csv')
+    media = media[(media.g < media.g.max()) & (media.t == media.g - 1)].avisos_kloc.mean()
+    return '\n\n'.join([
+        '### Unidade e base do efeito',
+        f'O ATT está na **unidade do desfecho**: {fmt(geral.att, 2)} em avisos por KLOC quer dizer {fmt(geral.att, 2)} '
+        f'avisos a mais por mil linhas do que se esperaria sem a adoção (a estimativa não se distingue de zero). A base é a **média dos tratados no mês −1** '
+        f'({fmt(media, 2)} avisos por KLOC, com testes); a razão entre os dois é a coluna "Relativo". Tratados são os '
+        'projetos das coortes anteriores à última, que só serve de controle.',
+        tabela(['Testes', 'Desfecho', 'Tratados', 'Média no mês −1', 'Mediana no mês −1', 'ATT (referência fixa)',
+                'Relativo', 'ATT (referência variável)'], linhas),
+        f'**Só os meses 0 e 1 têm base.** Há {fmt(h[0])} projetos tratados no mês 0 e {fmt(h[1])} no mês 1; no mês 2 '
+        f'caem para {fmt(h[2])} e no último resta {fmt(h.iloc[-1])}. Os meses 2 em diante não sustentam conclusão.',
+        '**Período de referência variável** (o padrão do `did`). Depois da adoção os dois períodos de referência usam o '
+        'mês −1 de cada coorte, então o ATT é o mesmo por construção; o que muda é a leitura antes da adoção, em que '
+        'cada mês é comparado com o anterior. Só os erros-padrão e as bandas variam um pouco. Avisos por KLOC, com testes:',
+        tabela(['Mês', 'Referência fixa (ATT e banda)', 'Referência variável (ATT e banda)', 'Tratados'],
+               [[fmt(x.e), cel(x), cel(y), fmt(x.tratados)] for x, y in zip(a.itertuples(), b.itertuples())])])
 
 
 def influencia():
@@ -305,20 +343,67 @@ def sensibilidades():
 
 
 def piloto():
-    linhas = []
-    a, b = (ler(d / 'com_testes' / 'qp1_mediana.csv') for d in [PIL, DESC])
-    for x, y in zip(a.itertuples(), b.itertuples()):
-        linhas.append([f'QP1 {x.metrica}, {x.faixa} (%)', fmt(x.mediana), fmt(y.mediana)])
-    a, b = (ler(d / 'com_testes' / 'qp2_agregado.csv') for d in [PIL, DESC])
-    for (_, x), (_, y) in zip(a.iterrows(), b.iterrows()):
-        linhas.append([f'QP2 {x.grupo}: avisos/KLOC', fmt(x['avisos novos por KLOC']), fmt(y['avisos novos por KLOC'])])
-    a, b = (ler(d / 'com_testes' / 'qp4_agregado.csv') for d in [PIL, DESC])
-    for (_, x), (_, y) in zip(a.iterrows(), b.iterrows()):
-        for col, rot, casas in [('pct_presentes', 'presentes (%)', 1), ('s90', 'S(90)', 2), ('s365', 'S(365)', 2)]:
-            linhas.append([f'QP4 {x.grupo}: {rot}', fmt(x[col], casas), fmt(y[col], casas)])
     n = ler(OUT / 'situacao.csv').situacao.eq('incluído').sum()
-    return 'Com testes e adoção no instante do commit nas duas colunas.\n\n' + tabela(
-        ['Medida', 'Piloto (5)', f'Estudo ({fmt(n)})'], linhas)
+    cab = ['Testes', 'Medida', 'Piloto (5)', f'Estudo ({fmt(n)})']
+
+    # QP1: avisos por KLOC na faixa 12 a 15
+    q1 = []
+    for t in ['com', 'sem']:
+        vals = {}
+        for nome, d in [('p', PIL), ('e', DESC)]:
+            x = ler(d / f'{t}_testes' / 'qp1_por_projeto.csv')
+            vals[nome] = x[(x.metrica == 'Avisos por KLOC') & (x.faixa == '12 a 15')].set_index('projeto').var_pct.dropna()
+        p, e = vals['p'], vals['e']
+        q1 += [[t, 'variação mediana (%)', fmt(p.median()), fmt(e.median())],
+               [t, 'projetos em queda', f'{fmt((p < 0).sum())} de {fmt(len(p))}', f'{fmt((e < 0).sum())} de {fmt(len(e))}'],
+               [t, 'projetos em alta', f'{fmt((p > 0).sum())} de {fmt(len(p))}', f'{fmt((e > 0).sum())} de {fmt(len(e))}']]
+
+    def muda(d):
+        v = []
+        for t in ['com', 'sem']:
+            x = ler(d / f'{t}_testes' / 'qp1_por_projeto.csv')
+            v.append(x[(x.metrica == 'Avisos por KLOC') & (x.faixa == '12 a 15')].set_index('projeto').var_pct)
+        par = pd.concat(v, axis=1).dropna()
+        return f'{fmt(((par.iloc[:, 0] < 0) != (par.iloc[:, 1] < 0)).sum())} de {fmt(len(par))}'
+    q1.append(['com → sem', 'projetos cujo sinal muda ao tirar os testes', muda(PIL), muda(DESC)])
+    pil_alta = ler(PIL / 'sem_testes' / 'qp1_por_projeto.csv')
+    pil_alta = pil_alta[(pil_alta.metrica == 'Avisos por KLOC') & (pil_alta.faixa == '12 a 15') & (pil_alta.var_pct > 0)]
+
+    # QP2: arquivos existentes
+    q2 = []
+    for t in ['com', 'sem']:
+        por, agr = {}, {}
+        for nome, d in [('p', PIL), ('e', DESC)]:
+            a = ler(d / f'{t}_testes' / 'qp2_agregado.csv').set_index('grupo')
+            agr[nome] = a
+            x = ler(d / f'{t}_testes' / 'qp2_por_projeto.csv').pivot(index='projeto', columns='grupo', values='avisos_por_kloc')
+            por[nome] = (x['Pós: existentes, tocados por agente (A)'] - x['Pós: existentes, só humanos (H)']).dropna()
+        for grupo, rot in [('Pós: existentes, tocados por agente (A)', 'agente (A)'),
+                           ('Pós: existentes, só humanos (H)', 'só humanos (H)')]:
+            q2.append([t, f'avisos/KLOC agregado, {rot} (KLOC adicionada)'] +
+                      [f'{fmt(agr[k].loc[grupo, "avisos novos por KLOC"])} ({fmt(agr[k].loc[grupo, "KLOC adicionada"], 2)})'
+                       for k in 'pe'])
+        q2.append([t, 'projetos com A acima de H'] + [f'{fmt((por[k] > 0).sum())} de {fmt(len(por[k]))}' for k in 'pe'])
+        q2.append([t, 'mediana da diferença A − H'] + [fmt(por[k].median()) for k in 'pe'])
+
+    # QP4
+    q4 = []
+    for t in ['com', 'sem']:
+        a, b = (ler(d / f'{t}_testes' / 'qp4_agregado.csv').set_index('grupo') for d in [PIL, DESC])
+        for col, rot, casas in [('avisos', 'avisos rastreados', 0), ('pct_presentes', 'ainda presentes (%)', 1),
+                                ('s90', 'S(90)', 2), ('s365', 'S(365)', 2),
+                                ('pct_removidos_por_agente', 'remoções feitas por agente (%)', 1)]:
+            for g in ['agente', 'humano']:
+                q4.append([t, f'{rot}, {g}', fmt(a.loc[g, col], casas), fmt(b.loc[g, col], casas)])
+    return '\n\n'.join([
+        'As duas colunas usam a adoção no instante do commit (o artigo do piloto usa a meia-noite; ver seção 3).',
+        '**QP1: avisos por KLOC, 12 a 15 meses contra o mês −1**', tabela(cab, q1),
+        f'No piloto, sem os testes o sinal se inverte em {fmt(len(pil_alta))} de 5 projetos (' +
+        ', '.join(f'{r.projeto.split("/")[1]} {fmt(r.var_pct, 0)}%' for r in pil_alta.itertuples()) +
+        '). No estudo, a mediana continua negativa sem os testes.',
+        '**QP2: arquivos existentes no mês −1**', tabela(cab, q2),
+        '**QP4: persistência (identidade por texto, agregado)**', tabela(cab, q4),
+        'O agregado é dominado pelos projetos com mais avisos; a mediana entre projetos está na seção 8.'])
 
 
 def validacao():
@@ -326,14 +411,20 @@ def validacao():
     precisao = OUT / 'validacao' / 'precisao.csv'
     texto = ('A precisão ainda **não foi medida**: as planilhas estão em `validacao/` para julgamento manual.'
              if not precisao.exists() else tabela(
-                 ['Amostra', 'Julgados', 'Precisão', 'IC95%'],
-                 [[r.amostra, fmt(r.julgados), fmt(r.precisao, 3), ic(r.ic_inf, r.ic_sup, 3)]
+                 ['Avaliador', 'Amostra', 'Julgados', 'Precisão', 'IC95%'],
+                 [[fmt(r.avaliador), r.amostra, fmt(r.julgados), fmt(r.precisao, 3), ic(r.ic_inf, r.ic_sup, 3)]
                   for r in ler(precisao).itertuples()]))
     return '\n\n'.join([
         tabela(['Amostra', 'População', 'Sorteados'], [[r.amostra, fmt(r.populacao), fmt(r.sorteados)] for r in p.itertuples()]),
         'Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é '
-        'opcional. Depois de preencher `correto`, rode `python amostra_validacao.py --calcular` (IC95% de Wilson).',
-        texto])
+        'opcional. Depois de preencher `correto`, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.',
+        '`segundo_avaliador.csv` tem 25 atribuições e 25 remoções sorteadas (semente 42) das duas amostras, sem as '
+        'respostas do primeiro avaliador. O `--calcular` reporta a concordância e o kappa de Cohen nos itens julgados '
+        'pelos dois.',
+        texto] + ([] if not (OUT / 'validacao' / 'kappa.csv').exists() else [tabela(
+            ['Amostra', 'Itens', 'Concordância', 'Kappa'],
+            [[r.amostra, fmt(r.itens_dos_dois), fmt(r.concordancia, 3), fmt(r.kappa, 3)]
+             for r in ler(OUT / 'validacao' / 'kappa.csv').itertuples()])]))
 
 
 def main():
@@ -342,10 +433,12 @@ def main():
         'Origem e persistência da degradação de manutenibilidade após a adoção de agentes de codificação. Os números '
         'vêm dos CSVs de `out_completo/`; este arquivo é gerado por `pipeline/gerar_relatorio.py`.',
         '## 1. O que os dados permitem dizer', resumo(),
+        '### O que os dados permitem descartar', efeitos(),
         '## 2. Amostra', funil(), '### Coortes e horizonte', coortes(),
         '## 3. Verificações', verificacoes(),
+        '### Testes na correção de Holm', holm_familias(),
         '## 4. Atribuição', atribuicao(),
-        '## 5. QP1: trajetória', qp1('com'), qp1('sem'), influencia(),
+        '## 5. QP1: trajetória', qp1('com'), qp1('sem'), base_cs(), influencia(),
         '## 6. QP2: proveniência por arquivo', qp2('com'), qp2('sem'),
         '## 7. QP3: agente e intensidade', qp3('com'), qp3('sem'),
         '## 8. QP4: persistência', identidade(), qp4('com'), qp4('sem'),
@@ -354,6 +447,57 @@ def main():
         '## 11. Validação manual', validacao(),
         '## 12. Limitações e próximos passos', LIMITES]
     (OUT / 'relatorio.md').write_text('\n\n'.join(partes) + '\n')
+
+
+def efeitos():
+    e = ler(INF / 'efeitos.csv')
+    casas = lambda m: 2 if ('ρ' in m or 'razão' in m or 'fração' in m or 'arquivo (regressão)' in m) else 1
+    blocos = [
+        'Para cada comparação de QP2, QP3 e QP4: a estimativa, o IC95% por bootstrap de repositórios (1.000 '
+        'reamostras) e o que o intervalo permite descartar. Com 95% de confiança, os dados são pouco compatíveis com '
+        'valores fora do intervalo; **qualquer valor dentro dele continua possível**. Não é teste de equivalência nem '
+        'há correção para múltiplas comparações. A referência é o nível do grupo de comparação.']
+    for t in ['com', 'sem']:
+        linhas = []
+        for x in e[e.testes == t].itertuples():
+            c = casas(x.medida)
+            linhas.append([x.qp, x.comparacao, x.medida, fmt(x.n), fmt(x.estimativa, c), ic(x.ic_inf, x.ic_sup, c),
+                           f'menor que {fmt(x.ic_inf, c)} ou maior que {fmt(x.ic_sup, c)}', fmt(x.referencia, c),
+                           '—' if pd.isna(x.r_bisserial) else f'{fmt(x.r_bisserial, 2)} {ic(x.r_inf, x.r_sup, 2)}'])
+        blocos += [f'**{t.capitalize()} testes**', tabela(
+            ['QP', 'Comparação', 'Medida', 'n', 'Estimativa', 'IC95%', 'Descarta valores', 'Referência',
+             'r bisserial'], linhas)]
+
+    def um(t, comparacao, medida=None):
+        x = e[(e.testes == t) & (e.comparacao == comparacao)]
+        return x.iloc[0]
+    q2 = um('com', 'arquivos existentes: agente − só humanos')
+    q4 = um('com', 'agente / humano (texto)')
+    q3 = e[(e.testes == 'com') & (e.medida == 'ρ de Spearman')]
+    blocos.append(
+        f'**Leitura, com testes.** Em arquivos existentes, o intervalo da diferença agente − humanos vai de '
+        f'{fmt(q2.ic_inf)} a {fmt(q2.ic_sup)} avisos por KLOC, sobre uma referência de {fmt(q2.referencia)}: descartam-se '
+        f'diferenças fora dele, mas até {fmt(q2.ic_sup)} a mais continua compatível com os dados. Entre intensidade e '
+        f'métricas, descartam-se |ρ| acima de {fmt(max(q3.ic_inf.abs().max(), q3.ic_sup.abs().max()), 2)}. Na persistência, '
+        f'descarta-se razão de riscos abaixo de {fmt(q4.ic_inf, 2)} ou acima de {fmt(q4.ic_sup, 2)}. São margens '
+        'largas: diferenças moderadas não foram descartadas.')
+    return '\n\n'.join(blocos)
+
+
+def holm_familias():
+    linhas = []
+    for t in ['com', 'sem']:
+        d = INF / f'base_{t}_testes'
+        w, s, f = (ler(d / f'{n}.csv') for n in ['qp1_wilcoxon', 'qp3_spearman', 'qp4_familias'])
+        linhas.append(['QP1: Wilcoxon (métricas × faixas, inclui a faixa −6 a −2)', t, fmt(w.p_holm.notna().sum())])
+        linhas.append(['QP3: Spearman (uma por métrica)', t, fmt(s.p_holm.notna().sum())])
+        for i, g in f.groupby('identidade', sort=False):
+            linhas.append([f'QP4: Cox por família de regra, identidade {i}', t, fmt(g.p_cox_holm.notna().sum())])
+    return '\n\n'.join([
+        'Cada linha é uma família corrigida por Holm em separado (e cada variante de sensibilidade repete as suas).',
+        tabela(['Família', 'Testes', 'Nº de testes'], linhas),
+        '**Sem correção:** regressão segmentada, Callaway e Sant\'Anna (que usa banda simultânea por mês), comparações '
+        'pareadas e regressão de QP2, diferenças por agente de QP3 e a comparação geral de QP4.'])
 
 
 def resumo():

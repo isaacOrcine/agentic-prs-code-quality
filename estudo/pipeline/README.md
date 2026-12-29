@@ -17,6 +17,7 @@ Depois do processamento:
     python descritivas.py --saida ../out_completo/analises/descritivas
     python descritivas.py --projetos <5 do piloto> --saida ../out_completo/analises/piloto
     python inferencia.py             # cerca de 15 min; usa callaway.R (R com o pacote did)
+    python efeitos.py                # tamanhos de efeito com IC (depois de inferencia.py)
     python amostra_validacao.py      # e --calcular depois de preencher
     python gerar_relatorio.py        # out_completo/relatorio.md
 

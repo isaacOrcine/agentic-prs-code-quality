@@ -1,0 +1,35 @@
+qp,testes,comparacao,medida,n,estimativa,ic_inf,ic_sup,r_bisserial,r_inf,r_sup,referencia
+QP2,com,arquivos existentes: agente − só humanos,avisos por KLOC (mediana das diferenças),51,3.1999999999999993,-0.7999999999999998,7.0,0.18929110105580693,-0.10333710407239818,0.5045814479638009,8.8
+QP2,com,arquivos novos: agente − humanos,avisos por KLOC (mediana das diferenças),46,-1.35,-4.0,-0.5999999999999996,-0.21924144310823312,-0.5764107308048103,0.10832562442183155,8.600000000000001
+QP2,com,arquivo existente tocado por agente,avisos por arquivo (regressão),54,-0.15062791149399055,-0.5405477926539229,0.285018410778058,,,,0.47494157361724226
+QP3,com,intensidade × Avisos por KLOC,ρ de Spearman,54,0.0584130884687835,-0.1897833144496971,0.3010478232954146,,,,
+QP3,com,intensidade × Complexidade média por função,ρ de Spearman,54,-0.1039768226203476,-0.378765395775432,0.160349942403479,,,,
+QP3,com,intensidade × SATD por KLOC,ρ de Spearman,45,0.2612464478990183,-0.0390188098391381,0.5061054578207878,,,,
+QP3,com,intensidade × Avisos de complexidade por KLOC,ρ de Spearman,53,0.2490321149130345,-0.0222111451784968,0.4791554486016339,,,,
+QP3,com,intensidade × % de linhas duplicadas,ρ de Spearman,53,0.064042590847271,-0.1736587907371274,0.290767574808405,,,,
+QP3,com,Copilot − amostra humana,avisos novos por KLOC (mediana das diferenças),21,-2.1000000000000014,-15.3,5.600000000000001,,,,14.0
+QP3,com,Devin − amostra humana,avisos novos por KLOC (mediana das diferenças),15,-0.1999999999999993,-10.6,15.8,,,,14.0
+QP3,com,OpenAI_Codex − amostra humana,avisos novos por KLOC (mediana das diferenças),33,1.7999999999999972,-4.899999999999999,5.199999999999999,,,,14.0
+QP4,com,agente / humano (texto),razão de riscos de remoção,53,0.8569418439185246,0.5766186196696333,1.340811580648034,,,,
+QP4,com,agente / humano (regra),razão de riscos de remoção,52,0.8533182504932475,0.5441887471935457,1.399156304076919,,,,
+QP4,com,agente / humano (ast),razão de riscos de remoção,53,0.8610207708008076,0.5776753752228365,1.3181690051541668,,,,
+QP4,com,S(90): agente − humano (agregado),fração ainda presente,53,0.0073653890796726,-0.0948017249212384,0.0953796666067381,,,,0.8036872752912161
+QP4,com,S(365): agente − humano (agregado),fração ainda presente,53,0.0409012349883792,-0.0922117038647662,0.1670283406301892,,,,0.6265511086561508
+QP4,com,avisos ainda presentes: agente − humano,pontos percentuais (mediana das diferenças),48,-0.046218487394959595,-11.904761904761905,3.193765613120462,-0.17681159420289855,-0.480540780141844,0.16063122923588033,77.82266752854989
+QP2,sem,arquivos existentes: agente − só humanos,avisos por KLOC (mediana das diferenças),51,2.6999999999999993,-2.6999999999999993,7.600000000000001,0.05803921568627451,-0.24512745098039215,0.37715686274509796,13.2
+QP2,sem,arquivos novos: agente − humanos,avisos por KLOC (mediana das diferenças),38,-3.9,-5.699999999999999,-2.0999999999999996,-0.352773826458037,-0.688968253968254,0.020276653171389984,13.5
+QP2,sem,arquivo existente tocado por agente,avisos por arquivo (regressão),54,-0.07212932442494725,-0.47282694788785207,0.3969455753977399,,,,0.4474434199497066
+QP3,sem,intensidade × Avisos por KLOC,ρ de Spearman,54,0.0989993333381682,-0.1586246728034956,0.3517926752414374,,,,
+QP3,sem,intensidade × Complexidade média por função,ρ de Spearman,54,-0.0639664541168449,-0.3314620238868767,0.189678326721588,,,,
+QP3,sem,intensidade × SATD por KLOC,ρ de Spearman,44,0.2055817887095637,-0.1195394658787701,0.478284762295897,,,,
+QP3,sem,intensidade × Avisos de complexidade por KLOC,ρ de Spearman,53,0.1060822939486085,-0.1715771896324321,0.3854640193393819,,,,
+QP3,sem,intensidade × % de linhas duplicadas,ρ de Spearman,53,-0.0951555354309069,-0.3478530885878678,0.1527726294453101,,,,
+QP3,sem,Copilot − amostra humana,avisos novos por KLOC (mediana das diferenças),20,-6.8,-20.9,9.650000000000002,,,,20.9
+QP3,sem,Devin − amostra humana,avisos novos por KLOC (mediana das diferenças),15,7.099999999999998,-11.7,41.099999999999994,,,,20.9
+QP3,sem,OpenAI_Codex − amostra humana,avisos novos por KLOC (mediana das diferenças),32,-5.299999999999999,-11.00375,10.1,,,,20.9
+QP4,sem,agente / humano (texto),razão de riscos de remoção,53,1.140548052191871,0.9088076256095119,1.5240917866726564,,,,
+QP4,sem,agente / humano (regra),razão de riscos de remoção,52,1.2224705273079635,0.9822357747984267,1.6185335414750253,,,,
+QP4,sem,agente / humano (ast),razão de riscos de remoção,53,1.134607295261953,0.9047596494612439,1.491717158706242,,,,
+QP4,sem,S(90): agente − humano (agregado),fração ainda presente,53,-0.0165273509386485,-0.1042224088866953,0.0564385048359735,,,,0.8126351560814917
+QP4,sem,S(365): agente − humano (agregado),fração ainda presente,53,-0.02320688176935,-0.1478807300219626,0.0954760046872015,,,,0.6408218137160737
+QP4,sem,avisos ainda presentes: agente − humano,pontos percentuais (mediana das diferenças),48,-0.046218487394959595,-16.534461484223517,3.131338866951428,-0.22828282828282828,-0.5414775539059739,0.10642923219241439,76.25531907713801

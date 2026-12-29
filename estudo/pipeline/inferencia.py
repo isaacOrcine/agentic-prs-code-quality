@@ -146,6 +146,14 @@ def segmentada(P, saida):
     pd.DataFrame(linhas).to_csv(saida / 'qp1_segmentada.csv', index=False)
 
 
+def callaway_variavel(saida):
+    """Sensibilidade com período de referência variável, sobre o cs_painel.csv já gravado."""
+    r = subprocess.run([RSCRIPT, str(PIPELINE / 'callaway.R'), str(saida / 'cs_painel.csv'), str(saida), 'variavel'],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError('callaway.R falhou: ' + r.stderr[-1500:])
+
+
 def callaway(P, saida, influencia=False):
     """Painel balanceado em meses de calendário; a conta é do R (callaway.R)."""
     lim = P.groupby('repo').t.agg(['min', 'max'])
@@ -347,6 +355,8 @@ def rodar_variante(variante, nomes, saida_raiz):
         segmentada(P, saida)
         if limpeza != 'sem_meses':                      # sem os meses o painel deixa de ser balanceado
             callaway(P, saida, influencia=variante == 'base')
+            if variante == 'base':
+                callaway_variavel(saida)
         if limpeza:
             intens = D.qp2_e_intensidade(F, nomes, testes, D.adocao_de)[3]
             spearman(P, intens, nomes, saida)

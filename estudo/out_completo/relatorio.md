@@ -13,9 +13,59 @@ Origem e persistência da degradação de manutenibilidade após a adoção de a
 | Testes | Avisos/KLOC 12–15 (%) | Complexidade 12–15 (%) | SATD 12–15 (%) | p do salto na adoção | ATT avisos/KLOC | QP2: A − H | QP3: menor p (Holm) | QP4: razão de riscos |
 |---|---|---|---|---|---|---|---|---|
 | com | -17,3 | 7,1 | -41,3 | 0,166 | 5,48 (EP 4,30) | 3,2 [-0,8; 7] | 0,36 | 0,86 [0,56; 1,31] |
-| sem | -11,0 | 7,8 | -33,0 | 0,208 | 5,07 (EP 4,21) | 2,7 [-2,7; 7,6] | 0,90 | 1,14 [0,89; 1,46] |
+| sem | -11 | 7,8 | -33 | 0,208 | 5,07 (EP 4,21) | 2,7 [-2,7; 7,6] | 0,90 | 1,14 [0,89; 1,46] |
 
 "Não detectável" não quer dizer que o efeito é nulo: os intervalos são largos.
+
+### O que os dados permitem descartar
+
+Para cada comparação de QP2, QP3 e QP4: a estimativa, o IC95% por bootstrap de repositórios (1.000 reamostras) e o que o intervalo permite descartar. Com 95% de confiança, os dados são pouco compatíveis com valores fora do intervalo; **qualquer valor dentro dele continua possível**. Não é teste de equivalência nem há correção para múltiplas comparações. A referência é o nível do grupo de comparação.
+
+**Com testes**
+
+| QP | Comparação | Medida | n | Estimativa | IC95% | Descarta valores | Referência | r bisserial |
+|---|---|---|---|---|---|---|---|---|
+| QP2 | arquivos existentes: agente − só humanos | avisos por KLOC (mediana das diferenças) | 51 | 3,2 | [-0,8; 7] | menor que -0,8 ou maior que 7 | 8,8 | 0,19 [-0,10; 0,50] |
+| QP2 | arquivos novos: agente − humanos | avisos por KLOC (mediana das diferenças) | 46 | -1,4 | [-4; -0,6] | menor que -4 ou maior que -0,6 | 8,6 | -0,22 [-0,58; 0,11] |
+| QP2 | arquivo existente tocado por agente | avisos por arquivo (regressão) | 54 | -0,15 | [-0,54; 0,29] | menor que -0,54 ou maior que 0,29 | 0,47 | — |
+| QP3 | intensidade × Avisos por KLOC | ρ de Spearman | 54 | 0,06 | [-0,19; 0,30] | menor que -0,19 ou maior que 0,30 | — | — |
+| QP3 | intensidade × Complexidade média por função | ρ de Spearman | 54 | -0,10 | [-0,38; 0,16] | menor que -0,38 ou maior que 0,16 | — | — |
+| QP3 | intensidade × SATD por KLOC | ρ de Spearman | 45 | 0,26 | [-0,04; 0,51] | menor que -0,04 ou maior que 0,51 | — | — |
+| QP3 | intensidade × Avisos de complexidade por KLOC | ρ de Spearman | 53 | 0,25 | [-0,02; 0,48] | menor que -0,02 ou maior que 0,48 | — | — |
+| QP3 | intensidade × % de linhas duplicadas | ρ de Spearman | 53 | 0,06 | [-0,17; 0,29] | menor que -0,17 ou maior que 0,29 | — | — |
+| QP3 | Copilot − amostra humana | avisos novos por KLOC (mediana das diferenças) | 21 | -2,1 | [-15,3; 5,6] | menor que -15,3 ou maior que 5,6 | 14 | — |
+| QP3 | Devin − amostra humana | avisos novos por KLOC (mediana das diferenças) | 15 | -0,2 | [-10,6; 15,8] | menor que -10,6 ou maior que 15,8 | 14 | — |
+| QP3 | OpenAI_Codex − amostra humana | avisos novos por KLOC (mediana das diferenças) | 33 | 1,8 | [-4,9; 5,2] | menor que -4,9 ou maior que 5,2 | 14 | — |
+| QP4 | agente / humano (texto) | razão de riscos de remoção | 53 | 0,86 | [0,58; 1,34] | menor que 0,58 ou maior que 1,34 | — | — |
+| QP4 | agente / humano (regra) | razão de riscos de remoção | 52 | 0,85 | [0,54; 1,40] | menor que 0,54 ou maior que 1,40 | — | — |
+| QP4 | agente / humano (ast) | razão de riscos de remoção | 53 | 0,86 | [0,58; 1,32] | menor que 0,58 ou maior que 1,32 | — | — |
+| QP4 | S(90): agente − humano (agregado) | fração ainda presente | 53 | 0,01 | [-0,09; 0,10] | menor que -0,09 ou maior que 0,10 | 0,80 | — |
+| QP4 | S(365): agente − humano (agregado) | fração ainda presente | 53 | 0,04 | [-0,09; 0,17] | menor que -0,09 ou maior que 0,17 | 0,63 | — |
+| QP4 | avisos ainda presentes: agente − humano | pontos percentuais (mediana das diferenças) | 48 | 0 | [-11,9; 3,2] | menor que -11,9 ou maior que 3,2 | 77,8 | -0,18 [-0,48; 0,16] |
+
+**Sem testes**
+
+| QP | Comparação | Medida | n | Estimativa | IC95% | Descarta valores | Referência | r bisserial |
+|---|---|---|---|---|---|---|---|---|
+| QP2 | arquivos existentes: agente − só humanos | avisos por KLOC (mediana das diferenças) | 51 | 2,7 | [-2,7; 7,6] | menor que -2,7 ou maior que 7,6 | 13,2 | 0,06 [-0,25; 0,38] |
+| QP2 | arquivos novos: agente − humanos | avisos por KLOC (mediana das diferenças) | 38 | -3,9 | [-5,7; -2,1] | menor que -5,7 ou maior que -2,1 | 13,5 | -0,35 [-0,69; 0,02] |
+| QP2 | arquivo existente tocado por agente | avisos por arquivo (regressão) | 54 | -0,07 | [-0,47; 0,40] | menor que -0,47 ou maior que 0,40 | 0,45 | — |
+| QP3 | intensidade × Avisos por KLOC | ρ de Spearman | 54 | 0,10 | [-0,16; 0,35] | menor que -0,16 ou maior que 0,35 | — | — |
+| QP3 | intensidade × Complexidade média por função | ρ de Spearman | 54 | -0,06 | [-0,33; 0,19] | menor que -0,33 ou maior que 0,19 | — | — |
+| QP3 | intensidade × SATD por KLOC | ρ de Spearman | 44 | 0,21 | [-0,12; 0,48] | menor que -0,12 ou maior que 0,48 | — | — |
+| QP3 | intensidade × Avisos de complexidade por KLOC | ρ de Spearman | 53 | 0,11 | [-0,17; 0,39] | menor que -0,17 ou maior que 0,39 | — | — |
+| QP3 | intensidade × % de linhas duplicadas | ρ de Spearman | 53 | -0,10 | [-0,35; 0,15] | menor que -0,35 ou maior que 0,15 | — | — |
+| QP3 | Copilot − amostra humana | avisos novos por KLOC (mediana das diferenças) | 20 | -6,8 | [-20,9; 9,7] | menor que -20,9 ou maior que 9,7 | 20,9 | — |
+| QP3 | Devin − amostra humana | avisos novos por KLOC (mediana das diferenças) | 15 | 7,1 | [-11,7; 41,1] | menor que -11,7 ou maior que 41,1 | 20,9 | — |
+| QP3 | OpenAI_Codex − amostra humana | avisos novos por KLOC (mediana das diferenças) | 32 | -5,3 | [-11; 10,1] | menor que -11 ou maior que 10,1 | 20,9 | — |
+| QP4 | agente / humano (texto) | razão de riscos de remoção | 53 | 1,14 | [0,91; 1,52] | menor que 0,91 ou maior que 1,52 | — | — |
+| QP4 | agente / humano (regra) | razão de riscos de remoção | 52 | 1,22 | [0,98; 1,62] | menor que 0,98 ou maior que 1,62 | — | — |
+| QP4 | agente / humano (ast) | razão de riscos de remoção | 53 | 1,13 | [0,90; 1,49] | menor que 0,90 ou maior que 1,49 | — | — |
+| QP4 | S(90): agente − humano (agregado) | fração ainda presente | 53 | -0,02 | [-0,10; 0,06] | menor que -0,10 ou maior que 0,06 | 0,81 | — |
+| QP4 | S(365): agente − humano (agregado) | fração ainda presente | 53 | -0,02 | [-0,15; 0,10] | menor que -0,15 ou maior que 0,10 | 0,64 | — |
+| QP4 | avisos ainda presentes: agente − humano | pontos percentuais (mediana das diferenças) | 48 | 0 | [-16,5; 3,1] | menor que -16,5 ou maior que 3,1 | 76,3 | -0,23 [-0,54; 0,11] |
+
+**Leitura, com testes.** Em arquivos existentes, o intervalo da diferença agente − humanos vai de -0,8 a 7 avisos por KLOC, sobre uma referência de 8,8: descartam-se diferenças fora dele, mas até 7 a mais continua compatível com os dados. Entre intensidade e métricas, descartam-se |ρ| acima de 0,51. Na persistência, descarta-se razão de riscos abaixo de 0,58 ou acima de 1,34. São margens largas: diferenças moderadas não foram descartadas.
 
 ## 2. Amostra
 
@@ -89,6 +139,25 @@ Os arquivos não tocados que mudam são os alterados no mês da adoção antes d
 
 **Meia-noite contra instante da adoção.** Os notebooks contam a adoção à meia-noite UTC; o estudo usa o instante do commit. No piloto, 19 valores mudam: 17 em QP2 e 2 na intensidade de uso (`conferencia_adocao_piloto.csv`). Intensidade do NewFuture/DDNS: 0,535 → 0,543.
 
+### Testes na correção de Holm
+
+Cada linha é uma família corrigida por Holm em separado (e cada variante de sensibilidade repete as suas).
+
+| Família | Testes | Nº de testes |
+|---|---|---|
+| QP1: Wilcoxon (métricas × faixas, inclui a faixa −6 a −2) | com | 20 |
+| QP3: Spearman (uma por métrica) | com | 5 |
+| QP4: Cox por família de regra, identidade texto | com | 9 |
+| QP4: Cox por família de regra, identidade regra | com | 9 |
+| QP4: Cox por família de regra, identidade ast | com | 9 |
+| QP1: Wilcoxon (métricas × faixas, inclui a faixa −6 a −2) | sem | 20 |
+| QP3: Spearman (uma por métrica) | sem | 5 |
+| QP4: Cox por família de regra, identidade texto | sem | 9 |
+| QP4: Cox por família de regra, identidade regra | sem | 9 |
+| QP4: Cox por família de regra, identidade ast | sem | 9 |
+
+**Sem correção:** regressão segmentada, Callaway e Sant'Anna (que usa banda simultânea por mês), comparações pareadas e regressão de QP2, diferenças por agente de QP3 e a comparação geral de QP4.
+
 ## 4. Atribuição
 
 ### PRs do AIDev não localizados pelo número ou SHA
@@ -152,24 +221,24 @@ Linhas de Python adicionadas pelos PRs (c) e (d), procuradas na principal (piso:
 |---|---|---|---|---|---|---|
 | Avisos por KLOC | -6 a -2 | 54 | 0,7 | [-0,2; 2,6] | 0,384 | 0,35 |
 | Avisos por KLOC | 0 a 5 | 54 | -1,9 | [-3,8; -0,3] | 1,000 | -0,21 |
-| Avisos por KLOC | 6 a 11 | 54 | -8,7 | [-12,0; -3,9] | < 0,001 | -0,67 |
+| Avisos por KLOC | 6 a 11 | 54 | -8,7 | [-12; -3,9] | < 0,001 | -0,67 |
 | Avisos por KLOC | 12 a 15 | 54 | -17,3 | [-28,6; -10,1] | < 0,001 | -0,83 |
-| Complexidade média por função | -6 a -2 | 54 | -0,7 | [-1,7; -0,0] | 0,507 | -0,32 |
+| Complexidade média por função | -6 a -2 | 54 | -0,7 | [-1,7; 0] | 0,507 | -0,32 |
 | Complexidade média por função | 0 a 5 | 54 | 2,2 | [0,9; 4,1] | 0,002 | 0,60 |
 | Complexidade média por função | 6 a 11 | 54 | 4,7 | [2,2; 7,4] | < 0,001 | 0,64 |
 | Complexidade média por função | 12 a 15 | 54 | 7,1 | [1,7; 9,3] | 0,024 | 0,49 |
 | SATD por KLOC | -6 a -2 | 45 | 5,4 | [0,6; 10,9] | 0,631 | 0,33 |
 | SATD por KLOC | 0 a 5 | 45 | -6,6 | [-11,7; -1,7] | 0,707 | -0,31 |
 | SATD por KLOC | 6 a 11 | 45 | -25,7 | [-35,9; -18,1] | < 0,001 | -0,69 |
-| SATD por KLOC | 12 a 15 | 45 | -41,3 | [-49,7; -28,0] | < 0,001 | -0,89 |
-| Avisos de complexidade por KLOC | -6 a -2 | 53 | 0,0 | [-0,8; 1,4] | 1,000 | 0,14 |
-| Avisos de complexidade por KLOC | 0 a 5 | 53 | -0,0 | [-1,7; 2,0] | 1,000 | 0,07 |
-| Avisos de complexidade por KLOC | 6 a 11 | 53 | 0,0 | [-3,8; 3,7] | 1,000 | 0,12 |
+| SATD por KLOC | 12 a 15 | 45 | -41,3 | [-49,7; -28] | < 0,001 | -0,89 |
+| Avisos de complexidade por KLOC | -6 a -2 | 53 | 0 | [-0,8; 1,4] | 1,000 | 0,14 |
+| Avisos de complexidade por KLOC | 0 a 5 | 53 | 0 | [-1,7; 2] | 1,000 | 0,07 |
+| Avisos de complexidade por KLOC | 6 a 11 | 53 | 0 | [-3,8; 3,7] | 1,000 | 0,12 |
 | Avisos de complexidade por KLOC | 12 a 15 | 53 | -3,2 | [-6,1; 1,6] | 1,000 | -0,07 |
 | % de linhas duplicadas | -6 a -2 | 53 | 0,4 | [-2,1; 1,7] | 1,000 | 0,06 |
-| % de linhas duplicadas | 0 a 5 | 53 | 0,7 | [-2,2; 9,0] | 0,720 | 0,27 |
+| % de linhas duplicadas | 0 a 5 | 53 | 0,7 | [-2,2; 9] | 0,720 | 0,27 |
 | % de linhas duplicadas | 6 a 11 | 53 | 3,3 | [-1,2; 8,3] | 0,707 | 0,28 |
-| % de linhas duplicadas | 12 a 15 | 53 | 3,5 | [-4,5; 10,0] | 1,000 | 0,18 |
+| % de linhas duplicadas | 12 a 15 | 53 | 3,5 | [-4,5; 10] | 1,000 | 0,18 |
 
 **Regressão segmentada** (efeitos fixos de projeto, erro agrupado por projeto)
 
@@ -205,7 +274,7 @@ Linhas de Python adicionadas pelos PRs (c) e (d), procuradas na principal (piso:
 | compl_kloc | 5,63 | 0,568 | 0,312 | [-0,043; 1,178] |
 | dup_pct | 9,27 | 0,699 | 0,524 | [-0,329; 1,726] |
 
-Avisos por KLOC, por mês relativo (banda simultânea):
+Avisos por KLOC, por mês relativo (banda simultânea; **só os meses 0 e 1 têm base**, ver abaixo):
 
 | Mês | ATT | Banda 95% | Tratados |
 |---|---|---|---|
@@ -237,23 +306,23 @@ Avisos por KLOC, por mês relativo (banda simultânea):
 |---|---|---|---|---|---|---|
 | Avisos por KLOC | -6 a -2 | 54 | 0,2 | [-0,5; 1,9] | 1,000 | 0,20 |
 | Avisos por KLOC | 0 a 5 | 54 | -1,2 | [-2,6; 0,3] | 1,000 | -0,13 |
-| Avisos por KLOC | 6 a 11 | 54 | -4,0 | [-9,3; -1,0] | 0,051 | -0,45 |
-| Avisos por KLOC | 12 a 15 | 54 | -11,0 | [-17,9; -3,5] | < 0,001 | -0,63 |
-| Complexidade média por função | -6 a -2 | 54 | -0,9 | [-1,8; -0,0] | 0,113 | -0,42 |
-| Complexidade média por função | 0 a 5 | 54 | 2,0 | [1,1; 3,2] | < 0,001 | 0,64 |
+| Avisos por KLOC | 6 a 11 | 54 | -4 | [-9,3; -1] | 0,051 | -0,45 |
+| Avisos por KLOC | 12 a 15 | 54 | -11 | [-17,9; -3,5] | < 0,001 | -0,63 |
+| Complexidade média por função | -6 a -2 | 54 | -0,9 | [-1,8; 0] | 0,113 | -0,42 |
+| Complexidade média por função | 0 a 5 | 54 | 2 | [1,1; 3,2] | < 0,001 | 0,64 |
 | Complexidade média por função | 6 a 11 | 54 | 5,4 | [3,9; 7,6] | < 0,001 | 0,78 |
 | Complexidade média por função | 12 a 15 | 54 | 7,8 | [4,2; 10,3] | < 0,001 | 0,74 |
 | SATD por KLOC | -6 a -2 | 44 | 3,6 | [0,2; 10,1] | 0,459 | 0,35 |
 | SATD por KLOC | 0 a 5 | 44 | -5,8 | [-11,9; -0,9] | 1,000 | -0,25 |
 | SATD por KLOC | 6 a 11 | 44 | -26,6 | [-29,3; -12,1] | 0,001 | -0,65 |
-| SATD por KLOC | 12 a 15 | 44 | -33,0 | [-50,4; -27,8] | < 0,001 | -0,76 |
-| Avisos de complexidade por KLOC | -6 a -2 | 53 | -0,7 | [-1,9; 0,0] | 1,000 | -0,21 |
+| SATD por KLOC | 12 a 15 | 44 | -33 | [-50,4; -27,8] | < 0,001 | -0,76 |
+| Avisos de complexidade por KLOC | -6 a -2 | 53 | -0,7 | [-1,9; 0] | 1,000 | -0,21 |
 | Avisos de complexidade por KLOC | 0 a 5 | 53 | 1,4 | [-0,4; 4,3] | 0,518 | 0,30 |
 | Avisos de complexidade por KLOC | 6 a 11 | 53 | 3,6 | [-0,4; 11,8] | 0,121 | 0,41 |
-| Avisos de complexidade por KLOC | 12 a 15 | 53 | 4,4 | [-0,3; 13,0] | 0,143 | 0,39 |
-| % de linhas duplicadas | -6 a -2 | 53 | -0,0 | [-3,3; 2,5] | 1,000 | -0,11 |
+| Avisos de complexidade por KLOC | 12 a 15 | 53 | 4,4 | [-0,3; 13] | 0,143 | 0,39 |
+| % de linhas duplicadas | -6 a -2 | 53 | 0 | [-3,3; 2,5] | 1,000 | -0,11 |
 | % de linhas duplicadas | 0 a 5 | 53 | -0,7 | [-3,7; 3,1] | 1,000 | 0,06 |
-| % de linhas duplicadas | 6 a 11 | 53 | 1,0 | [-8,4; 13,9] | 1,000 | 0,19 |
+| % de linhas duplicadas | 6 a 11 | 53 | 1 | [-8,4; 13,9] | 1,000 | 0,19 |
 | % de linhas duplicadas | 12 a 15 | 53 | -2,7 | [-14,9; 3,7] | 1,000 | 0,04 |
 
 **Regressão segmentada** (efeitos fixos de projeto, erro agrupado por projeto)
@@ -275,7 +344,7 @@ Avisos por KLOC, por mês relativo (banda simultânea):
 | % de linhas duplicadas | tendência antes | -0,008 | [-0,111; 0,096] | 0,885 |
 | % de linhas duplicadas | salto na adoção | 0,206 | [-0,457; 0,868] | 0,543 |
 | % de linhas duplicadas | mudança de tendência | -0,058 | [-0,172; 0,055] | 0,315 |
-| log(complexidade total) | tendência antes | -0,000 | [-0,003; 0,003] | 0,990 |
+| log(complexidade total) | tendência antes | 0,000 | [-0,003; 0,003] | 0,990 |
 | log(complexidade total) | salto na adoção | -0,007 | [-0,034; 0,019] | 0,581 |
 | log(complexidade total) | mudança de tendência | 0,001 | [-0,004; 0,007] | 0,648 |
 | log(complexidade total) | log(SLOC) | 1,018 | [0,939; 1,096] | < 0,001 |
@@ -290,7 +359,7 @@ Avisos por KLOC, por mês relativo (banda simultânea):
 | compl_kloc | 7,02 | 0,481 | 0,342 | [-0,189; 1,151] |
 | dup_pct | 8,01 | 0,445 | 0,522 | [-0,578; 1,468] |
 
-Avisos por KLOC, por mês relativo (banda simultânea):
+Avisos por KLOC, por mês relativo (banda simultânea; **só os meses 0 e 1 têm base**, ver abaixo):
 
 | Mês | ATT | Banda 95% | Tratados |
 |---|---|---|---|
@@ -314,6 +383,48 @@ Avisos por KLOC, por mês relativo (banda simultânea):
 | 6 | 3,61 | [-11,96; 19,18] | 4 |
 | 7 | 8,44 | [-1,86; 18,74] | 1 |
 
+### Unidade e base do efeito
+
+O ATT está na **unidade do desfecho**: 5,48 em avisos por KLOC quer dizer 5,48 avisos a mais por mil linhas do que se esperaria sem a adoção (a estimativa não se distingue de zero). A base é a **média dos tratados no mês −1** (22,14 avisos por KLOC, com testes); a razão entre os dois é a coluna "Relativo". Tratados são os projetos das coortes anteriores à última, que só serve de controle.
+
+| Testes | Desfecho | Tratados | Média no mês −1 | Mediana no mês −1 | ATT (referência fixa) | Relativo | ATT (referência variável) |
+|---|---|---|---|---|---|---|---|
+| com | avisos_kloc | 47 | 22,14 | 15,11 | 5,475 (EP 4,298) | 24,7% | 5,475 (EP 4,044) |
+| com | cc_func | 47 | 3,17 | 2,95 | 0,218 (EP 0,136) | 6,9% | 0,218 (EP 0,126) |
+| com | satd_kloc | 47 | 1,46 | 0,87 | -0,001 (EP 0,057) | -0,1% | -0,001 (EP 0,059) |
+| com | compl_kloc | 47 | 5,58 | 4,83 | 0,568 (EP 0,312) | 10,2% | 0,568 (EP 0,304) |
+| com | dup_pct | 47 | 9,95 | 7,26 | 0,699 (EP 0,524) | 7% | 0,699 (EP 0,489) |
+| sem | avisos_kloc | 47 | 25,33 | 17,92 | 5,073 (EP 4,207) | 20% | 5,073 (EP 3,890) |
+| sem | cc_func | 47 | 3,17 | 2,84 | 0,168 (EP 0,152) | 5,3% | 0,168 (EP 0,146) |
+| sem | satd_kloc | 47 | 1,77 | 0,93 | 0,031 (EP 0,082) | 1,8% | 0,031 (EP 0,079) |
+| sem | compl_kloc | 47 | 7,05 | 6,20 | 0,481 (EP 0,342) | 6,8% | 0,481 (EP 0,319) |
+| sem | dup_pct | 47 | 8,43 | 5,62 | 0,445 (EP 0,522) | 5,3% | 0,445 (EP 0,471) |
+
+**Só os meses 0 e 1 têm base.** Há 47 projetos tratados no mês 0 e 34 no mês 1; no mês 2 caem para 12 e no último resta 1. Os meses 2 em diante não sustentam conclusão.
+
+**Período de referência variável** (o padrão do `did`). Depois da adoção os dois períodos de referência usam o mês −1 de cada coorte, então o ATT é o mesmo por construção; o que muda é a leitura antes da adoção, em que cada mês é comparado com o anterior. Só os erros-padrão e as bandas variam um pouco. Avisos por KLOC, com testes:
+
+| Mês | Referência fixa (ATT e banda) | Referência variável (ATT e banda) | Tratados |
+|---|---|---|---|
+| -11 | 16,65 [-34,32; 67,63] | 0,50 [-1,66; 2,65] | 13 |
+| -10 | 8,59 [-10,25; 27,42] | -0,39 [-2,97; 2,18] | 35 |
+| -9 | 7,77 [-10,83; 26,37] | -0,20 [-0,92; 0,53] | 37 |
+| -8 | 7,23 [-10,80; 25,26] | 0,20 [-0,63; 1,02] | 39 |
+| -7 | 7,48 [-10,26; 25,23] | -0,74 [-2,37; 0,90] | 39 |
+| -6 | 6,40 [-10,25; 23,05] | 1,82 [-1,71; 5,35] | 43 |
+| -5 | 6,83 [-8,34; 22,01] | -2,14 [-8,59; 4,31] | 46 |
+| -4 | 3,33 [-11,55; 18,21] | -0,15 [-1,59; 1,30] | 47 |
+| -3 | 4,25 [-10,45; 18,95] | 0,82 [-1,75; 3,38] | 47 |
+| -2 | 5,04 [-9,77; 19,84] | -5,04 [-20,28; 10,21] | 47 |
+| -1 | 0,00 — | 5,65 [-9,75; 21,05] | 47 |
+| 0 | 5,65 [-9,72; 21,02] | 3,06 [-2,93; 9,04] | 47 |
+| 1 | 3,06 [-2,76; 8,87] | 5,79 [-0,18; 11,76] | 34 |
+| 2 | 5,79 [-0,40; 11,98] | 7,64 [0,29; 14,99] | 12 |
+| 3 | 7,64 [-0,22; 15,50] | 10,07 [-6,74; 26,87] | 10 |
+| 4 | 10,07 [-6,64; 26,78] | 7,85 [-5,20; 20,90] | 8 |
+| 5 | 7,85 [-4,28; 19,99] | 5,18 [-8,12; 18,47] | 8 |
+| 6 | 5,18 [-7,42; 17,77] | 7,82 [-3,85; 19,49] | 4 |
+
 **Influência de cada projeto** (diagnóstico feito depois de ver os resultados: o estimador é refeito tirando um projeto de cada vez).
 
 | Desfecho | ATT com todos | Menor ATT | Maior ATT |
@@ -324,7 +435,7 @@ Avisos por KLOC, por mês relativo (banda simultânea):
 | compl_kloc | 0,568 | 0,374 (sem DogukanUrker/FlaskBlog) | 0,683 (sem jxxghp/MoviePilot) |
 | dup_pct | 0,699 | 0,385 (sem DogukanUrker/FlaskBlog) | 0,903 (sem AgentOps-AI/agentops) |
 
-O `wizarr` tem 254,3 avisos por KLOC no mês −2 e 36,0 no mês −1 (1.834 SLOC). Como é controle das coortes anteriores, essa queda entra no efeito estimado delas. Sem ele, o ATT de avisos por KLOC cai bastante. A estimativa principal continua com todos os projetos.
+O `wizarr` tem 254,3 avisos por KLOC no mês −2 e 36 no mês −1 (1.834 SLOC). Como é controle das coortes anteriores, essa queda entra no efeito estimado delas. Sem ele, o ATT de avisos por KLOC cai bastante. A estimativa principal continua com todos os projetos.
 
 ## 6. QP2: proveniência por arquivo
 
@@ -394,13 +505,13 @@ Avisos novos por KLOC adicionada, por autor (mediana entre projetos; diferença 
 
 | Autor | Comparável | Projetos | Mediana | IC95% | Dif. para humano | IC95% | p |
 |---|---|---|---|---|---|---|---|
-| Claude_Code | não | 35 | 8,6 | [4,8; 12,2] | -2 | [-10,4; 1,0] | 0,245 |
+| Claude_Code | não | 35 | 8,6 | [4,8; 12,2] | -2 | [-10,4; 1] | 0,245 |
 | Copilot | sim | 21 | 13,2 | [3,9; 14,7] | -2,1 | [-15,3; 5,6] | 0,357 |
 | Cursor | não | 23 | 8 | [4,6; 12,3] | -2,8 | [-10,9; -1,1] | 0,026 |
 | Devin | sim | 15 | 11,6 | [5; 31,1] | -0,2 | [-10,6; 15,8] | 0,955 |
 | Humano | sim | 53 | 14 | [10,3; 18,2] | — | — | — |
-| Jules | não | 2 | 58,6 | [23,2; 94,1] | 49,0 | [9,2; 88,7] | — |
-| OpenAI_Codex | sim | 34 | 13,6 | [2,0; 23,0] | 1,8 | [-4,9; 5,2] | 0,475 |
+| Jules | não | 2 | 58,6 | [23,2; 94,1] | 49 | [9,2; 88,7] | — |
+| OpenAI_Codex | sim | 34 | 13,6 | [2; 23] | 1,8 | [-4,9; 5,2] | 0,475 |
 
 #### Sem testes
 
@@ -424,7 +535,7 @@ Avisos novos por KLOC adicionada, por autor (mediana entre projetos; diferença 
 | Devin | sim | 15 | 41,7 | [9,4; 62,9] | 7,1 | [-11,7; 41,1] | 0,208 |
 | Humano | sim | 53 | 20,9 | [16,3; 24,7] | — | — | — |
 | Jules | não | 2 | 92,8 | [25,5; 160] | 77,4 | [7,6; 147,2] | — |
-| OpenAI_Codex | sim | 33 | 13,3 | [0; 23,1] | -5,3 | [-11,0; 10,1] | 0,844 |
+| OpenAI_Codex | sim | 33 | 13,3 | [0; 23,1] | -5,3 | [-11; 10,1] | 0,844 |
 
 ## 8. QP4: persistência
 
@@ -438,10 +549,10 @@ A identidade por texto também infla **introduções**: quando a linha de defini
 |---|---|---|---|---|---|---|---|---|
 | texto | agente | 49 | 8.929 | 2.042 | 77,1 | 0,81 | 0,67 | 25,5 |
 | texto | humano | 52 | 12.034 | 3.216 | 73,3 | 0,80 | 0,63 | 18,2 |
-| regra | agente | 49 | 8.286 | 1.657 | 80,0 | 0,83 | 0,70 | 24,8 |
+| regra | agente | 49 | 8.286 | 1.657 | 80 | 0,83 | 0,70 | 24,8 |
 | regra | humano | 50 | 10.343 | 2.424 | 76,6 | 0,84 | 0,68 | 19,1 |
-| ast | agente | 49 | 9.153 | 2.198 | 76,0 | 0,80 | 0,65 | 25,5 |
-| ast | humano | 51 | 12.161 | 3.407 | 72,0 | 0,80 | 0,62 | 18,9 |
+| ast | agente | 49 | 9.153 | 2.198 | 76 | 0,80 | 0,65 | 25,5 |
+| ast | humano | 51 | 12.161 | 3.407 | 72 | 0,80 | 0,62 | 18,9 |
 
 Mediana entre projetos (texto):
 
@@ -483,7 +594,7 @@ Por família de regra (texto):
 |---|---|---|---|---|---|---|---|---|
 | texto | agente | 49 | 6.054 | 1.581 | 73,9 | 0,80 | 0,62 | 25,2 |
 | texto | humano | 52 | 8.729 | 2.255 | 74,2 | 0,81 | 0,64 | 17,1 |
-| regra | agente | 49 | 5.505 | 1.264 | 77,0 | 0,82 | 0,65 | 24,4 |
+| regra | agente | 49 | 5.505 | 1.264 | 77 | 0,82 | 0,65 | 24,4 |
 | regra | humano | 50 | 7.268 | 1.571 | 78,4 | 0,86 | 0,70 | 18,7 |
 | ast | agente | 49 | 6.207 | 1.701 | 72,6 | 0,78 | 0,60 | 25,3 |
 | ast | humano | 51 | 8.880 | 2.356 | 73,5 | 0,81 | 0,64 | 18,3 |
@@ -529,7 +640,7 @@ Por família de regra (texto):
 | Variante | Avisos/KLOC 12–15 (%) | Complexidade 12–15 (%) | SATD 12–15 (%) | Salto na adoção (avisos/KLOC) | ATT avisos/KLOC |
 |---|---|---|---|---|---|
 | Principal | -17,3 | 7,1 | -41,3 | -5,11 [-12,36; 2,13] | 5,48 (EP 4,30) |
-| Sem projetos com menos de 1 KLOC | -17,8 | 7,0 | -41,3 | -5,28 [-12,66; 2,10] | 6,21 (EP 4,25) |
+| Sem projetos com menos de 1 KLOC | -17,8 | 7 | -41,3 | -5,28 [-12,66; 2,10] | 6,21 (EP 4,25) |
 | Integradores como agente (limite superior) | -17,3 | 7,1 | -41,3 | -5,06 [-12,31; 2,18] | 5,72 (EP 4,67) |
 | Adoção = primeiro PR do AIDev | -19,4 | 6,7 | -41,3 | -4,97 [-12,15; 2,22] | 5,02 (EP 3,54) |
 | Sem os meses com limpeza (c ou queda) | -16,9 | 3,7 | -35,9 | -5,92 [-14,37; 2,53] | — |
@@ -541,10 +652,10 @@ Por família de regra (texto):
 
 | Variante | Avisos/KLOC 12–15 (%) | Complexidade 12–15 (%) | SATD 12–15 (%) | Salto na adoção (avisos/KLOC) | ATT avisos/KLOC |
 |---|---|---|---|---|---|
-| Principal | -11,0 | 7,8 | -33,0 | -4,68 [-11,95; 2,60] | 5,07 (EP 4,21) |
-| Sem projetos com menos de 1 KLOC | -11,3 | 7,8 | -33,0 | -4,83 [-12,24; 2,58] | 5,78 (EP 4,10) |
-| Integradores como agente (limite superior) | -11,0 | 7,8 | -33,0 | -4,61 [-11,88; 2,67] | 5,33 (EP 4,52) |
-| Adoção = primeiro PR do AIDev | -11,0 | 7,8 | -33,0 | -4,48 [-11,69; 2,74] | 4,84 (EP 3,36) |
+| Principal | -11 | 7,8 | -33 | -4,68 [-11,95; 2,60] | 5,07 (EP 4,21) |
+| Sem projetos com menos de 1 KLOC | -11,3 | 7,8 | -33 | -4,83 [-12,24; 2,58] | 5,78 (EP 4,10) |
+| Integradores como agente (limite superior) | -11 | 7,8 | -33 | -4,61 [-11,88; 2,67] | 5,33 (EP 4,52) |
+| Adoção = primeiro PR do AIDev | -11 | 7,8 | -33 | -4,48 [-11,69; 2,74] | 4,84 (EP 3,36) |
 | Sem os meses com limpeza (c ou queda) | -9,6 | 5,6 | -31,1 | -5,47 [-13,98; 3,04] | — |
 
 | Variante | Testes | QP2: A − H (avisos/KLOC) | QP4: razão de riscos |
@@ -566,41 +677,61 @@ O `AGI-Alpha-Agent-v0` foi excluído pelos critérios, então a versão "sem AGI
 
 ## 10. Comparação com o piloto
 
-Com testes e adoção no instante do commit nas duas colunas.
+As duas colunas usam a adoção no instante do commit (o artigo do piloto usa a meia-noite; ver seção 3).
 
-| Medida | Piloto (5) | Estudo (54) |
-|---|---|---|
-| QP1 Avisos por KLOC, -6 a -2 (%) | -0,4 | 0,7 |
-| QP1 Avisos por KLOC, 0 a 5 (%) | -3,9 | -1,9 |
-| QP1 Avisos por KLOC, 6 a 11 (%) | -5,4 | -8,7 |
-| QP1 Avisos por KLOC, 12 a 15 (%) | -10,8 | -17,3 |
-| QP1 Complexidade média por função, -6 a -2 (%) | -0,2 | -0,7 |
-| QP1 Complexidade média por função, 0 a 5 (%) | 0,7 | 2,2 |
-| QP1 Complexidade média por função, 6 a 11 (%) | 1,5 | 4,7 |
-| QP1 Complexidade média por função, 12 a 15 (%) | -0,2 | 7,1 |
-| QP1 SATD por KLOC, -6 a -2 (%) | 0,5 | 5,4 |
-| QP1 SATD por KLOC, 0 a 5 (%) | -14,0 | -6,6 |
-| QP1 SATD por KLOC, 6 a 11 (%) | -34,4 | -25,7 |
-| QP1 SATD por KLOC, 12 a 15 (%) | -43,5 | -41,3 |
-| QP1 Avisos de complexidade por KLOC, -6 a -2 (%) | -0,8 | 0,0 |
-| QP1 Avisos de complexidade por KLOC, 0 a 5 (%) | 2,0 | -0,0 |
-| QP1 Avisos de complexidade por KLOC, 6 a 11 (%) | 32,5 | 0,0 |
-| QP1 Avisos de complexidade por KLOC, 12 a 15 (%) | 50,5 | -3,2 |
-| QP1 % de linhas duplicadas, -6 a -2 (%) | 1,1 | 0,4 |
-| QP1 % de linhas duplicadas, 0 a 5 (%) | -0,6 | 0,7 |
-| QP1 % de linhas duplicadas, 6 a 11 (%) | 3,3 | 3,3 |
-| QP1 % de linhas duplicadas, 12 a 15 (%) | 2,3 | 3,5 |
-| QP2 Pré-adoção: alterados: avisos/KLOC | 36,7 | 18,8 |
-| QP2 Pós: existentes, só humanos (H): avisos/KLOC | 0,6 | 10,1 |
-| QP2 Pós: existentes, tocados por agente (A): avisos/KLOC | 8,1 | 10,2 |
-| QP2 Pós: novos, criados por humanos: avisos/KLOC | 13,4 | 9,7 |
-| QP2 Pós: novos, criados por agente: avisos/KLOC | 5 | 7,9 |
-| QP4 agente: presentes (%) | 74,4 | 77,1 |
-| QP4 agente: S(90) | 0,78 | 0,81 |
-| QP4 agente: S(365) | 0,74 | 0,67 |
-| QP4 humano: presentes (%) | 80,9 | 73,3 |
-| QP4 humano: S(90) | 0,81 | 0,80 |
-| QP4 humano: S(365) | 0,77 | 0,63 |
+**QP1: avisos por KLOC, 12 a 15 meses contra o mês −1**
+
+| Testes | Medida | Piloto (5) | Estudo (54) |
+|---|---|---|---|
+| com | variação mediana (%) | -10,8 | -17,3 |
+| com | projetos em queda | 5 de 5 | 46 de 54 |
+| com | projetos em alta | 0 de 5 | 8 de 54 |
+| sem | variação mediana (%) | 1,3 | -11 |
+| sem | projetos em queda | 2 de 5 | 41 de 54 |
+| sem | projetos em alta | 3 de 5 | 13 de 54 |
+| com → sem | projetos cujo sinal muda ao tirar os testes | 3 de 5 | 7 de 54 |
+
+No piloto, sem os testes o sinal se inverte em 3 de 5 projetos (numbagg 1%, DDNS 92%, PyAirbyte 11%). No estudo, a mediana continua negativa sem os testes.
+
+**QP2: arquivos existentes no mês −1**
+
+| Testes | Medida | Piloto (5) | Estudo (54) |
+|---|---|---|---|
+| com | avisos/KLOC agregado, agente (A) (KLOC adicionada) | 8,1 (8,36) | 10,2 (564,27) |
+| com | avisos/KLOC agregado, só humanos (H) (KLOC adicionada) | 0,6 (1,75) | 10,1 (398,82) |
+| com | projetos com A acima de H | 3 de 4 | 31 de 51 |
+| com | mediana da diferença A − H | 11,1 | 3,2 |
+| sem | avisos/KLOC agregado, agente (A) (KLOC adicionada) | 8,6 (7,48) | 13,4 (353,28) |
+| sem | avisos/KLOC agregado, só humanos (H) (KLOC adicionada) | 0,6 (1,74) | 13,3 (256,78) |
+| sem | projetos com A acima de H | 3 de 4 | 29 de 51 |
+| sem | mediana da diferença A − H | 13,9 | 2,7 |
+
+**QP4: persistência (identidade por texto, agregado)**
+
+| Testes | Medida | Piloto (5) | Estudo (54) |
+|---|---|---|---|
+| com | avisos rastreados, agente | 324 | 8.929 |
+| com | avisos rastreados, humano | 235 | 12.034 |
+| com | ainda presentes (%), agente | 74,4 | 77,1 |
+| com | ainda presentes (%), humano | 80,9 | 73,3 |
+| com | S(90), agente | 0,78 | 0,81 |
+| com | S(90), humano | 0,81 | 0,80 |
+| com | S(365), agente | 0,74 | 0,67 |
+| com | S(365), humano | 0,77 | 0,63 |
+| com | remoções feitas por agente (%), agente | 63,9 | 25,5 |
+| com | remoções feitas por agente (%), humano | 31,1 | 18,2 |
+| sem | avisos rastreados, agente | 188 | 6.054 |
+| sem | avisos rastreados, humano | 172 | 8.729 |
+| sem | ainda presentes (%), agente | 75,5 | 73,9 |
+| sem | ainda presentes (%), humano | 77,9 | 74,2 |
+| sem | S(90), agente | 0,80 | 0,80 |
+| sem | S(90), humano | 0,78 | 0,81 |
+| sem | S(365), agente | 0,75 | 0,62 |
+| sem | S(365), humano | 0,71 | 0,64 |
+| sem | remoções feitas por agente (%), agente | 69,6 | 25,2 |
+| sem | remoções feitas por agente (%), humano | 18,4 | 17,1 |
+
+O agregado é dominado pelos projetos com mais avisos; a mediana entre projetos está na seção 8.
 
 ## 11. Validação manual
 
@@ -610,7 +741,9 @@ Com testes e adoção no instante do commit nas duas colunas.
 | remocoes | 5.258 | 196 |
 | commits_humanos_opcional | 93.043 | 60 |
 
-Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é opcional. Depois de preencher `correto`, rode `python amostra_validacao.py --calcular` (IC95% de Wilson).
+Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é opcional. Depois de preencher `correto`, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.
+
+`segundo_avaliador.csv` tem 25 atribuições e 25 remoções sorteadas (semente 42) das duas amostras, sem as respostas do primeiro avaliador. O `--calcular` reporta a concordância e o kappa de Cohen nos itens julgados pelos dois.
 
 A precisão ainda **não foi medida**: as planilhas estão em `validacao/` para julgamento manual.
 
