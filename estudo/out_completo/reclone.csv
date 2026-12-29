@@ -1,0 +1,12 @@
+projeto,item,referencia,igual
+NewFuture/DDNS,log.txt,estudo/out,True
+NewFuture/DDNS,commits_atribuidos.csv,estudo/out,True
+NewFuture/DDNS,alteracoes.csv,estudo/out,True
+NewFuture/DDNS,avisos_introduzidos.csv,estudo/out,True
+NewFuture/DDNS,arquivos_mensais.parquet,estudo/out,True
+NewFuture/DDNS,avisos_por_blob.parquet,estudo/out,True
+NewFuture/DDNS,sens_avisos_regra.csv,estudo/out (04b),True
+NewFuture/DDNS,sens_avisos_ast.csv,lote 1,True
+NewFuture/DDNS,cruzamento_ast.csv,lote 1,True
+NewFuture/DDNS,duplicacao.csv,lote 1,True
+NewFuture/DDNS,limpezas.csv,lote 1,True

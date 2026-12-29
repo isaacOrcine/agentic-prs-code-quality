@@ -4,6 +4,7 @@ triagem:  clone sem conteúdo de arquivos (blob:none), suficiente para atribuir 
 completo: clone com todo o histórico, só dos projetos que passaram na triagem.
 Os clones do piloto (estudo/repos) são reaproveitados e nunca alterados.
 """
+import fcntl
 import os
 import shutil
 import subprocess
@@ -38,7 +39,9 @@ def _clonar(nome, destino, extra, tipo):
         shutil.rmtree(tmp, ignore_errors=True)
         raise RuntimeError('clone falhou: ' + r.stderr.strip()[-300:])
     linha = pd.DataFrame([dict(projeto=nome, tipo=tipo, bytes=_tamanho(tmp), quando=agora())])
-    linha.to_csv(REGISTRO, mode='a', header=not REGISTRO.exists(), index=False)
+    with open(OUT / '.downloads.lock', 'w') as trava:
+        fcntl.flock(trava, fcntl.LOCK_EX)
+        linha.to_csv(REGISTRO, mode='a', header=not REGISTRO.exists(), index=False)
     tmp.rename(destino)
 
 

@@ -1,5 +1,5 @@
-projeto,motivo,todos_os_motivos,detalhe
-johnpaulett/python-hl7,menos de 30 commits nos 12 meses antes da adoção,menos de 30 commits nos 12 meses antes da adoção,
-ikamensh/flynt,menos de 30 commits nos 12 meses antes da adoção,menos de 30 commits nos 12 meses antes da adoção,
-microsoft/onnxscript,repositório indisponível,repositório indisponível,RuntimeError: clone falhou: Cloning into '/Users/isaacorcine/Desktop/artigo ES/estudo/repos_completo/microsoft__onnxscript__triagem.parcial'... remote: Repository not found. fatal: repository 'https://github.com/microsoft/onnxscript/' not found
-vlm-run/vlmrun-hub,menos de 12 meses de histórico antes da adoção,menos de 12 meses de histórico antes da adoção; menos de 30 commits nos 12 meses antes da adoção,
+projeto,motivo,todos_os_motivos,adocao,commits_12m_antes,meses_historico_antes,prs_aidev,prs_localizados,max_arquivos_py,meses_observados,detalhe
+johnpaulett/python-hl7,menos de 30 commits nos 12 meses antes da adoção,menos de 30 commits nos 12 meses antes da adoção,2025-06-06,1,196.8,13,5,29,16,
+ikamensh/flynt,menos de 30 commits nos 12 meses antes da adoção,menos de 30 commits nos 12 meses antes da adoção,2025-06-05,18,74.9,23,23,257,16,
+microsoft/onnxscript,repositório indisponível,repositório indisponível,,,,,,,,RuntimeError: clone falhou: Cloning into 'estudo/repos_completo/microsoft__onnxscript__triagem.parcial'... remote: Repository not found. fatal: repository 'https://github.com/microsoft/onnxscript/' not found
+vlm-run/vlmrun-hub,menos de 12 meses de histórico antes da adoção,menos de 12 meses de histórico antes da adoção; menos de 30 commits nos 12 meses antes da adoção,2025-01-04,27,1.8,14,14,52,21,

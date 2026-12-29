@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from lifelines import KaplanMeierFitter
 
-from comum import COLETA, OUT, TESTE, adocao_de, alteracoes_por_commit, eh_py, head, ler_commits, pasta, repo_completo
+from comum import COLETA, OUT, TESTE, adocao_dia, alteracoes_por_commit, eh_py, head, ler_commits, pasta, repo_completo
 
 AGI = 'MontrealAI/AGI-Alpha-Agent-v0'
 FAIXAS = [(-6, -2, '-6 a -2'), (0, 5, '0 a 5'), (6, 11, '6 a 11'), (12, 15, '12 a 15')]
@@ -25,11 +25,6 @@ curto = lambda n: n.split('/')[1]
 
 def eh_teste(serie):
     return serie.str.contains(TESTE.pattern, regex=True)
-
-
-def adocao_dia(nome):
-    """O notebook 05 usa a data (meia-noite UTC) da adoção, não o instante do commit."""
-    return adocao_de(nome).normalize()
 
 
 def carregar(nomes, testes):

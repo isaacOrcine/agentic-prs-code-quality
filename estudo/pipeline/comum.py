@@ -15,12 +15,14 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 ESTUDO = Path(__file__).resolve().parents[1]
 PIPELINE = ESTUDO / 'pipeline'
 DATA = ESTUDO / 'data'
-OUT = ESTUDO / 'out_completo'
+OUT = Path(os.environ.get('ESTUDO_SAIDA', ESTUDO / 'out_completo')).resolve()
 PROJ = OUT / 'projetos'
 CACHE = OUT / 'cache'
 LOGS = OUT / 'logs'
 REPOS_PILOTO = ESTUDO / 'repos'              # só leitura
-REPOS = ESTUDO / 'repos_completo'
+REPOS = Path(os.environ.get('ESTUDO_REPOS', ESTUDO / 'repos_completo')).resolve()
+if os.environ.get('ESTUDO_SEM_PILOTO'):      # ignora os clones antigos e clona de novo
+    REPOS_PILOTO = REPOS / '_sem_piloto'
 
 # parâmetros (rodar.py repassa aos processos filhos por variável de ambiente)
 COLETA = pd.Timestamp(os.environ.get('ESTUDO_COLETA', '2026-10-27T09:16:51Z'))   # corte do histórico
@@ -166,8 +168,15 @@ def ler_commits(nome):
     return h.sort_values('data').reset_index(drop=True)
 
 
+# Adoção = primeiro commit atribuído a agente. Há duas convenções, herdadas dos notebooks (ver README).
 def adocao_de(nome):
+    """Instante do commit (notebooks 02 e 04): critérios de inclusão, rastreamento e verificações."""
     return pd.Timestamp(ler_json(pasta(nome) / 'atribuicao.json')['adocao_ts'])
+
+
+def adocao_dia(nome):
+    """Meia-noite UTC do dia (notebook 05): QP2 e intensidade nas descritivas."""
+    return adocao_de(nome).normalize()
 
 
 def agora():

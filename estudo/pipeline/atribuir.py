@@ -4,7 +4,7 @@ import re
 import pandas as pd
 
 from comum import (ADOCAO_MAXIMA, DATA, LIMITE_ARQUIVOS, MIN_COMMITS_ANTES, MIN_MESES_ANTES,
-                   MIN_MESES_OBSERVADOS, arvore_py, candidato, data_git, git, gravar_json, head, meses_da_janela,
+                   MIN_MESES_OBSERVADOS, arvore_py, candidato, data_git, eh_py, git, gravar_json, head, meses_da_janela,
                    pasta, repo_para_historico)
 
 ERA_AGENTES = pd.Timestamp('2024-03-01', tz='UTC')
@@ -88,14 +88,31 @@ def atribuir(nome):
     return h, len(prs), len(prs) - len(faltam)
 
 
+def blobs_da_janela(nome, repo, adocao, blobs_mensais):
+    """Blobs .py distintos das árvores mensais e de todos os commits desde o início da janela.
+    --no-renames compara só árvores, então não baixa conteúdo no clone de triagem."""
+    inicio = meses_da_janela(adocao)[0] - pd.DateOffset(months=1)
+    bruto = git(repo, 'log', '--first-parent', '--no-renames', '--raw', '--no-abbrev', '--format=%x1e%cI',
+                f'--since={data_git(inicio)}', head(nome)).decode('utf-8', 'replace')
+    todos = set(blobs_mensais)
+    for l in bruto.splitlines():
+        if l.startswith(':'):
+            meta, caminho = l.split('\t', 1)
+            if eh_py(caminho):
+                todos |= {b for b in meta.split()[2:4] if set(b) != {'0'}}
+    return len(blobs_mensais), len(todos)
+
+
 def arquivos_por_mes(nome, repo, adocao):
-    """Número de .py no último commit de cada mês da janela (só precisa das árvores)."""
-    cont = {}
+    """Número de .py no último commit de cada mês da janela (só precisa das árvores) e os blobs vistos."""
+    cont, blobs = {}, set()
     for f in meses_da_janela(adocao):
         sha = git(repo, 'rev-list', '-1', '--first-parent', f'--before={data_git(f)}', head(nome)).decode().strip()
         if sha:
-            cont[(f - pd.DateOffset(months=1)).strftime('%Y-%m')] = len(arvore_py(repo, sha))
-    return cont
+            arvore = arvore_py(repo, sha)
+            cont[(f - pd.DateOffset(months=1)).strftime('%Y-%m')] = len(arvore)
+            blobs |= {b for _, b in arvore}
+    return cont, blobs
 
 
 def executar(nome):
@@ -125,7 +142,8 @@ def executar(nome):
             motivos.append('PRs do AIDev não localizados')
         if adocao > ADOCAO_MAXIMA:
             motivos.append('adoção após 31/08/2025')
-        cont = arquivos_por_mes(nome, repo_para_historico(nome), adocao)
+        cont, blobs = arquivos_por_mes(nome, repo_para_historico(nome), adocao)
+        res['blobs_mensais'], res['blobs_janela'] = blobs_da_janela(nome, repo_para_historico(nome), adocao, blobs)
         mes_a = adocao.strftime('%Y-%m')
         res.update(max_arquivos_py=max(cont.values(), default=0),
                    meses_observados=sum(1 for m in cont if m >= mes_a))
@@ -135,5 +153,13 @@ def executar(nome):
             motivos.append('sem Python suficiente')
         if res['meses_observados'] < MIN_MESES_OBSERVADOS:
             motivos.append('meses insuficientes após a adoção')
+    if len(ag):
+        d = adocao.normalize()
+        pre_d = int(((h.data >= d - pd.DateOffset(months=12)) & (h.data < d)).sum())
+        res['commits_12m_antes_meia_noite'] = pre_d
+        res['meia_noite_muda_inclusao'] = bool(
+            (pre_d < MIN_COMMITS_ANTES) != (pre12 < MIN_COMMITS_ANTES)
+            or (h.data.min() > d - pd.DateOffset(months=MIN_MESES_ANTES))
+            != (h.data.min() > adocao - pd.DateOffset(months=MIN_MESES_ANTES)))
     res['motivos'] = motivos
     gravar_json(pasta(nome) / 'atribuicao.json', res)

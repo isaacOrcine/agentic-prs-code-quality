@@ -18,6 +18,14 @@ PALAVRAS = re.compile(r'\b(lint\w*|ruff|flake8|black|format(?:ting|ted|ter)?|sty
 ARQ_LINTER = {'ruff.toml', '.ruff.toml', '.flake8', '.pylintrc', 'pylintrc'}
 ARQ_MISTO = {'pyproject.toml', 'setup.cfg', 'tox.ini', '.pre-commit-config.yaml'}
 FERRAMENTAS = ('ruff', 'black', 'flake8', 'pylint', 'isort')
+ROBO_DEPENDENCIA = re.compile(r'dependabot|renovate|pyup|pre-commit-ci', re.I)
+TITULO_DEPENDENCIA = re.compile(
+    r'\((?:deps|deps-dev)\)|\bbump(?:s|ed)?\b.*\bfrom\b.*\bto\b|pre-commit (?:hooks? )?auto-?update'
+    r'|\b(?:update|upgrade|bump)(?:s|d|ed)?\b.*\bdependenc', re.I)
+
+
+def eh_atualizacao_de_dependencia(autor, email, titulo):
+    return bool(ROBO_DEPENDENCIA.search(f'{autor} {email}') or TITULO_DEPENDENCIA.search(titulo))
 
 
 def secoes_linter(arquivo, texto):
@@ -55,6 +63,7 @@ def executar(nome):
     h = ler_commits(nome)
     msg = ler_historico(nome).set_index('sha').msg.to_dict()
     humano = dict(zip(h.sha, ~h.is_agente))
+    quem = dict(zip(h.sha, zip(h.autor, h.email)))
     linhas = []
     for t in s.commits.itertuples():
         if not humano.get(t.sha, False):
@@ -68,9 +77,10 @@ def executar(nome):
                  d_avisos=t.d_avisos, d_complexidade=t.d_compl, d_sloc=t.d_sloc, d_satd=t.d_satd, d_cc=t.d_cc,
                  d_funcoes=t.d_nf, avisos_antes=t.avisos_antes)
         r['mensagem'] = r['msg_titulo'] or r['msg_corpo']
+        r['dependencia'] = eh_atualizacao_de_dependencia(*quem[t.sha], titulo)
         if r['mensagem'] or r['config'] or r['queda']:
             linhas.append(r)
     pd.DataFrame(linhas, columns=['repo', 'sha', 'data', 'mes', 'titulo', 'msg_titulo', 'msg_corpo', 'mensagem',
-                                  'config', 'queda', 'd_avisos', 'd_complexidade', 'd_sloc', 'd_satd', 'd_cc',
+                                  'config', 'queda', 'dependencia', 'd_avisos', 'd_complexidade', 'd_sloc', 'd_satd', 'd_cc',
                                   'd_funcoes', 'avisos_antes']).to_csv(pasta(nome) / 'limpezas.csv', index=False)
     return dict(commits=len(s.commits), limpezas=len(linhas), fecha_com_head=s.fecha)

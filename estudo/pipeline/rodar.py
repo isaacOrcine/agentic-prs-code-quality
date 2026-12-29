@@ -21,7 +21,7 @@ from threading import Lock
 import pandas as pd
 
 import candidatos as mod_candidatos
-from comum import COLETA, FIM, LOGS, OUT, REPOS, agora, chave, gravar_json, ler_json, pasta
+from comum import COLETA, ESTUDO, FIM, LOGS, OUT, REPOS, agora, chave, gravar_json, ler_json, pasta
 
 # (etapa, módulo, função, timeout em segundos)
 ETAPAS = [
@@ -57,7 +57,7 @@ def excluido(nome):
     return [falha['motivo']] if falha else []
 
 
-def projeto(nome):
+def projeto(nome, ate=None):
     (pasta(nome) / 'falha.json').unlink(missing_ok=True)      # falhas anteriores são tentadas de novo
     for etapa, _, _, limite in ETAPAS:
         if excluido(nome):
@@ -67,6 +67,8 @@ def projeto(nome):
             m = ler_json(marca)
             if (m['coleta'], m['fim']) != (str(COLETA), str(FIM)):
                 sys.exit(f'{nome}: {etapa} foi feita com outra coleta/fim; apague a pasta do projeto para refazer')
+            if etapa == ate:
+                break
             continue
         log = LOGS / f'{chave(nome)}__{etapa}.log'
         try:
@@ -76,6 +78,7 @@ def projeto(nome):
             erro = None if r.returncode == 0 else (log.read_text().strip().splitlines() or ['?'])[-1]
         except subprocess.TimeoutExpired:
             erro = f'timeout de {limite} s'
+        erro = erro and erro.replace(str(ESTUDO.parent) + '/', '')
         if erro:
             if 'clone falhou' in erro and ('not found' in erro or 'could not read Username' in erro):
                 motivo = 'repositório indisponível'
@@ -88,9 +91,26 @@ def projeto(nome):
                 f.write(f'{agora()}\t{nome}\t{etapa}\t{erro}\n')
             break
         print(f'{nome}: {etapa} ok ({ler_json(marca)["segundos"]} s)', flush=True)
+        if etapa == ate:
+            break
     if excluido(nome):
         shutil.rmtree(REPOS / f'{chave(nome)}__triagem', ignore_errors=True)
         print(f'{nome}: excluído ({"; ".join(excluido(nome))})', flush=True)
+
+
+CRITERIOS = ['adocao', 'commits_12m_antes', 'meses_historico_antes', 'prs_aidev', 'prs_localizados',
+             'max_arquivos_py', 'meses_observados']
+
+
+def valores_dos_criterios(nome):
+    """Valor real de cada critério; vazio quando não há como calcular (sem clone ou sem commit de agente)."""
+    p = OUT / 'projetos' / chave(nome)
+    a = ler_json(p / 'atribuicao.json') or {}
+    v = {k: a.get(k) for k in CRITERIOS}
+    if a.get('adocao_ts'):
+        datas = pd.to_datetime(pd.read_csv(p / 'commits_atribuidos.csv', usecols=['data']).data, utc=True)
+        v['meses_historico_antes'] = round((pd.Timestamp(a['adocao_ts']) - datas.min()).days / 30.4375, 1)
+    return v
 
 
 def tabelas(nomes_todos):
@@ -103,9 +123,11 @@ def tabelas(nomes_todos):
         m = excluido(nome)
         falha = ler_json(p / 'falha.json') or {}
         concluido = (p / '.ok_verificacoes').exists() and not m
-        situ.append(dict(projeto=nome, situacao='excluído' if m else 'incluído' if concluido else 'pendente'))
+        situ.append(dict(projeto=nome, situacao='excluído' if m else 'incluído' if concluido
+                         else 'aprovado na triagem' if (p / '.ok_atribuicao').exists() else 'pendente'))
         if m:
-            excl.append(dict(projeto=nome, motivo=m[0], todos_os_motivos='; '.join(m), detalhe=falha.get('erro', '')))
+            excl.append(dict(projeto=nome, motivo=m[0], todos_os_motivos='; '.join(m), **valores_dos_criterios(nome),
+                             detalhe=falha.get('erro', '')))
         if (p / 'verificacoes.json').exists():
             ver.append(ler_json(p / 'verificacoes.json'))
         for etapa, *_ in ETAPAS:
@@ -114,7 +136,13 @@ def tabelas(nomes_todos):
                 tempos.append(dict(projeto=nome, etapa=etapa, **{k: v for k, v in x.items()
                                                                 if k not in ('coleta', 'fim')}))
     pd.DataFrame(situ, columns=['projeto', 'situacao']).to_csv(OUT / 'situacao.csv', index=False)
-    pd.DataFrame(excl, columns=['projeto', 'motivo', 'todos_os_motivos', 'detalhe']).to_csv(OUT / 'exclusoes.csv', index=False)
+    colunas = ['projeto', 'motivo', 'todos_os_motivos', *CRITERIOS, 'detalhe']
+    pd.DataFrame(excl, columns=colunas).astype({c: 'Int64' for c in CRITERIOS if c != 'meses_historico_antes' and c != 'adocao'}
+                                               ).to_csv(OUT / 'exclusoes.csv', index=False)
+    pd.DataFrame([dict(projeto=s['projeto'], situacao=s['situacao'], **valores_dos_criterios(s['projeto']),
+                       **{k: (ler_json(OUT / 'projetos' / chave(s['projeto']) / 'atribuicao.json') or {}).get(k)
+                          for k in ['blobs_mensais', 'blobs_janela', 'commits', 'commits_12m_antes_meia_noite',
+                                    'meia_noite_muda_inclusao']}) for s in situ]).to_csv(OUT / 'triagem.csv', index=False)
     pd.DataFrame(ver).to_csv(OUT / 'verificacoes.csv', index=False)
     pd.DataFrame(tempos).to_csv(OUT / 'tempos.csv', index=False)
     resumos_sensibilidade([r['projeto'] for r in situ if r['situacao'] == 'incluído'])
@@ -137,10 +165,11 @@ def resumos_sensibilidade(incluidos):
                          mantidos_regra_de_funcao=int((r.mantido_por_ast & funcao).sum()),
                          mantidos_por_so_regra=int(r.mantido_por_regra.sum())))
         x = pd.read_csv(p / 'limpezas.csv')
-        limp.append(dict(projeto=nome, commits_marcados=len(x), mensagem=int(x.mensagem.sum()),
-                         mensagem_titulo=int(x.msg_titulo.sum()),
-                         mensagem_sem_mudar_avisos=int((x.mensagem & (x.d_avisos == 0)).sum()),
-                         mensagem_bump_de_dependencia=int((x.mensagem & x.titulo.str.contains(r'bump|\(deps', case=False)).sum()),
+        # três versões do critério de mensagem; config e queda ficam separados
+        limp.append(dict(projeto=nome, commits_marcados=len(x),
+                         a_mensagem=int(x.mensagem.sum()),
+                         b_mensagem_sem_dependencia=int((x.mensagem & ~x.dependencia).sum()),
+                         c_mensagem_e_muda_avisos=int((x.mensagem & (x.d_avisos != 0)).sum()),
                          config=int(x.config.sum()), queda=int(x.queda.sum())))
     pd.DataFrame(ast_).to_csv(OUT / 'sensibilidade_ast.csv', index=False)
     pd.DataFrame(limp).to_csv(OUT / 'limpezas_resumo.csv', index=False)
@@ -154,6 +183,7 @@ def main():
     ap.add_argument('--paralelo', type=int, default=1)
     ap.add_argument('--coleta')
     ap.add_argument('--fim')
+    ap.add_argument('--ate', choices=[e[0] for e in ETAPAS], help='para depois desta etapa')
     ap.add_argument('--worker', nargs=2)
     a = ap.parse_args()
     if a.worker:
@@ -176,7 +206,7 @@ def main():
     if faltam:
         sys.exit(f'fora dos candidatos: {faltam}')
     with ThreadPoolExecutor(a.paralelo) as ex:
-        list(ex.map(projeto, nomes))
+        list(ex.map(lambda n: projeto(n, a.ate), nomes))
     tabelas(todos)
 
 
