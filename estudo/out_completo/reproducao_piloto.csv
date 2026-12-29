@@ -1,0 +1,39 @@
+item,igual,detalhe
+numbagg/log.txt,True,bytes
+numbagg/commits_atribuidos.csv,True,bytes
+numbagg/alteracoes.csv,True,bytes
+numbagg/avisos_introduzidos.csv,True,bytes
+numbagg/arquivos_mensais,True,669 linhas
+numbagg/avisos_por_blob,True,561 linhas
+HARK/log.txt,True,bytes
+HARK/commits_atribuidos.csv,True,bytes
+HARK/alteracoes.csv,True,bytes
+HARK/avisos_introduzidos.csv,True,bytes
+HARK/arquivos_mensais,True,3667 linhas
+HARK/avisos_por_blob,True,9376 linhas
+DDNS/log.txt,True,bytes
+DDNS/commits_atribuidos.csv,True,bytes
+DDNS/alteracoes.csv,True,bytes
+DDNS/avisos_introduzidos.csv,True,bytes
+DDNS/arquivos_mensais,True,1519 linhas
+DDNS/avisos_por_blob,True,600 linhas
+diffyscan/log.txt,True,bytes
+diffyscan/commits_atribuidos.csv,True,bytes
+diffyscan/alteracoes.csv,True,bytes
+diffyscan/avisos_introduzidos.csv,True,bytes
+diffyscan/arquivos_mensais,True,538 linhas
+diffyscan/avisos_por_blob,True,611 linhas
+PyAirbyte/log.txt,True,bytes
+PyAirbyte/commits_atribuidos.csv,True,bytes
+PyAirbyte/alteracoes.csv,True,bytes
+PyAirbyte/avisos_introduzidos.csv,True,bytes
+PyAirbyte/arquivos_mensais,True,5495 linhas
+PyAirbyte/avisos_por_blob,True,1588 linhas
+sens_avisos_introduzidos_regra,True,489 linhas
+qp1_faixas,True,todas as células
+artigo_qp1_complexidade_kloc,True,todas as células
+qp2_taxas,True,5 linhas
+qp2_por_projeto,True,5 linhas
+qp3_intensidade,True,5 linhas
+qp3_por_agente,True,6 linhas
+qp4_resumo,True,2 linhas

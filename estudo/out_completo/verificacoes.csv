@@ -1,0 +1,8 @@
+projeto,commits_log,commits_rev_list,commits_csv,historico_confere,discordancias_aidev_assinatura,assinatura_mais_antiga,adocao,primeiro_pr_aidev,prs_aidev,prs_nao_localizados,arquivos_u,soma_delta_avisos_u,avisos_introduzidos,ainda_presentes,corrigidos,em_arquivos_apagados,totais_fecham
+numbagg/numbagg,791,791,791,True,0,2025-07-21,2025-06-17,2025-06-17,12,0,2,0,47,29,17,1,True
+econ-ark/HARK,1063,1063,1063,True,0,2025-10-10,2025-05-20,2025-05-20,8,0,63,0,43,32,11,0,True
+NewFuture/DDNS,596,596,596,True,0,2025-07-17,2025-07-01,2025-07-01,13,0,2,0,271,211,55,5,True
+lidofinance/diffyscan,193,193,193,True,0,,2025-05-22,2025-05-22,6,0,0,0,25,12,13,0,True
+mangiucugna/json_repair,577,577,577,True,0,2026-03-03,2025-05-18,2025-05-18,5,0,1,0,2,0,2,0,True
+airbytehq/PyAirbyte,588,588,588,True,0,2025-05-16,2025-01-28,2025-01-28,14,5,69,0,173,147,24,2,True
+janbjorge/pgqueuer,878,878,878,True,0,,2025-06-04,2025-06-04,17,0,3,0,1,1,0,0,True

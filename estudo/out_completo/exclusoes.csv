@@ -1,0 +1,5 @@
+projeto,motivo,todos_os_motivos,detalhe
+johnpaulett/python-hl7,menos de 30 commits nos 12 meses antes da adoção,menos de 30 commits nos 12 meses antes da adoção,
+ikamensh/flynt,menos de 30 commits nos 12 meses antes da adoção,menos de 30 commits nos 12 meses antes da adoção,
+microsoft/onnxscript,repositório indisponível,repositório indisponível,RuntimeError: clone falhou: Cloning into '/Users/isaacorcine/Desktop/artigo ES/estudo/repos_completo/microsoft__onnxscript__triagem.parcial'... remote: Repository not found. fatal: repository 'https://github.com/microsoft/onnxscript/' not found
+vlm-run/vlmrun-hub,menos de 12 meses de histórico antes da adoção,menos de 12 meses de histórico antes da adoção; menos de 30 commits nos 12 meses antes da adoção,

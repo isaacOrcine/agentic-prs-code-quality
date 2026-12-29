@@ -1,0 +1,8 @@
+projeto,avisos,removido_nos_dois,so_texto,so_ast,presente_nos_dois,corrigidos_texto,mantidos_pela_ast,mantidos_comando_identico,mantidos_regra_de_funcao,mantidos_por_so_regra
+numbagg/numbagg,47,18,0,3,26,17,0,0,0,7
+econ-ark/HARK,43,11,0,0,32,11,0,0,0,0
+NewFuture/DDNS,271,46,14,0,211,55,22,8,14,35
+lidofinance/diffyscan,25,13,0,1,11,13,0,0,0,1
+mangiucugna/json_repair,2,1,1,0,0,2,1,1,0,1
+airbytehq/PyAirbyte,173,24,2,1,146,24,2,0,2,3
+janbjorge/pgqueuer,1,0,0,1,0,0,0,0,0,0
