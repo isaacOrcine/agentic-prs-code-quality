@@ -31,6 +31,27 @@ para conferir o piloto, e grava em `out_completo/conferencia_adocao_piloto.csv` 
 - **Callaway e Sant'Anna:** só com controles ainda não tratados, sem estimar além do horizonte de
   `horizonte_cs.csv`.
 
+- **PRs do AIDev sem explicação:** projetos com mais de 20% dos PRs do AIDev (mesclados) ainda na classe (e)
+  abaixo ficam numa análise de sensibilidade, com resultados com e sem eles. Não é critério de exclusão.
+
+## PRs do AIDev não localizados pelo número ou SHA
+
+`investigar_prs.py` consulta a API do GitHub só para esses PRs e classifica cada um na primeira classe que
+couber (regras fixadas antes da consulta):
+
+- **(a) merge_commit_sha:** o `merge_commit_sha` está no first-parent da branch principal, até o corte. Em PR
+  integrado por rebase, entram também os commits anteriores cujos títulos batem com os commits do PR.
+- **(b) patch-id:** um commit do first-parent entre 1 dia antes da criação e 2 dias depois do merge tem o
+  mesmo `git patch-id --stable` do diff do PR.
+- **(c) outra branch:** a branch de destino não é a principal, ou o `merge_commit_sha` é ancestral da
+  principal sem estar no first-parent.
+- **(d) revertido ou reescrito:** há commit de reversão citando o PR ou o SHA; ou o destino era a principal e
+  o `merge_commit_sha` não é mais ancestral dela; ou um único commit, a até 2 dias do merge, altera exatamente
+  os mesmos arquivos com diff diferente.
+- **(e) sem explicação.**
+
+Só (a) e (b) passam a ser atribuídos a agente (`out_completo/prs_localizados_extra.csv`).
+
 ## Identidade dos avisos
 
 Principal: par (regra, texto da linha). Sensibilidades: só a regra (notebook 04b) e AST.
