@@ -1,0 +1,11 @@
+grupo,metrica,projetos,mediana,ic_inf,ic_sup
+Pré-adoção: alterados,avisos_por_kloc,44,13.45,9.790000000000001,17.9
+Pré-adoção: alterados,complexidade_por_kloc,44,174.45,159.8,203.25875
+"Pós: existentes, só humanos (H)",avisos_por_kloc,51,8.8,5.6,12.8
+"Pós: existentes, só humanos (H)",complexidade_por_kloc,51,183.2,165.8,192.5
+"Pós: existentes, tocados por agente (A)",avisos_por_kloc,53,11.1,8.9,13.6
+"Pós: existentes, tocados por agente (A)",complexidade_por_kloc,53,187.8,176.4,203.8
+"Pós: novos, criados por humanos",avisos_por_kloc,52,8.600000000000001,7.1,10.899999999999999
+"Pós: novos, criados por humanos",complexidade_por_kloc,52,215.45,201.8,226.85
+"Pós: novos, criados por agente",avisos_por_kloc,47,6.5,4.59,9.6
+"Pós: novos, criados por agente",complexidade_por_kloc,47,211.9,179.8,236.1

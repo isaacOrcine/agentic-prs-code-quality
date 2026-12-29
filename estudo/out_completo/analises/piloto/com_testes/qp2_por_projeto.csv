@@ -1,0 +1,26 @@
+projeto,grupo,arquivos,kloc_adicionada,avisos_por_kloc,complexidade_por_kloc
+numbagg/numbagg,Pré-adoção: alterados,11,0.028,0.0,178.6
+numbagg/numbagg,"Pós: existentes, só humanos (H)",4,0.035,0.0,57.1
+numbagg/numbagg,"Pós: existentes, tocados por agente (A)",16,0.908,13.2,215.9
+numbagg/numbagg,"Pós: novos, criados por humanos",3,0.234,0.0,320.5
+numbagg/numbagg,"Pós: novos, criados por agente",4,1.169,10.3,244.7
+econ-ark/HARK,Pré-adoção: alterados,47,1.156,50.2,169.6
+econ-ark/HARK,"Pós: existentes, só humanos (H)",44,1.079,5.6,116.8
+econ-ark/HARK,"Pós: existentes, tocados por agente (A)",12,1.244,-8.8,209.8
+econ-ark/HARK,"Pós: novos, criados por humanos",86,18.341,20.1,190.1
+econ-ark/HARK,"Pós: novos, criados por agente",0,0.0,,
+NewFuture/DDNS,Pré-adoção: alterados,1,0.0,,
+NewFuture/DDNS,"Pós: existentes, só humanos (H)",2,0.0,,
+NewFuture/DDNS,"Pós: existentes, tocados por agente (A)",13,0.233,21.5,137.3
+NewFuture/DDNS,"Pós: novos, criados por humanos",45,14.016,10.4,219.3
+NewFuture/DDNS,"Pós: novos, criados por agente",49,7.912,9.5,191.2
+lidofinance/diffyscan,Pré-adoção: alterados,0,0.0,,
+lidofinance/diffyscan,"Pós: existentes, só humanos (H)",12,0.577,-8.7,175.0
+lidofinance/diffyscan,"Pós: existentes, tocados por agente (A)",3,1.258,15.9,242.4
+lidofinance/diffyscan,"Pós: novos, criados por humanos",17,3.932,5.1,235.2
+lidofinance/diffyscan,"Pós: novos, criados por agente",4,0.339,5.9,197.6
+airbytehq/PyAirbyte,Pré-adoção: alterados,20,0.341,-5.9,85.0
+airbytehq/PyAirbyte,"Pós: existentes, só humanos (H)",8,0.063,0.0,190.5
+airbytehq/PyAirbyte,"Pós: existentes, tocados por agente (A)",84,4.721,8.9,158.4
+airbytehq/PyAirbyte,"Pós: novos, criados por humanos",9,5.236,4.6,153.6
+airbytehq/PyAirbyte,"Pós: novos, criados por agente",107,31.154,3.6,157.1

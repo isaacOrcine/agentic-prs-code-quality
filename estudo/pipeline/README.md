@@ -8,6 +8,18 @@
     python comparar_piloto.py        # confere o piloto contra estudo/out/
     python comparar_reclone.py dono/repo <saida>   # confere um projeto refeito de um clone novo
 
+Depois do processamento:
+
+    python coortes.py                # coortes e horizonte
+    python investigar_prs.py         # PRs não localizados (usa a API do GitHub)
+    python presenca_prs.py
+    python sens_integradores.py      # sensibilidade dos commits integradores
+    python descritivas.py --saida ../out_completo/analises/descritivas
+    python descritivas.py --projetos <5 do piloto> --saida ../out_completo/analises/piloto
+    python inferencia.py             # cerca de 15 min; usa callaway.R (R com o pacote did)
+    python amostra_validacao.py      # e --calcular depois de preencher
+    python gerar_relatorio.py        # out_completo/relatorio.md
+
 Versões em `requirements.txt` e `package.json` (`npm install`). Corte do histórico: `--coleta`
 (padrão 2026-10-27T09:16:51Z). Fim da janela mensal: `--fim` (padrão 2026-10-01).
 
@@ -25,7 +37,7 @@ para conferir o piloto, e grava em `out_completo/conferencia_adocao_piloto.csv` 
   principal de cada projeto no AIDev (coluna `agente` de `candidatos.csv`). Na triagem: OpenAI Codex, Devin e
   Copilot. Cursor e Claude Code são apenas descritivos.
 - **Pouco Python:** não é critério de exclusão. Há uma sensibilidade sem os projetos com menos de 1.000 SLOC
-  de Python (com testes) no mês −1; a lista fica em `analises/pouco_python.csv`.
+  de Python (com testes) no mês −1; a lista fica em `analises/descritivas/pouco_python.csv`.
 - **Critérios de inclusão:** não mudam. `perto_do_limite.csv` lista, só para informação, os excluídos com
   pelo menos 10 meses de histórico, 20 commits, ou no máximo 7.000 arquivos, conforme o critério não cumprido.
 - **Callaway e Sant'Anna:** só com controles ainda não tratados, sem estimar além do horizonte de

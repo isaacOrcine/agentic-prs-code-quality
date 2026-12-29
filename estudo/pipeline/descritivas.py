@@ -145,6 +145,7 @@ def qp2_e_intensidade(F, nomes, testes, adocao_fn=adocao_de):
     med = por_proj.groupby('grupo', sort=False)[['avisos_por_kloc', 'complexidade_por_kloc']].agg(['median', 'count'])
     med.columns = ['_'.join(c) for c in med.columns]
     sanidade = int(Q2[Q2.grupo == 'U'].d_avisos.sum())
+    qp2_e_intensidade.Q2 = Q2          # tabela por arquivo, para a regressão de inferencia.py
     return agregado, por_proj, med.reset_index(), pd.DataFrame(intens), sanidade
 
 

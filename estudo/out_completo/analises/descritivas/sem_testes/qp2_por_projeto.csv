@@ -1,0 +1,271 @@
+projeto,grupo,arquivos,kloc_adicionada,avisos_por_kloc,complexidade_por_kloc
+leonteale/pentestpackage,Pré-adoção: alterados,0,0.0,,
+leonteale/pentestpackage,"Pós: existentes, só humanos (H)",0,0.0,,
+leonteale/pentestpackage,"Pós: existentes, tocados por agente (A)",1,0.001,0.0,0.0
+leonteale/pentestpackage,"Pós: novos, criados por humanos",0,0.0,,
+leonteale/pentestpackage,"Pós: novos, criados por agente",1,0.132,15.2,272.7
+numbagg/numbagg,Pré-adoção: alterados,4,0.0,,
+numbagg/numbagg,"Pós: existentes, só humanos (H)",1,0.023,0.0,0.0
+numbagg/numbagg,"Pós: existentes, tocados por agente (A)",7,0.385,18.2,192.2
+numbagg/numbagg,"Pós: novos, criados por humanos",0,0.0,,
+numbagg/numbagg,"Pós: novos, criados por agente",1,0.329,27.4,209.7
+econ-ark/HARK,Pré-adoção: alterados,31,1.017,42.3,147.5
+econ-ark/HARK,"Pós: existentes, só humanos (H)",36,1.074,5.6,116.4
+econ-ark/HARK,"Pós: existentes, tocados por agente (A)",10,1.232,-8.1,211.0
+econ-ark/HARK,"Pós: novos, criados por humanos",24,6.995,29.0,187.6
+econ-ark/HARK,"Pós: novos, criados por agente",0,0.0,,
+NewFuture/DDNS,Pré-adoção: alterados,1,0.0,,
+NewFuture/DDNS,"Pós: existentes, só humanos (H)",2,0.0,,
+NewFuture/DDNS,"Pós: existentes, tocados por agente (A)",13,0.233,21.5,137.3
+NewFuture/DDNS,"Pós: novos, criados por humanos",20,4.908,20.2,362.3
+NewFuture/DDNS,"Pós: novos, criados por agente",17,1.217,27.1,385.4
+commaai/opendbc,Pré-adoção: alterados,0,0.0,,
+commaai/opendbc,"Pós: existentes, só humanos (H)",112,1.23,3.3,139.0
+commaai/opendbc,"Pós: existentes, tocados por agente (A)",16,0.663,9.0,298.6
+commaai/opendbc,"Pós: novos, criados por humanos",30,1.496,23.4,272.1
+commaai/opendbc,"Pós: novos, criados por agente",1,0.034,58.8,264.7
+simonw/simonwillisonblog,Pré-adoção: alterados,15,0.302,-13.2,152.3
+simonw/simonwillisonblog,"Pós: existentes, só humanos (H)",10,0.121,-16.5,132.2
+simonw/simonwillisonblog,"Pós: existentes, tocados por agente (A)",12,5.934,10.3,176.4
+simonw/simonwillisonblog,"Pós: novos, criados por humanos",52,2.183,6.0,164.0
+simonw/simonwillisonblog,"Pós: novos, criados por agente",18,0.818,0.0,100.2
+mlflow/mlflow,Pré-adoção: alterados,465,14.662,13.9,175.6
+mlflow/mlflow,"Pós: existentes, só humanos (H)",133,0.525,22.9,165.7
+mlflow/mlflow,"Pós: existentes, tocados por agente (A)",438,46.355,12.8,190.0
+mlflow/mlflow,"Pós: novos, criados por humanos",381,50.749,13.1,205.2
+mlflow/mlflow,"Pós: novos, criados por agente",347,47.383,11.7,197.7
+python/python-docs-zh-tw,Pré-adoção: alterados,0,0.0,,
+python/python-docs-zh-tw,"Pós: existentes, só humanos (H)",1,0.021,47.6,-95.2
+python/python-docs-zh-tw,"Pós: existentes, tocados por agente (A)",0,0.0,,
+python/python-docs-zh-tw,"Pós: novos, criados por humanos",0,0.0,,
+python/python-docs-zh-tw,"Pós: novos, criados por agente",0,0.0,,
+saturday06/VRM-Addon-for-Blender,Pré-adoção: alterados,75,7.26,1.7,216.1
+saturday06/VRM-Addon-for-Blender,"Pós: existentes, só humanos (H)",96,8.119,5.9,242.1
+saturday06/VRM-Addon-for-Blender,"Pós: existentes, tocados por agente (A)",8,0.623,16.1,81.9
+saturday06/VRM-Addon-for-Blender,"Pós: novos, criados por humanos",61,8.764,10.6,165.7
+saturday06/VRM-Addon-for-Blender,"Pós: novos, criados por agente",0,0.0,,
+cartography-cncf/cartography,Pré-adoção: alterados,188,6.478,1.5,31.0
+cartography-cncf/cartography,"Pós: existentes, só humanos (H)",170,5.227,3.3,88.8
+cartography-cncf/cartography,"Pós: existentes, tocados por agente (A)",104,15.719,7.8,122.0
+cartography-cncf/cartography,"Pós: novos, criados por humanos",1569,179.314,3.8,97.4
+cartography-cncf/cartography,"Pós: novos, criados por agente",300,39.097,1.7,92.8
+microsoft/lisa,Pré-adoção: alterados,187,5.603,18.4,182.2
+microsoft/lisa,"Pós: existentes, só humanos (H)",199,5.434,18.8,194.1
+microsoft/lisa,"Pós: existentes, tocados por agente (A)",76,6.871,11.4,184.1
+microsoft/lisa,"Pós: novos, criados por humanos",227,58.901,11.1,142.7
+microsoft/lisa,"Pós: novos, criados por agente",3,0.925,5.4,209.7
+bentoml/BentoML,Pré-adoção: alterados,119,3.204,9.7,214.7
+bentoml/BentoML,"Pós: existentes, só humanos (H)",146,1.81,16.0,255.2
+bentoml/BentoML,"Pós: existentes, tocados por agente (A)",6,0.195,-102.6,159.0
+bentoml/BentoML,"Pós: novos, criados por humanos",23,7.426,8.1,164.2
+bentoml/BentoML,"Pós: novos, criados por agente",0,0.0,,
+3rdIteration/btcrecover,Pré-adoção: alterados,5,0.263,95.1,289.0
+3rdIteration/btcrecover,"Pós: existentes, só humanos (H)",8,0.392,15.3,160.7
+3rdIteration/btcrecover,"Pós: existentes, tocados por agente (A)",10,1.979,27.8,262.8
+3rdIteration/btcrecover,"Pós: novos, criados por humanos",15,3.555,27.8,243.6
+3rdIteration/btcrecover,"Pós: novos, criados por agente",7,7.205,19.3,211.9
+microsoft/Olive,Pré-adoção: alterados,189,3.763,12.0,274.5
+microsoft/Olive,"Pós: existentes, só humanos (H)",60,0.992,27.2,238.9
+microsoft/Olive,"Pós: existentes, tocados por agente (A)",89,5.524,20.3,323.7
+microsoft/Olive,"Pós: novos, criados por humanos",160,25.865,17.4,246.3
+microsoft/Olive,"Pós: novos, criados por agente",17,6.513,12.0,274.2
+jeroenterheerdt/HAsmartirrigation,Pré-adoção: alterados,25,0.339,-56.0,100.3
+jeroenterheerdt/HAsmartirrigation,"Pós: existentes, só humanos (H)",14,0.155,-12.9,122.6
+jeroenterheerdt/HAsmartirrigation,"Pós: existentes, tocados por agente (A)",9,2.417,-1.7,182.0
+jeroenterheerdt/HAsmartirrigation,"Pós: novos, criados por humanos",31,7.183,11.0,258.4
+jeroenterheerdt/HAsmartirrigation,"Pós: novos, criados por agente",2,0.745,1.3,252.3
+airbytehq/airbyte,Pré-adoção: alterados,1033,5.974,20.9,185.0
+airbytehq/airbyte,"Pós: existentes, só humanos (H)",293,2.059,18.0,212.2
+airbytehq/airbyte,"Pós: existentes, tocados por agente (A)",183,4.788,9.0,231.0
+airbytehq/airbyte,"Pós: novos, criados por humanos",172,12.291,19.5,321.5
+airbytehq/airbyte,"Pós: novos, criados por agente",138,7.48,9.1,306.0
+Pioreactor/pioreactor,Pré-adoção: alterados,59,1.487,12.8,220.6
+Pioreactor/pioreactor,"Pós: existentes, só humanos (H)",13,0.136,0.0,154.4
+Pioreactor/pioreactor,"Pós: existentes, tocados por agente (A)",25,0.164,48.8,213.4
+Pioreactor/pioreactor,"Pós: novos, criados por humanos",171,43.962,14.0,228.3
+Pioreactor/pioreactor,"Pós: novos, criados por agente",0,0.0,,
+zenml-io/zenml,Pré-adoção: alterados,534,11.285,18.6,154.6
+zenml-io/zenml,"Pós: existentes, só humanos (H)",583,22.468,9.9,154.4
+zenml-io/zenml,"Pós: existentes, tocados por agente (A)",57,7.993,12.6,120.4
+zenml-io/zenml,"Pós: novos, criados por humanos",592,69.96,10.0,159.0
+zenml-io/zenml,"Pós: novos, criados por agente",24,1.081,5.6,129.5
+microsoft/AzureTRE,Pré-adoção: alterados,40,0.226,22.1,327.4
+microsoft/AzureTRE,"Pós: existentes, só humanos (H)",87,0.368,38.0,247.3
+microsoft/AzureTRE,"Pós: existentes, tocados por agente (A)",63,0.822,35.3,209.2
+microsoft/AzureTRE,"Pós: novos, criados por humanos",15,0.823,29.2,266.1
+microsoft/AzureTRE,"Pós: novos, criados por agente",0,0.0,,
+skypilot-org/skypilot,Pré-adoção: alterados,172,12.87,21.1,180.5
+skypilot-org/skypilot,"Pós: existentes, só humanos (H)",139,8.356,24.3,211.7
+skypilot-org/skypilot,"Pós: existentes, tocados por agente (A)",89,38.903,17.7,208.5
+skypilot-org/skypilot,"Pós: novos, criados por humanos",382,67.289,18.3,183.3
+skypilot-org/skypilot,"Pós: novos, criados por agente",24,4.036,18.3,180.4
+jaseci-labs/jaseci,Pré-adoção: alterados,55,1.391,20.8,280.4
+jaseci-labs/jaseci,"Pós: existentes, só humanos (H)",95,1.818,24.2,89.1
+jaseci-labs/jaseci,"Pós: existentes, tocados por agente (A)",27,1.605,31.8,388.8
+jaseci-labs/jaseci,"Pós: novos, criados por humanos",197,47.394,14.1,265.6
+jaseci-labs/jaseci,"Pós: novos, criados por agente",4,0.33,36.4,360.6
+writer/writer-framework,Pré-adoção: alterados,15,1.382,25.3,206.9
+writer/writer-framework,"Pós: existentes, só humanos (H)",31,1.084,10.1,231.5
+writer/writer-framework,"Pós: existentes, tocados por agente (A)",6,0.404,22.3,91.6
+writer/writer-framework,"Pós: novos, criados por humanos",17,2.348,25.6,205.7
+writer/writer-framework,"Pós: novos, criados por agente",0,0.0,,
+stanford-crfm/levanter,Pré-adoção: alterados,56,3.078,34.8,260.2
+stanford-crfm/levanter,"Pós: existentes, só humanos (H)",97,1.766,16.4,240.1
+stanford-crfm/levanter,"Pós: existentes, tocados por agente (A)",17,1.245,13.7,208.0
+stanford-crfm/levanter,"Pós: novos, criados por humanos",33,9.835,33.8,151.4
+stanford-crfm/levanter,"Pós: novos, criados por agente",2,0.259,15.4,131.3
+PriorLabs/TabPFN,Pré-adoção: alterados,0,0.0,,
+PriorLabs/TabPFN,"Pós: existentes, só humanos (H)",14,0.145,34.5,117.2
+PriorLabs/TabPFN,"Pós: existentes, tocados por agente (A)",12,3.278,2.7,173.0
+PriorLabs/TabPFN,"Pós: novos, criados por humanos",144,29.146,5.5,191.6
+PriorLabs/TabPFN,"Pós: novos, criados por agente",0,0.0,,
+PyLabRobot/pylabrobot,Pré-adoção: alterados,173,11.999,7.3,28.9
+PyLabRobot/pylabrobot,"Pós: existentes, só humanos (H)",154,5.978,13.2,169.6
+PyLabRobot/pylabrobot,"Pós: existentes, tocados por agente (A)",54,3.027,27.4,260.7
+PyLabRobot/pylabrobot,"Pós: novos, criados por humanos",936,252.994,13.9,182.2
+PyLabRobot/pylabrobot,"Pós: novos, criados por agente",26,5.463,5.9,146.1
+wizarrrr/wizarr,Pré-adoção: alterados,2,0.001,0.0,0.0
+wizarrrr/wizarr,"Pós: existentes, só humanos (H)",3,0.039,307.7,128.2
+wizarrrr/wizarr,"Pós: existentes, tocados por agente (A)",37,7.161,1.3,215.5
+wizarrrr/wizarr,"Pós: novos, criados por humanos",196,22.257,5.7,221.7
+wizarrrr/wizarr,"Pós: novos, criados por agente",28,1.85,3.2,161.1
+TobikoData/sqlmesh,Pré-adoção: alterados,163,9.598,18.8,230.8
+TobikoData/sqlmesh,"Pós: existentes, só humanos (H)",228,8.218,20.6,248.0
+TobikoData/sqlmesh,"Pós: existentes, tocados por agente (A)",13,3.379,18.3,207.8
+TobikoData/sqlmesh,"Pós: novos, criados por humanos",64,7.739,18.1,236.6
+TobikoData/sqlmesh,"Pós: novos, criados por agente",2,0.372,13.4,233.9
+DogukanUrker/FlaskBlog,Pré-adoção: alterados,0,0.0,,
+DogukanUrker/FlaskBlog,"Pós: existentes, só humanos (H)",22,0.067,44.8,74.6
+DogukanUrker/FlaskBlog,"Pós: existentes, tocados por agente (A)",8,0.072,-55.6,-13.9
+DogukanUrker/FlaskBlog,"Pós: novos, criados por humanos",56,1.894,5.8,102.4
+DogukanUrker/FlaskBlog,"Pós: novos, criados por agente",1,0.009,0.0,111.1
+langbot-app/LangBot,Pré-adoção: alterados,71,0.664,141.6,165.7
+langbot-app/LangBot,"Pós: existentes, só humanos (H)",159,0.743,-47.1,390.3
+langbot-app/LangBot,"Pós: existentes, tocados por agente (A)",58,2.277,30.7,316.2
+langbot-app/LangBot,"Pós: novos, criados por humanos",468,70.519,12.9,247.7
+langbot-app/LangBot,"Pós: novos, criados por agente",424,66.822,20.4,238.9
+reflex-dev/reflex-web,Pré-adoção: alterados,50,1.969,3.0,89.4
+reflex-dev/reflex-web,"Pós: existentes, só humanos (H)",70,1.115,-9.0,101.3
+reflex-dev/reflex-web,"Pós: existentes, tocados por agente (A)",37,2.082,6.2,68.7
+reflex-dev/reflex-web,"Pós: novos, criados por humanos",240,15.851,3.2,60.3
+reflex-dev/reflex-web,"Pós: novos, criados por agente",8,1.572,10.2,177.5
+stanfordnlp/dspy,Pré-adoção: alterados,64,0.97,-27.8,252.6
+stanfordnlp/dspy,"Pós: existentes, só humanos (H)",76,2.317,17.7,315.9
+stanfordnlp/dspy,"Pós: existentes, tocados por agente (A)",20,0.858,-12.8,294.9
+stanfordnlp/dspy,"Pós: novos, criados por humanos",151,36.558,12.6,354.2
+stanfordnlp/dspy,"Pós: novos, criados por agente",1,0.164,6.1,243.9
+keephq/keep,Pré-adoção: alterados,145,17.237,76.6,144.9
+keephq/keep,"Pós: existentes, só humanos (H)",93,2.447,25.7,193.3
+keephq/keep,"Pós: existentes, tocados por agente (A)",10,0.779,-20.5,192.6
+keephq/keep,"Pós: novos, criados por humanos",21,1.313,24.4,211.7
+keephq/keep,"Pós: novos, criados por agente",0,0.0,,
+Significant-Gravitas/AutoGPT,Pré-adoção: alterados,0,0.0,,
+Significant-Gravitas/AutoGPT,"Pós: existentes, só humanos (H)",91,2.332,10.3,146.7
+Significant-Gravitas/AutoGPT,"Pós: existentes, tocados por agente (A)",196,29.365,10.9,160.5
+Significant-Gravitas/AutoGPT,"Pós: novos, criados por humanos",955,185.905,10.2,185.0
+Significant-Gravitas/AutoGPT,"Pós: novos, criados por agente",314,56.147,7.2,193.5
+dropseed/plain,Pré-adoção: alterados,0,0.0,,
+dropseed/plain,"Pós: existentes, só humanos (H)",338,4.063,-5.2,128.0
+dropseed/plain,"Pós: existentes, tocados por agente (A)",66,1.43,14.0,71.3
+dropseed/plain,"Pós: novos, criados por humanos",510,51.831,12.2,258.6
+dropseed/plain,"Pós: novos, criados por agente",0,0.0,,
+lidofinance/diffyscan,Pré-adoção: alterados,0,0.0,,
+lidofinance/diffyscan,"Pós: existentes, só humanos (H)",12,0.577,-8.7,175.0
+lidofinance/diffyscan,"Pós: existentes, tocados por agente (A)",3,1.258,15.9,242.4
+lidofinance/diffyscan,"Pós: novos, criados por humanos",4,0.694,15.9,342.9
+lidofinance/diffyscan,"Pós: novos, criados por agente",0,0.0,,
+onyx-dot-app/onyx,Pré-adoção: alterados,57,0.922,16.3,168.1
+onyx-dot-app/onyx,"Pós: existentes, só humanos (H)",475,22.473,23.6,166.0
+onyx-dot-app/onyx,"Pós: existentes, tocados por agente (A)",103,35.227,21.4,154.8
+onyx-dot-app/onyx,"Pós: novos, criados por humanos",1718,208.588,14.0,169.2
+onyx-dot-app/onyx,"Pós: novos, criados por agente",24,3.751,5.3,218.6
+langchain-ai/langsmith-sdk,Pré-adoção: alterados,22,4.832,17.4,192.1
+langchain-ai/langsmith-sdk,"Pós: existentes, só humanos (H)",31,1.337,12.0,205.7
+langchain-ai/langsmith-sdk,"Pós: existentes, tocados por agente (A)",9,5.445,15.6,212.7
+langchain-ai/langsmith-sdk,"Pós: novos, criados por humanos",302,33.968,18.7,203.2
+langchain-ai/langsmith-sdk,"Pós: novos, criados por agente",15,1.697,14.7,109.6
+jxxghp/MoviePilot,Pré-adoção: alterados,208,8.312,31.9,293.2
+jxxghp/MoviePilot,"Pós: existentes, só humanos (H)",77,13.549,13.7,256.6
+jxxghp/MoviePilot,"Pós: existentes, tocados por agente (A)",219,31.983,13.9,238.0
+jxxghp/MoviePilot,"Pós: novos, criados por humanos",1139,275.083,11.7,253.9
+jxxghp/MoviePilot,"Pós: novos, criados por agente",36,6.867,8.3,228.2
+wandb/weave,Pré-adoção: alterados,39,4.642,16.4,203.6
+wandb/weave,"Pós: existentes, só humanos (H)",193,7.078,-16.2,201.2
+wandb/weave,"Pós: existentes, tocados por agente (A)",26,15.505,0.6,146.0
+wandb/weave,"Pós: novos, criados por humanos",340,50.622,8.5,223.5
+wandb/weave,"Pós: novos, criados por agente",1,0.853,4.7,297.8
+567-labs/instructor,Pré-adoção: alterados,52,0.348,11.5,66.1
+567-labs/instructor,"Pós: existentes, só humanos (H)",28,0.021,95.2,190.5
+567-labs/instructor,"Pós: existentes, tocados por agente (A)",47,1.376,52.3,215.8
+567-labs/instructor,"Pós: novos, criados por humanos",147,21.516,15.8,189.7
+567-labs/instructor,"Pós: novos, criados por agente",63,1.103,19.0,99.7
+andrewm4894/anomstack,Pré-adoção: alterados,39,0.72,12.5,106.9
+andrewm4894/anomstack,"Pós: existentes, só humanos (H)",73,0.95,0.0,74.7
+andrewm4894/anomstack,"Pós: existentes, tocados por agente (A)",4,0.077,13.0,155.8
+andrewm4894/anomstack,"Pós: novos, criados por humanos",17,2.066,12.6,138.4
+andrewm4894/anomstack,"Pós: novos, criados por agente",5,0.2,0.0,170.0
+roboflow/inference,Pré-adoção: alterados,157,5.787,24.0,116.8
+roboflow/inference,"Pós: existentes, só humanos (H)",240,8.681,9.6,113.5
+roboflow/inference,"Pós: existentes, tocados por agente (A)",150,20.291,15.1,133.2
+roboflow/inference,"Pós: novos, criados por humanos",2035,422.585,17.5,138.9
+roboflow/inference,"Pós: novos, criados por agente",97,30.987,12.1,119.6
+langchain-ai/langgraph,Pré-adoção: alterados,41,6.678,14.5,131.8
+langchain-ai/langgraph,"Pós: existentes, só humanos (H)",92,1.841,85.8,120.6
+langchain-ai/langgraph,"Pós: existentes, tocados por agente (A)",23,2.979,7.7,223.9
+langchain-ai/langgraph,"Pós: novos, criados por humanos",138,30.366,13.0,236.1
+langchain-ai/langgraph,"Pós: novos, criados por agente",3,0.207,4.8,246.4
+marimo-team/marimo,Pré-adoção: alterados,158,6.158,22.7,211.4
+marimo-team/marimo,"Pós: existentes, só humanos (H)",526,16.234,15.1,186.8
+marimo-team/marimo,"Pós: existentes, tocados por agente (A)",103,12.286,3.6,225.1
+marimo-team/marimo,"Pós: novos, criados por humanos",935,101.36,32.2,198.3
+marimo-team/marimo,"Pós: novos, criados por agente",14,1.451,35.8,165.4
+AgentOps-AI/agentops,Pré-adoção: alterados,6,0.74,45.9,239.2
+AgentOps-AI/agentops,"Pós: existentes, só humanos (H)",11,0.299,16.7,237.5
+AgentOps-AI/agentops,"Pós: existentes, tocados por agente (A)",3,0.273,-3.7,179.5
+AgentOps-AI/agentops,"Pós: novos, criados por humanos",366,42.181,30.8,219.5
+AgentOps-AI/agentops,"Pós: novos, criados por agente",99,6.26,39.6,229.6
+microsoft/autogen,Pré-adoção: alterados,0,0.0,,
+microsoft/autogen,"Pós: existentes, só humanos (H)",69,0.865,12.7,194.2
+microsoft/autogen,"Pós: existentes, tocados por agente (A)",34,1.017,35.4,290.1
+microsoft/autogen,"Pós: novos, criados por humanos",25,2.709,14.0,222.2
+microsoft/autogen,"Pós: novos, criados por agente",9,0.549,1.8,213.1
+mangiucugna/json_repair,Pré-adoção: alterados,2,0.0,,
+mangiucugna/json_repair,"Pós: existentes, só humanos (H)",6,0.019,0.0,473.7
+mangiucugna/json_repair,"Pós: existentes, tocados por agente (A)",2,0.17,52.9,194.1
+mangiucugna/json_repair,"Pós: novos, criados por humanos",27,2.79,20.8,394.6
+mangiucugna/json_repair,"Pós: novos, criados por agente",0,0.0,,
+crewAIInc/crewAI,Pré-adoção: alterados,0,0.0,,
+crewAIInc/crewAI,"Pós: existentes, só humanos (H)",80,1.444,0.0,164.8
+crewAIInc/crewAI,"Pós: existentes, tocados por agente (A)",33,3.156,3.5,218.3
+crewAIInc/crewAI,"Pós: novos, criados por humanos",1287,159.674,9.7,212.0
+crewAIInc/crewAI,"Pós: novos, criados por agente",20,3.013,7.6,248.3
+airbytehq/PyAirbyte,Pré-adoção: alterados,6,0.01,100.0,0.0
+airbytehq/PyAirbyte,"Pós: existentes, só humanos (H)",8,0.063,0.0,190.5
+airbytehq/PyAirbyte,"Pós: existentes, tocados por agente (A)",61,4.376,9.6,158.8
+airbytehq/PyAirbyte,"Pós: novos, criados por humanos",5,3.632,6.3,121.1
+airbytehq/PyAirbyte,"Pós: novos, criados por agente",70,16.751,3.9,158.4
+OEvortex/Webscout,Pré-adoção: alterados,28,1.466,103.7,273.5
+OEvortex/Webscout,"Pós: existentes, só humanos (H)",169,8.612,13.9,153.4
+OEvortex/Webscout,"Pós: existentes, tocados por agente (A)",42,1.209,31.4,292.0
+OEvortex/Webscout,"Pós: novos, criados por humanos",586,129.761,30.8,191.4
+OEvortex/Webscout,"Pós: novos, criados por agente",10,2.559,52.0,165.7
+Skyvern-AI/skyvern,Pré-adoção: alterados,56,14.063,19.5,170.4
+Skyvern-AI/skyvern,"Pós: existentes, só humanos (H)",189,72.176,11.4,201.4
+Skyvern-AI/skyvern,"Pós: existentes, tocados por agente (A)",9,17.417,17.2,171.0
+Skyvern-AI/skyvern,"Pós: novos, criados por humanos",1250,318.973,12.7,223.2
+Skyvern-AI/skyvern,"Pós: novos, criados por agente",1,0.488,16.4,178.3
+Blaizzy/mlx-vlm,Pré-adoção: alterados,18,0.819,19.5,190.5
+Blaizzy/mlx-vlm,"Pós: existentes, só humanos (H)",100,9.858,20.9,246.7
+Blaizzy/mlx-vlm,"Pós: existentes, tocados por agente (A)",12,1.134,22.0,307.8
+Blaizzy/mlx-vlm,"Pós: novos, criados por humanos",1437,241.384,21.2,227.0
+Blaizzy/mlx-vlm,"Pós: novos, criados por agente",1,0.038,0.0,263.2
+janbjorge/pgqueuer,Pré-adoção: alterados,2,0.114,52.6,236.8
+janbjorge/pgqueuer,"Pós: existentes, só humanos (H)",23,0.042,0.0,-142.9
+janbjorge/pgqueuer,"Pós: existentes, tocados por agente (A)",10,0.167,0.0,275.4
+janbjorge/pgqueuer,"Pós: novos, criados por humanos",78,9.151,6.4,190.3
+janbjorge/pgqueuer,"Pós: novos, criados por agente",0,0.0,,
+tomquist/b2500-meter,Pré-adoção: alterados,4,0.176,39.8,210.2
+tomquist/b2500-meter,"Pós: existentes, só humanos (H)",2,0.02,300.0,200.0
+tomquist/b2500-meter,"Pós: existentes, tocados por agente (A)",4,0.167,29.9,137.7
+tomquist/b2500-meter,"Pós: novos, criados por humanos",101,18.352,6.3,233.8
+tomquist/b2500-meter,"Pós: novos, criados por agente",0,0.0,,

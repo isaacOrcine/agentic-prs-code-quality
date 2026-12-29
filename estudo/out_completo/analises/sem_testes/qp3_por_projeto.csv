@@ -1,0 +1,18 @@
+repo,ator,alteracoes,avisos_novos,kloc_adicionada,avisos novos por KLOC
+NewFuture/DDNS,Copilot,122,60.0,1.729,34.7
+NewFuture/DDNS,Humano,111,100.0,4.483,22.3
+airbytehq/PyAirbyte,Devin,591,109.0,19.685,5.5
+airbytehq/PyAirbyte,Humano,79,9.0,1.739,5.2
+econ-ark/HARK,Claude_Code,1,1.0,0.069,14.5
+econ-ark/HARK,Copilot,3,0.0,0.01,0.0
+econ-ark/HARK,Cursor,6,0.0,0.015,0.0
+econ-ark/HARK,Humano,31,34.0,0.265,128.3
+econ-ark/HARK,OpenAI_Codex,7,0.0,0.013,0.0
+janbjorge/pgqueuer,Humano,24,0.0,0.213,0.0
+janbjorge/pgqueuer,OpenAI_Codex,11,1.0,0.249,4.0
+lidofinance/diffyscan,Humano,23,17.0,0.401,42.4
+lidofinance/diffyscan,OpenAI_Codex,4,1.0,0.017,58.8
+mangiucugna/json_repair,Humano,17,1.0,0.061,16.4
+mangiucugna/json_repair,OpenAI_Codex,4,1.0,0.003,333.3
+numbagg/numbagg,Claude_Code,38,17.0,0.607,28.0
+numbagg/numbagg,Humano,16,12.0,0.086,139.5

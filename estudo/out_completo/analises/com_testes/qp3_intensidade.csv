@@ -1,0 +1,8 @@
+projeto,commits_py,commits_agente,intensidade,var % avisos_kloc,var % cc_func,var % satd_kloc,var % compl_kloc,var % dup_pct
+numbagg/numbagg,88,25,0.284,-4.0,5.0,-32.0,54.0,23.0
+econ-ark/HARK,159,14,0.088,-5.0,-0.0,-45.0,5.0,-26.0
+NewFuture/DDNS,71,38,0.535,-13.0,-48.0,,385.0,2.0
+lidofinance/diffyscan,36,4,0.111,-63.0,-3.0,-100.0,-30.0,163.0
+mangiucugna/json_repair,127,5,0.039,-44.0,-34.0,,18.0,-32.0
+airbytehq/PyAirbyte,217,178,0.82,-6.0,5.0,-31.0,53.0,5.0
+janbjorge/pgqueuer,354,9,0.025,-17.0,5.0,-76.0,9.0,-5.0

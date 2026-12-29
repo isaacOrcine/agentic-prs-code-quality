@@ -1,0 +1,36 @@
+projeto,grupo,arquivos,kloc_adicionada,avisos_por_kloc,complexidade_por_kloc
+numbagg/numbagg,Pré-adoção: alterados,4,0.0,,
+numbagg/numbagg,"Pós: existentes, só humanos (H)",1,0.023,0.0,0.0
+numbagg/numbagg,"Pós: existentes, tocados por agente (A)",7,0.385,18.2,192.2
+numbagg/numbagg,"Pós: novos, criados por humanos",0,0.0,,
+numbagg/numbagg,"Pós: novos, criados por agente",1,0.329,27.4,209.7
+econ-ark/HARK,Pré-adoção: alterados,31,1.017,42.3,147.5
+econ-ark/HARK,"Pós: existentes, só humanos (H)",36,1.074,5.6,116.4
+econ-ark/HARK,"Pós: existentes, tocados por agente (A)",10,1.232,-8.1,211.0
+econ-ark/HARK,"Pós: novos, criados por humanos",24,6.995,29.0,187.6
+econ-ark/HARK,"Pós: novos, criados por agente",0,0.0,,
+NewFuture/DDNS,Pré-adoção: alterados,1,0.0,,
+NewFuture/DDNS,"Pós: existentes, só humanos (H)",3,0.0,,
+NewFuture/DDNS,"Pós: existentes, tocados por agente (A)",13,0.233,21.5,137.3
+NewFuture/DDNS,"Pós: novos, criados por humanos",22,5.128,20.1,362.1
+NewFuture/DDNS,"Pós: novos, criados por agente",15,0.997,29.1,391.2
+lidofinance/diffyscan,Pré-adoção: alterados,0,0.0,,
+lidofinance/diffyscan,"Pós: existentes, só humanos (H)",12,0.577,-8.7,175.0
+lidofinance/diffyscan,"Pós: existentes, tocados por agente (A)",3,1.258,15.9,242.4
+lidofinance/diffyscan,"Pós: novos, criados por humanos",4,0.694,15.9,342.9
+lidofinance/diffyscan,"Pós: novos, criados por agente",0,0.0,,
+mangiucugna/json_repair,Pré-adoção: alterados,2,0.0,,
+mangiucugna/json_repair,"Pós: existentes, só humanos (H)",6,0.019,0.0,473.7
+mangiucugna/json_repair,"Pós: existentes, tocados por agente (A)",2,0.17,52.9,194.1
+mangiucugna/json_repair,"Pós: novos, criados por humanos",27,2.79,20.8,394.6
+mangiucugna/json_repair,"Pós: novos, criados por agente",0,0.0,,
+airbytehq/PyAirbyte,Pré-adoção: alterados,6,0.01,100.0,0.0
+airbytehq/PyAirbyte,"Pós: existentes, só humanos (H)",8,0.063,0.0,190.5
+airbytehq/PyAirbyte,"Pós: existentes, tocados por agente (A)",61,4.376,9.6,158.8
+airbytehq/PyAirbyte,"Pós: novos, criados por humanos",5,3.632,6.3,121.1
+airbytehq/PyAirbyte,"Pós: novos, criados por agente",70,16.751,3.9,158.4
+janbjorge/pgqueuer,Pré-adoção: alterados,2,0.114,52.6,236.8
+janbjorge/pgqueuer,"Pós: existentes, só humanos (H)",23,0.042,0.0,-142.9
+janbjorge/pgqueuer,"Pós: existentes, tocados por agente (A)",10,0.167,0.0,275.4
+janbjorge/pgqueuer,"Pós: novos, criados por humanos",78,9.151,6.4,190.3
+janbjorge/pgqueuer,"Pós: novos, criados por agente",0,0.0,,

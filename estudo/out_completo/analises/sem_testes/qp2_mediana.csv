@@ -1,0 +1,6 @@
+grupo,avisos_por_kloc_median,avisos_por_kloc_count,complexidade_por_kloc_median,complexidade_por_kloc_count
+Pré-adoção: alterados,52.6,3,147.5,3
+"Pós: existentes, só humanos (H)",0.0,6,145.7,6
+"Pós: existentes, tocados por agente (A)",15.9,7,194.1,7
+"Pós: novos, criados por humanos",18.0,6,266.6,6
+"Pós: novos, criados por agente",27.4,3,209.7,3

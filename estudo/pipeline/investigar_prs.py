@@ -17,9 +17,12 @@ import urllib.request
 
 import pandas as pd
 
-from comum import DATA, OUT, git, gravar_json, head, ler_json, pasta, repo_completo
+import clonar
+from comum import OUT, git, gravar_json, head, ler_json, pasta, repo_para_historico
 
 SAIDA = OUT / 'prs_nao_localizados.csv'
+SAIDA_EXCLUIDOS = OUT / 'prs_excluidos.csv'          # projetos excluídos só ou primeiro por este motivo
+MOTIVO = 'PRs do AIDev não localizados'
 CACHE = OUT / 'cache' / 'api'
 DIA = pd.Timedelta('1D')
 LIMITE_SEM_EXPLICACAO = 20      # % dos PRs do AIDev do projeto ainda em (e)
@@ -90,7 +93,7 @@ def patch_id(repo, diff):
 
 class Projeto:
     def __init__(self, nome):
-        self.nome, self.repo = nome, repo_completo(nome)
+        self.nome, self.repo = nome, repo_para_historico(nome)
         self.h = pd.read_csv(pasta(nome) / 'commits_atribuidos.csv', parse_dates=['data'])
         self.fp = git(self.repo, 'rev-list', '--first-parent', head(nome)).decode().split()[::-1]   # antigo → novo
         self.fp_set = set(self.fp)
@@ -131,6 +134,9 @@ class Projeto:
                     or f'(#{numero})' in linha or (titulo and f'"{titulo}' in linha)):
                 return s
         return None
+
+
+COLUNAS_ENTRADA = ['projeto', 'pr', 'agente', 'merged_at', 'commits_no_pr']
 
 
 def classificar(p, numero):
@@ -193,16 +199,25 @@ def classificar(p, numero):
 
 def originais():
     if SAIDA.exists():
-        return pd.read_csv(SAIDA)[['projeto', 'pr', 'agente', 'merged_at', 'commits_no_pr']]
+        return pd.read_csv(SAIDA)[COLUNAS_ENTRADA]
     s = pd.read_csv(OUT / 'situacao.csv')
     return pd.concat([pd.read_csv(pasta(n) / 'prs_nao_localizados.csv') for n in s[s.situacao == 'incluído'].projeto],
                      ignore_index=True)
 
 
-def main():
-    entrada = originais()
+def excluidos():
+    """PRs dos projetos cujo motivo principal de exclusão era não localizar PRs. Refaz o clone de triagem."""
+    if SAIDA_EXCLUIDOS.exists():
+        return pd.read_csv(SAIDA_EXCLUIDOS)[COLUNAS_ENTRADA]
+    x = pd.read_csv(OUT / 'exclusoes.csv')
+    return pd.concat([pd.read_csv(pasta(n) / 'prs_nao_localizados.csv') for n in x[x.motivo == MOTIVO].projeto],
+                     ignore_index=True)
+
+
+def investigar(entrada, saida):
     linhas, extra = [], []
     for nome, g in entrada.groupby('projeto', sort=False):
+        clonar.triagem(nome)                                 # não faz nada se o clone já existe
         p = Projeto(nome)
         # já era agente sem a API: pela assinatura, ou por outro PR do AIDev (os extras não contam)
         ant = OUT / 'prs_localizados_extra.csv'
@@ -219,12 +234,17 @@ def main():
         print(f'{nome}: {len(g)} PRs', flush=True)
 
     r = pd.DataFrame(linhas)
-    ordem = ['projeto', 'pr', 'agente', 'merged_at', 'commits_no_pr', 'classe', 'criterio', 'branch_destino',
-             'branch_padrao', 'merge_commit_sha', 'data_merge', 'no_first_parent', 'ancestral', 'revertido',
-             'sha_reversao', 'sha_encontrado', 'commit_integrador', 'correspondencia_arquivos', 'diff_disponivel',
-             'ja_era_agente']
-    r.reindex(columns=ordem).to_csv(SAIDA, index=False)
-    pd.DataFrame(extra, columns=['projeto', 'pr', 'agente', 'sha', 'criterio']).to_csv(
+    ordem = [*COLUNAS_ENTRADA, 'classe', 'criterio', 'branch_destino', 'branch_padrao', 'merge_commit_sha',
+             'data_merge', 'no_first_parent', 'ancestral', 'revertido', 'sha_reversao', 'sha_encontrado',
+             'commit_integrador', 'correspondencia_arquivos', 'diff_disponivel', 'ja_era_agente']
+    r.reindex(columns=ordem).to_csv(saida, index=False)
+    return r, extra
+
+
+def main():
+    r, extra = investigar(originais(), SAIDA)
+    _, extra_excl = investigar(excluidos(), SAIDA_EXCLUIDOS)
+    pd.DataFrame(extra + extra_excl, columns=['projeto', 'pr', 'agente', 'sha', 'criterio']).to_csv(
         OUT / 'prs_localizados_extra.csv', index=False)
     resumo(r)
 
