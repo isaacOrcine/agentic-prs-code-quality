@@ -95,6 +95,7 @@ def projeto(nome, ate=None):
             break
     if excluido(nome):
         shutil.rmtree(REPOS / f'{chave(nome)}__triagem', ignore_errors=True)
+        (pasta(nome) / '.ok_triagem').unlink(missing_ok=True)      # o clone saiu; refazer se preciso
         print(f'{nome}: excluído ({"; ".join(excluido(nome))})', flush=True)
 
 

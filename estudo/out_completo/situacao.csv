@@ -1,12 +1,100 @@
 projeto,situacao
+bmander/graphserver,excluído
+getsentry/sentry,excluído
 johnpaulett/python-hl7,excluído
+Azure/azure-sdk-for-python,excluído
+evandempsey/fp-growth,excluído
+leonteale/pentestpackage,aprovado na triagem
 numbagg/numbagg,incluído
 econ-ark/HARK,incluído
 NewFuture/DDNS,incluído
+joewandy/hlda,excluído
+alexanderjeurissen/ranger_devicons,excluído
+commaai/opendbc,aprovado na triagem
+robertmartin8/KindleClippings,excluído
+simonw/simonwillisonblog,aprovado na triagem
+osori/korean-romanizer,excluído
+dagster-io/dagster,excluído
+mlflow/mlflow,aprovado na triagem
+python/python-docs-zh-tw,aprovado na triagem
+saturday06/VRM-Addon-for-Blender,aprovado na triagem
+cartography-cncf/cartography,aprovado na triagem
+microsoft/lisa,aprovado na triagem
 ikamensh/flynt,excluído
+bentoml/BentoML,aprovado na triagem
+3rdIteration/btcrecover,aprovado na triagem
+microsoft/Olive,aprovado na triagem
+sirk123au/ArrTools,excluído
+jeroenterheerdt/HAsmartirrigation,aprovado na triagem
+QuinnDamerell/OctoPrint-OctoEverywhere,excluído
+airbytehq/airbyte,aprovado na triagem
+Pioreactor/pioreactor,excluído
+vladfi1/slippi-ai,excluído
+zenml-io/zenml,aprovado na triagem
+microsoft/AzureTRE,aprovado na triagem
+PolicyEngine/policyengine-us,excluído
+roeniss/dhlottery-api,excluído
+skypilot-org/skypilot,aprovado na triagem
+jaseci-labs/jaseci,aprovado na triagem
+writer/writer-framework,aprovado na triagem
 microsoft/onnxscript,excluído
+stanford-crfm/levanter,aprovado na triagem
+PriorLabs/TabPFN,aprovado na triagem
+briangu/klongpy,excluído
+PyLabRobot/pylabrobot,aprovado na triagem
+wizarrrr/wizarr,aprovado na triagem
+TobikoData/sqlmesh,aprovado na triagem
+DogukanUrker/FlaskBlog,aprovado na triagem
+langbot-app/LangBot,aprovado na triagem
+reflex-dev/reflex-web,aprovado na triagem
+stanfordnlp/dspy,aprovado na triagem
+keephq/keep,aprovado na triagem
+Significant-Gravitas/AutoGPT,aprovado na triagem
+dropseed/plain,aprovado na triagem
 lidofinance/diffyscan,incluído
+onyx-dot-app/onyx,aprovado na triagem
+PromtEngineer/localGPT,excluído
+langchain-ai/langsmith-sdk,aprovado na triagem
+jxxghp/MoviePilot,aprovado na triagem
+wandb/weave,aprovado na triagem
+567-labs/instructor,aprovado na triagem
+andrewm4894/anomstack,aprovado na triagem
+stanford-crfm/haliax,excluído
+BerriAI/litellm,excluído
+roboflow/inference,aprovado na triagem
+langchain-ai/langgraph,aprovado na triagem
+marimo-team/marimo,aprovado na triagem
+AgentOps-AI/agentops,aprovado na triagem
+microsoft/autogen,aprovado na triagem
 mangiucugna/json_repair,incluído
+crewAIInc/crewAI,aprovado na triagem
+Ljzd-PRO/KToolBox,excluído
 airbytehq/PyAirbyte,incluído
+OEvortex/Webscout,aprovado na triagem
+Skyvern-AI/skyvern,aprovado na triagem
+julep-ai/julep,excluído
+Blaizzy/mlx-vlm,aprovado na triagem
 janbjorge/pgqueuer,incluído
+unclecode/crawl4ai,excluído
+tomquist/b2500-meter,aprovado na triagem
+ucbepic/docetl,excluído
+ai-shifu/ai-shifu,excluído
+Kiln-AI/Kiln,excluído
+aipotheosis-labs/aci,excluído
+bespokelabsai/curator,excluído
+browser-use/browser-use,excluído
 vlm-run/vlmrun-hub,excluído
+jlowin/fastmcp,excluído
+microsoft/fabric-cicd,excluído
+WorkflowAI/WorkflowAI,excluído
+appdotbuild/agent,excluído
+willccbb/verifiers,excluído
+MontrealAI/AGI-Alpha-Agent-v0,excluído
+disler/single-file-agents,excluído
+OpenPipe/ART,excluído
+openai/openai-agents-python,excluído
+DannyMac180/meta-agent,excluído
+featureform/enrichmcp,excluído
+smat-dev/jinni,excluído
+microsoft/magentic-ui,excluído
+KenYu910645/MapleStoryAutoLevelUp,excluído

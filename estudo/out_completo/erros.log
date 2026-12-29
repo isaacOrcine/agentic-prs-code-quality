@@ -1,2 +1,6 @@
 2026-12-29T15:02:15	microsoft/onnxscript	triagem	RuntimeError: clone falhou: Cloning into '/Users/isaacorcine/Desktop/artigo ES/estudo/repos_completo/microsoft__onnxscript__triagem.parcial'... remote: Repository not found. fatal: repository 'https://github.com/microsoft/onnxscript/' not found
 2026-12-29T15:24:05	microsoft/onnxscript	triagem	RuntimeError: clone falhou: Cloning into 'estudo/repos_completo/microsoft__onnxscript__triagem.parcial'... remote: Repository not found. fatal: repository 'https://github.com/microsoft/onnxscript/' not found
+2026-12-29T15:24:13	johnpaulett/python-hl7	atribuicao	RuntimeError: git rev-list: fatal: cannot change to 'estudo/repos_completo/johnpaulett__python-hl7__triagem': No such file or directory
+2026-12-29T15:24:45	ikamensh/flynt	atribuicao	RuntimeError: git rev-list: fatal: cannot change to 'estudo/repos_completo/ikamensh__flynt__triagem': No such file or directory
+2026-12-29T15:25:09	microsoft/onnxscript	triagem	RuntimeError: clone falhou: Cloning into 'estudo/repos_completo/microsoft__onnxscript__triagem.parcial'... remote: Repository not found. fatal: repository 'https://github.com/microsoft/onnxscript/' not found
+2026-12-29T15:26:14	vlm-run/vlmrun-hub	atribuicao	RuntimeError: git rev-list: fatal: cannot change to 'estudo/repos_completo/vlm-run__vlmrun-hub__triagem': No such file or directory
