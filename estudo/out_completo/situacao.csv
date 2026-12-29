@@ -4,79 +4,79 @@ getsentry/sentry,excluído
 johnpaulett/python-hl7,excluído
 Azure/azure-sdk-for-python,excluído
 evandempsey/fp-growth,excluído
-leonteale/pentestpackage,aprovado na triagem
+leonteale/pentestpackage,incluído
 numbagg/numbagg,incluído
 econ-ark/HARK,incluído
 NewFuture/DDNS,incluído
 joewandy/hlda,excluído
 alexanderjeurissen/ranger_devicons,excluído
-commaai/opendbc,aprovado na triagem
+commaai/opendbc,incluído
 robertmartin8/KindleClippings,excluído
-simonw/simonwillisonblog,aprovado na triagem
+simonw/simonwillisonblog,incluído
 osori/korean-romanizer,excluído
 dagster-io/dagster,excluído
 mlflow/mlflow,incluído
-python/python-docs-zh-tw,aprovado na triagem
-saturday06/VRM-Addon-for-Blender,aprovado na triagem
-cartography-cncf/cartography,aprovado na triagem
-microsoft/lisa,aprovado na triagem
+python/python-docs-zh-tw,incluído
+saturday06/VRM-Addon-for-Blender,incluído
+cartography-cncf/cartography,incluído
+microsoft/lisa,incluído
 ikamensh/flynt,excluído
-bentoml/BentoML,aprovado na triagem
-3rdIteration/btcrecover,aprovado na triagem
-microsoft/Olive,aprovado na triagem
+bentoml/BentoML,incluído
+3rdIteration/btcrecover,incluído
+microsoft/Olive,incluído
 sirk123au/ArrTools,excluído
-jeroenterheerdt/HAsmartirrigation,aprovado na triagem
+jeroenterheerdt/HAsmartirrigation,incluído
 QuinnDamerell/OctoPrint-OctoEverywhere,excluído
-airbytehq/airbyte,aprovado na triagem
+airbytehq/airbyte,incluído
 Pioreactor/pioreactor,excluído
 vladfi1/slippi-ai,excluído
-zenml-io/zenml,aprovado na triagem
-microsoft/AzureTRE,aprovado na triagem
+zenml-io/zenml,incluído
+microsoft/AzureTRE,incluído
 PolicyEngine/policyengine-us,excluído
 roeniss/dhlottery-api,excluído
-skypilot-org/skypilot,aprovado na triagem
-jaseci-labs/jaseci,aprovado na triagem
-writer/writer-framework,aprovado na triagem
+skypilot-org/skypilot,incluído
+jaseci-labs/jaseci,incluído
+writer/writer-framework,incluído
 microsoft/onnxscript,excluído
-stanford-crfm/levanter,aprovado na triagem
-PriorLabs/TabPFN,aprovado na triagem
+stanford-crfm/levanter,incluído
+PriorLabs/TabPFN,incluído
 briangu/klongpy,excluído
-PyLabRobot/pylabrobot,aprovado na triagem
-wizarrrr/wizarr,aprovado na triagem
-TobikoData/sqlmesh,aprovado na triagem
-DogukanUrker/FlaskBlog,aprovado na triagem
-langbot-app/LangBot,aprovado na triagem
-reflex-dev/reflex-web,aprovado na triagem
-stanfordnlp/dspy,aprovado na triagem
-keephq/keep,aprovado na triagem
-Significant-Gravitas/AutoGPT,aprovado na triagem
-dropseed/plain,aprovado na triagem
+PyLabRobot/pylabrobot,incluído
+wizarrrr/wizarr,incluído
+TobikoData/sqlmesh,incluído
+DogukanUrker/FlaskBlog,incluído
+langbot-app/LangBot,incluído
+reflex-dev/reflex-web,incluído
+stanfordnlp/dspy,incluído
+keephq/keep,incluído
+Significant-Gravitas/AutoGPT,incluído
+dropseed/plain,incluído
 lidofinance/diffyscan,incluído
-onyx-dot-app/onyx,aprovado na triagem
+onyx-dot-app/onyx,incluído
 PromtEngineer/localGPT,excluído
-langchain-ai/langsmith-sdk,aprovado na triagem
-jxxghp/MoviePilot,aprovado na triagem
-wandb/weave,aprovado na triagem
-567-labs/instructor,aprovado na triagem
-andrewm4894/anomstack,aprovado na triagem
+langchain-ai/langsmith-sdk,incluído
+jxxghp/MoviePilot,incluído
+wandb/weave,incluído
+567-labs/instructor,incluído
+andrewm4894/anomstack,incluído
 stanford-crfm/haliax,excluído
 BerriAI/litellm,excluído
-roboflow/inference,aprovado na triagem
-langchain-ai/langgraph,aprovado na triagem
-marimo-team/marimo,aprovado na triagem
-AgentOps-AI/agentops,aprovado na triagem
-microsoft/autogen,aprovado na triagem
+roboflow/inference,incluído
+langchain-ai/langgraph,incluído
+marimo-team/marimo,incluído
+AgentOps-AI/agentops,incluído
+microsoft/autogen,incluído
 mangiucugna/json_repair,incluído
-crewAIInc/crewAI,aprovado na triagem
+crewAIInc/crewAI,incluído
 Ljzd-PRO/KToolBox,excluído
 airbytehq/PyAirbyte,incluído
-OEvortex/Webscout,aprovado na triagem
-Skyvern-AI/skyvern,aprovado na triagem
+OEvortex/Webscout,incluído
+Skyvern-AI/skyvern,incluído
 julep-ai/julep,excluído
-Blaizzy/mlx-vlm,aprovado na triagem
+Blaizzy/mlx-vlm,incluído
 janbjorge/pgqueuer,incluído
 unclecode/crawl4ai,excluído
-tomquist/b2500-meter,aprovado na triagem
+tomquist/b2500-meter,incluído
 ucbepic/docetl,excluído
 ai-shifu/ai-shifu,excluído
 Kiln-AI/Kiln,excluído
