@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 import descritivas
-from comum import ESTUDO, OUT, chave
+from comum import ESTUDO, OUT, adocao_de, chave
 
 REF = ESTUDO / 'out'
 DEST = OUT / 'reproducao_piloto'
@@ -45,7 +45,9 @@ ref = pd.read_csv(REF / 'sens_avisos_introduzidos_regra.csv')
 novo = pd.concat([pd.read_csv(OUT / 'projetos' / chave(n) / 'sens_avisos_regra.csv') for n in nomes])
 comparar('sens_avisos_introduzidos_regra', ref, pd.read_csv(io.StringIO(novo.to_csv(index=False))))
 
-descritivas.gerar(nomes, DEST)
+# os notebooks 05 e 06 contam a adoção à meia-noite: só esta conferência usa essa convenção
+descritivas.gerar(nomes, DEST, adocao_fn=lambda n: adocao_de(n).normalize())
+descritivas.gerar(nomes, DEST / 'instante')
 com = DEST / 'com_testes'
 q1 = pd.read_csv(com / 'qp1_por_projeto.csv')
 fmt = lambda v: '-' if pd.isna(v) else f'{v:+.0f}%'
@@ -89,3 +91,17 @@ t = pd.DataFrame(res)
 t.to_csv(OUT / 'reproducao_piloto.csv', index=False)
 print(f'{t.igual.sum()} de {len(t)} itens iguais')
 print(t[~t.igual].to_string(index=False) if (~t.igual).any() else 'nenhuma diferença')
+
+# quanto a convenção do estudo (instante do commit) altera os números do piloto
+linhas = []
+for tabela, chaves in [('qp2_agregado', ['grupo']), ('qp2_por_projeto', ['grupo', 'projeto']), ('qp3_intensidade', ['projeto'])]:
+    a = pd.read_csv(com / f'{tabela}.csv').set_index(chaves)
+    b = pd.read_csv(DEST / 'instante' / 'com_testes' / f'{tabela}.csv').set_index(chaves)
+    for col in a.select_dtypes('number').columns:
+        for k in a.index:
+            x, y = a.at[k, col], b.at[k, col]
+            if not (x == y or (pd.isna(x) and pd.isna(y))):
+                linhas.append(dict(tabela=tabela, linha=' | '.join(k) if isinstance(k, tuple) else k, coluna=col,
+                                   meia_noite_piloto=x, instante_estudo=y))
+pd.DataFrame(linhas).to_csv(OUT / 'conferencia_adocao_piloto.csv', index=False)
+print(len(linhas), 'valores do piloto mudam com a adoção no instante do commit')

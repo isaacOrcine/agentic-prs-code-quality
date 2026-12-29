@@ -1,100 +1,100 @@
-projeto,situacao,adocao,commits_12m_antes,meses_historico_antes,prs_aidev,prs_localizados,max_arquivos_py,meses_observados,blobs_mensais,blobs_janela,commits,commits_12m_antes_meia_noite,meia_noite_muda_inclusao
-bmander/graphserver,excluído,2025-07-11,0.0,217.3,14.0,9.0,98.0,15.0,159.0,479.0,776.0,0.0,False
-getsentry/sentry,excluído,2025-02-06,14672.0,200.9,34.0,34.0,8174.0,20.0,47872.0,100685.0,105085.0,14659.0,False
-johnpaulett/python-hl7,excluído,2025-06-06,1.0,196.8,13.0,5.0,29.0,16.0,45.0,64.0,154.0,0.0,False
-Azure/azure-sdk-for-python,excluído,2025-03-26,2523.0,154.7,15.0,15.0,50505.0,19.0,176233.0,197746.0,21141.0,2520.0,False
-evandempsey/fp-growth,excluído,2025-05-19,0.0,141.1,8.0,8.0,7.0,17.0,12.0,15.0,32.0,0.0,False
-leonteale/pentestpackage,aprovado na triagem,2025-06-18,33.0,133.8,6.0,6.0,43.0,16.0,33.0,39.0,285.0,28.0,True
-numbagg/numbagg,incluído,2025-06-17,56.0,127.9,12.0,12.0,29.0,16.0,141.0,233.0,791.0,56.0,False
-econ-ark/HARK,incluído,2025-05-20,71.0,111.7,8.0,8.0,151.0,17.0,684.0,1023.0,1063.0,71.0,False
-NewFuture/DDNS,incluído,2025-07-01,115.0,108.7,13.0,13.0,108.0,15.0,291.0,598.0,596.0,114.0,False
-joewandy/hlda,excluído,,,,20.0,0.0,,,,,1.0,,
-alexanderjeurissen/ranger_devicons,excluído,2025-05-30,2.0,98.6,12.0,12.0,14.0,17.0,18.0,26.0,90.0,2.0,False
-commaai/opendbc,aprovado na triagem,2025-05-16,798.0,95.5,8.0,8.0,255.0,17.0,1497.0,3093.0,2976.0,796.0,False
-robertmartin8/KindleClippings,excluído,2025-05-17,2.0,92.0,7.0,7.0,4.0,17.0,5.0,8.0,43.0,0.0,False
-simonw/simonwillisonblog,aprovado na triagem,2025-03-09,142.0,115.9,8.0,7.0,152.0,19.0,290.0,606.0,1037.0,142.0,False
-osori/korean-romanizer,excluído,2025-06-28,1.0,90.6,7.0,7.0,20.0,16.0,38.0,64.0,95.0,0.0,False
-dagster-io/dagster,excluído,2025-06-10,5601.0,85.4,7.0,6.0,6057.0,16.0,22743.0,39744.0,27766.0,5595.0,False
-mlflow/mlflow,incluído,2025-05-23,1858.0,83.5,75.0,74.0,2737.0,17.0,11756.0,21719.0,14098.0,1860.0,False
-python/python-docs-zh-tw,aprovado na triagem,2025-07-13,132.0,115.1,6.0,6.0,3.0,15.0,6.0,16.0,858.0,129.0,False
-saturday06/VRM-Addon-for-Blender,aprovado na triagem,2025-04-17,1066.0,75.3,6.0,6.0,258.0,18.0,1618.0,3794.0,5794.0,1058.0,False
-cartography-cncf/cartography,aprovado na triagem,2025-06-09,188.0,75.3,9.0,9.0,3846.0,16.0,8590.0,11906.0,2256.0,188.0,False
-microsoft/lisa,aprovado na triagem,2025-05-22,467.0,84.2,17.0,15.0,552.0,17.0,2007.0,2893.0,5873.0,467.0,False
-ikamensh/flynt,excluído,2025-06-05,18.0,74.9,23.0,23.0,257.0,16.0,267.0,331.0,414.0,18.0,False
-bentoml/BentoML,aprovado na triagem,2025-01-07,713.0,69.2,5.0,5.0,520.0,21.0,1600.0,2722.0,3682.0,713.0,False
-3rdIteration/btcrecover,aprovado na triagem,2025-07-22,37.0,135.4,10.0,10.0,381.0,15.0,447.0,518.0,902.0,37.0,False
-microsoft/Olive,aprovado na triagem,2025-06-12,445.0,69.4,5.0,5.0,609.0,16.0,2996.0,4524.0,1843.0,445.0,False
-sirk123au/ArrTools,excluído,2025-07-01,6.0,65.2,5.0,4.0,14.0,15.0,19.0,23.0,118.0,6.0,False
-jeroenterheerdt/HAsmartirrigation,aprovado na triagem,2025-07-12,338.0,62.0,16.0,16.0,234.0,15.0,508.0,1692.0,1310.0,339.0,False
-QuinnDamerell/OctoPrint-OctoEverywhere,excluído,,,,6.0,0.0,,,,,643.0,,
-airbytehq/airbyte,aprovado na triagem,2025-01-24,11970.0,53.9,109.0,86.0,4270.0,21.0,10962.0,15021.0,55103.0,11981.0,False
-Pioreactor/pioreactor,excluído,2026-10-19,984.0,74.7,6.0,0.0,248.0,0.0,1156.0,3457.0,5417.0,984.0,False
-vladfi1/slippi-ai,excluído,,,,5.0,0.0,,,,,1409.0,,
-zenml-io/zenml,aprovado na triagem,2025-03-17,708.0,51.9,9.0,5.0,2491.0,19.0,7118.0,10143.0,4596.0,706.0,False
-microsoft/AzureTRE,aprovado na triagem,2025-05-25,212.0,50.7,12.0,12.0,312.0,17.0,693.0,1183.0,1589.0,212.0,False
-PolicyEngine/policyengine-us,excluído,2025-03-01,1056.0,44.3,11.0,1.0,6445.0,19.0,11396.0,16071.0,7286.0,1060.0,False
-roeniss/dhlottery-api,excluído,2025-07-23,9.0,49.5,10.0,10.0,30.0,15.0,34.0,52.0,139.0,9.0,False
-skypilot-org/skypilot,aprovado na triagem,2025-05-28,1028.0,45.1,5.0,3.0,1191.0,17.0,5394.0,12880.0,6005.0,1017.0,False
-jaseci-labs/jaseci,aprovado na triagem,2025-05-18,695.0,23.8,70.0,35.0,290.0,17.0,1806.0,5995.0,6102.0,695.0,False
-writer/writer-framework,aprovado na triagem,2025-05-19,351.0,39.0,5.0,5.0,139.0,17.0,582.0,1078.0,1094.0,351.0,False
-microsoft/onnxscript,excluído,,,,,,,,,,,,
-stanford-crfm/levanter,aprovado na triagem,2025-05-25,294.0,36.0,46.0,19.0,226.0,17.0,1134.0,1885.0,1277.0,294.0,False
-PriorLabs/TabPFN,aprovado na triagem,2025-05-21,96.0,35.8,11.0,11.0,200.0,17.0,1171.0,2319.0,919.0,96.0,False
-briangu/klongpy,excluído,2025-05-18,15.0,29.4,23.0,12.0,124.0,17.0,214.0,332.0,638.0,15.0,False
-PyLabRobot/pylabrobot,aprovado na triagem,2025-05-28,479.0,33.5,36.0,36.0,988.0,17.0,3001.0,5387.0,2207.0,480.0,False
-wizarrrr/wizarr,aprovado na triagem,2025-06-04,182.0,32.7,5.0,3.0,292.0,16.0,805.0,2145.0,2457.0,159.0,False
-TobikoData/sqlmesh,aprovado na triagem,2025-05-09,1285.0,31.5,6.0,5.0,521.0,17.0,3138.0,7221.0,4753.0,1284.0,False
-DogukanUrker/FlaskBlog,aprovado na triagem,2025-07-03,195.0,31.5,7.0,4.0,111.0,15.0,433.0,824.0,1330.0,194.0,False
-langbot-app/LangBot,aprovado na triagem,2025-05-09,296.0,29.0,15.0,14.0,1064.0,17.0,3082.0,5379.0,2403.0,296.0,False
-reflex-dev/reflex-web,aprovado na triagem,2025-04-28,486.0,28.5,67.0,67.0,362.0,18.0,1579.0,2605.0,1479.0,486.0,False
-stanfordnlp/dspy,aprovado na triagem,2025-05-18,970.0,27.8,8.0,8.0,415.0,17.0,2147.0,3900.0,2562.0,969.0,False
-keephq/keep,aprovado na triagem,2025-06-10,1595.0,28.1,7.0,7.0,722.0,16.0,2025.0,3813.0,2837.0,1596.0,False
-Significant-Gravitas/AutoGPT,aprovado na triagem,2025-05-22,1332.0,26.2,18.0,13.0,2487.0,17.0,6823.0,19019.0,6896.0,1336.0,False
-dropseed/plain,aprovado na triagem,2025-05-23,842.0,238.3,13.0,12.0,1069.0,17.0,6405.0,12014.0,35403.0,840.0,False
-lidofinance/diffyscan,incluído,2025-05-22,36.0,25.9,6.0,6.0,34.0,17.0,159.0,221.0,193.0,36.0,False
-onyx-dot-app/onyx,aprovado na triagem,2025-01-19,1983.0,20.8,5.0,4.0,3620.0,21.0,15555.0,35356.0,10780.0,1980.0,False
-PromtEngineer/localGPT,excluído,2025-07-21,7.0,25.9,5.0,1.0,55.0,15.0,105.0,109.0,116.0,7.0,False
-langchain-ai/langsmith-sdk,aprovado na triagem,2025-06-10,508.0,24.4,5.0,5.0,454.0,16.0,1440.0,3275.0,2272.0,507.0,False
-jxxghp/MoviePilot,aprovado na triagem,2025-07-05,1354.0,25.0,5.0,5.0,2165.0,15.0,6618.0,28076.0,8266.0,1355.0,False
-wandb/weave,aprovado na triagem,2025-06-02,2396.0,38.3,5.0,3.0,1077.0,16.0,5928.0,12309.0,7331.0,2395.0,False
-567-labs/instructor,aprovado na triagem,2024-11-19,673.0,17.2,21.0,20.0,582.0,23.0,1895.0,3098.0,1423.0,676.0,False
-andrewm4894/anomstack,aprovado na triagem,2025-07-04,357.0,24.3,7.0,7.0,130.0,15.0,427.0,865.0,938.0,357.0,False
-stanford-crfm/haliax,excluído,2025-07-15,21.0,37.7,25.0,9.0,82.0,15.0,278.0,360.0,366.0,18.0,False
-BerriAI/litellm,excluído,2025-05-29,5601.0,22.1,6.0,4.0,6950.0,17.0,26213.0,77436.0,24659.0,5604.0,False
-roboflow/inference,aprovado na triagem,2025-05-18,651.0,21.6,12.0,11.0,3343.0,17.0,8865.0,14412.0,2296.0,651.0,False
-langchain-ai/langgraph,aprovado na triagem,2025-06-03,2306.0,21.8,6.0,6.0,458.0,16.0,2266.0,5752.0,4186.0,2300.0,False
-marimo-team/marimo,aprovado na triagem,2024-12-11,1778.0,15.9,31.0,31.0,2230.0,22.0,10979.0,19837.0,7092.0,1778.0,False
-AgentOps-AI/agentops,aprovado na triagem,2024-12-12,402.0,15.9,19.0,18.0,501.0,22.0,1132.0,1866.0,732.0,402.0,False
-microsoft/autogen,aprovado na triagem,2025-06-04,1364.0,21.6,7.0,7.0,546.0,16.0,2061.0,3922.0,2456.0,1365.0,False
-mangiucugna/json_repair,incluído,2025-05-18,205.0,20.3,5.0,5.0,50.0,17.0,238.0,617.0,577.0,201.0,False
-crewAIInc/crewAI,aprovado na triagem,2024-12-22,872.0,13.8,42.0,40.0,1393.0,22.0,4792.0,9583.0,2884.0,872.0,False
-Ljzd-PRO/KToolBox,excluído,2025-07-29,31.0,20.7,8.0,0.0,140.0,15.0,345.0,905.0,795.0,30.0,False
-airbytehq/PyAirbyte,incluído,2025-01-28,246.0,12.8,14.0,9.0,261.0,21.0,1140.0,2196.0,588.0,246.0,False
-OEvortex/Webscout,aprovado na triagem,2025-05-20,495.0,14.7,14.0,14.0,318.0,17.0,2801.0,5852.0,1182.0,494.0,False
-Skyvern-AI/skyvern,aprovado na triagem,2025-05-20,1771.0,14.7,11.0,11.0,2511.0,17.0,7756.0,27368.0,7166.0,1770.0,False
-julep-ai/julep,excluído,2026-06-10,103.0,0.2,27.0,0.0,478.0,4.0,770.0,2069.0,260.0,94.0,False
-Blaizzy/mlx-vlm,aprovado na triagem,2025-05-17,125.0,13.0,7.0,7.0,1533.0,17.0,3152.0,6163.0,1133.0,125.0,False
-janbjorge/pgqueuer,incluído,2025-06-04,312.0,13.4,17.0,17.0,183.0,16.0,806.0,2393.0,878.0,312.0,False
-unclecode/crawl4ai,excluído,2025-10-22,291.0,17.4,6.0,0.0,495.0,12.0,1073.0,1762.0,556.0,291.0,False
-tomquist/b2500-meter,aprovado na triagem,2025-06-18,52.0,12.1,6.0,6.0,201.0,16.0,462.0,673.0,101.0,57.0,False
-ucbepic/docetl,excluído,2025-07-04,488.0,11.8,5.0,5.0,204.0,15.0,720.0,1645.0,581.0,488.0,False
-ai-shifu/ai-shifu,excluído,2025-04-11,503.0,10.1,5.0,4.0,1214.0,18.0,4144.0,13389.0,2900.0,503.0,False
-Kiln-AI/Kiln,excluído,2025-06-09,897.0,10.2,16.0,14.0,805.0,16.0,2400.0,4569.0,1916.0,892.0,False
-aipotheosis-labs/aci,excluído,2025-05-27,604.0,8.2,10.0,10.0,201.0,17.0,655.0,2231.0,769.0,604.0,False
-bespokelabsai/curator,excluído,2025-01-07,49.0,2.3,6.0,1.0,174.0,21.0,450.0,1442.0,598.0,49.0,False
-browser-use/browser-use,excluído,2025-06-24,770.0,7.8,18.0,17.0,404.0,16.0,2012.0,5459.0,2230.0,763.0,False
-vlm-run/vlmrun-hub,excluído,2025-01-04,27.0,1.8,14.0,14.0,52.0,21.0,103.0,235.0,123.0,27.0,False
-jlowin/fastmcp,excluído,2025-05-17,245.0,5.5,7.0,7.0,880.0,17.0,3467.0,8847.0,2612.0,243.0,False
-microsoft/fabric-cicd,excluído,2025-06-12,126.0,4.9,9.0,9.0,104.0,16.0,480.0,969.0,397.0,125.0,False
-WorkflowAI/WorkflowAI,excluído,,,,28.0,0.0,,,,,227.0,,
-appdotbuild/agent,excluído,,,,11.0,0.0,,,,,2.0,,
-willccbb/verifiers,excluído,2025-07-04,376.0,5.0,8.0,7.0,455.0,15.0,2282.0,7835.0,2002.0,376.0,False
-MontrealAI/AGI-Alpha-Agent-v0,excluído,2025-05-17,637.0,3.6,3515.0,3515.0,1198.0,17.0,2418.0,7011.0,5327.0,637.0,False
-disler/single-file-agents,excluído,2025-02-25,74.0,0.4,5.0,4.0,160.0,20.0,116.0,221.0,112.0,73.0,False
-OpenPipe/ART,excluído,2025-05-20,320.0,2.3,9.0,1.0,779.0,17.0,2352.0,5077.0,1138.0,318.0,False
-openai/openai-agents-python,excluído,2025-05-23,208.0,2.4,15.0,11.0,1007.0,17.0,3387.0,6776.0,2333.0,208.0,False
-DannyMac180/meta-agent,excluído,2025-04-03,42.0,0.6,120.0,25.0,189.0,18.0,317.0,635.0,147.0,41.0,False
-featureform/enrichmcp,excluído,2025-06-12,3.0,0.5,71.0,56.0,71.0,16.0,168.0,244.0,83.0,3.0,False
-smat-dev/jinni,excluído,2025-05-17,71.0,1.5,5.0,5.0,23.0,17.0,41.0,184.0,85.0,71.0,False
-microsoft/magentic-ui,excluído,2025-05-20,313.0,6.5,5.0,5.0,162.0,17.0,443.0,556.0,798.0,313.0,False
-KenYu910645/MapleStoryAutoLevelUp,excluído,2025-07-22,141.0,1.7,5.0,5.0,42.0,15.0,54.0,262.0,154.0,134.0,False
+projeto,situacao,adocao,commits_12m_antes,meses_historico_antes,prs_aidev,prs_localizados,max_arquivos_py,meses_observados,blobs_mensais,blobs_janela,commits
+bmander/graphserver,excluído,2025-07-11,0.0,217.3,14.0,9.0,98.0,15.0,159.0,479.0,776.0
+getsentry/sentry,excluído,2025-02-06,14672.0,200.9,34.0,34.0,8174.0,20.0,47872.0,100685.0,105085.0
+johnpaulett/python-hl7,excluído,2025-06-06,1.0,196.8,13.0,5.0,29.0,16.0,45.0,64.0,154.0
+Azure/azure-sdk-for-python,excluído,2025-03-26,2523.0,154.7,15.0,15.0,50505.0,19.0,176233.0,197746.0,21141.0
+evandempsey/fp-growth,excluído,2025-05-19,0.0,141.1,8.0,8.0,7.0,17.0,12.0,15.0,32.0
+leonteale/pentestpackage,aprovado na triagem,2025-06-18,33.0,133.8,6.0,6.0,43.0,16.0,33.0,39.0,285.0
+numbagg/numbagg,incluído,2025-06-17,56.0,127.9,12.0,12.0,29.0,16.0,141.0,233.0,791.0
+econ-ark/HARK,incluído,2025-05-20,71.0,111.7,8.0,8.0,151.0,17.0,684.0,1023.0,1063.0
+NewFuture/DDNS,incluído,2025-07-01,115.0,108.7,13.0,13.0,108.0,15.0,291.0,598.0,596.0
+joewandy/hlda,excluído,,,,20.0,0.0,,,,,1.0
+alexanderjeurissen/ranger_devicons,excluído,2025-05-30,2.0,98.6,12.0,12.0,14.0,17.0,18.0,26.0,90.0
+commaai/opendbc,aprovado na triagem,2025-05-16,798.0,95.5,8.0,8.0,255.0,17.0,1497.0,3093.0,2976.0
+robertmartin8/KindleClippings,excluído,2025-05-17,2.0,92.0,7.0,7.0,4.0,17.0,5.0,8.0,43.0
+simonw/simonwillisonblog,aprovado na triagem,2025-03-09,142.0,115.9,8.0,7.0,152.0,19.0,290.0,606.0,1037.0
+osori/korean-romanizer,excluído,2025-06-28,1.0,90.6,7.0,7.0,20.0,16.0,38.0,64.0,95.0
+dagster-io/dagster,excluído,2025-06-10,5601.0,85.4,7.0,6.0,6057.0,16.0,22743.0,39744.0,27766.0
+mlflow/mlflow,incluído,2025-05-23,1858.0,83.5,75.0,74.0,2737.0,17.0,11756.0,21719.0,14098.0
+python/python-docs-zh-tw,aprovado na triagem,2025-07-13,132.0,115.1,6.0,6.0,3.0,15.0,6.0,16.0,858.0
+saturday06/VRM-Addon-for-Blender,aprovado na triagem,2025-04-17,1066.0,75.3,6.0,6.0,258.0,18.0,1618.0,3794.0,5794.0
+cartography-cncf/cartography,aprovado na triagem,2025-06-09,188.0,75.3,9.0,9.0,3846.0,16.0,8590.0,11906.0,2256.0
+microsoft/lisa,aprovado na triagem,2025-05-22,467.0,84.2,17.0,15.0,552.0,17.0,2007.0,2893.0,5873.0
+ikamensh/flynt,excluído,2025-06-05,18.0,74.9,23.0,23.0,257.0,16.0,267.0,331.0,414.0
+bentoml/BentoML,aprovado na triagem,2025-01-07,713.0,69.2,5.0,5.0,520.0,21.0,1600.0,2722.0,3682.0
+3rdIteration/btcrecover,aprovado na triagem,2025-07-22,37.0,135.4,10.0,10.0,381.0,15.0,447.0,518.0,902.0
+microsoft/Olive,aprovado na triagem,2025-06-12,445.0,69.4,5.0,5.0,609.0,16.0,2996.0,4524.0,1843.0
+sirk123au/ArrTools,excluído,2025-07-01,6.0,65.2,5.0,4.0,14.0,15.0,19.0,23.0,118.0
+jeroenterheerdt/HAsmartirrigation,aprovado na triagem,2025-07-12,338.0,62.0,16.0,16.0,234.0,15.0,508.0,1692.0,1310.0
+QuinnDamerell/OctoPrint-OctoEverywhere,excluído,,,,6.0,0.0,,,,,643.0
+airbytehq/airbyte,aprovado na triagem,2025-01-24,11970.0,53.9,109.0,86.0,4270.0,21.0,10962.0,15021.0,55103.0
+Pioreactor/pioreactor,excluído,2026-10-19,984.0,74.7,6.0,0.0,248.0,0.0,1156.0,3457.0,5417.0
+vladfi1/slippi-ai,excluído,,,,5.0,0.0,,,,,1409.0
+zenml-io/zenml,aprovado na triagem,2025-03-17,708.0,51.9,9.0,5.0,2491.0,19.0,7118.0,10143.0,4596.0
+microsoft/AzureTRE,aprovado na triagem,2025-05-25,212.0,50.7,12.0,12.0,312.0,17.0,693.0,1183.0,1589.0
+PolicyEngine/policyengine-us,excluído,2025-03-01,1056.0,44.3,11.0,1.0,6445.0,19.0,11396.0,16071.0,7286.0
+roeniss/dhlottery-api,excluído,2025-07-23,9.0,49.5,10.0,10.0,30.0,15.0,34.0,52.0,139.0
+skypilot-org/skypilot,aprovado na triagem,2025-05-28,1028.0,45.1,5.0,3.0,1191.0,17.0,5394.0,12880.0,6005.0
+jaseci-labs/jaseci,aprovado na triagem,2025-05-18,695.0,23.8,70.0,35.0,290.0,17.0,1806.0,5995.0,6102.0
+writer/writer-framework,aprovado na triagem,2025-05-19,351.0,39.0,5.0,5.0,139.0,17.0,582.0,1078.0,1094.0
+microsoft/onnxscript,excluído,,,,,,,,,,
+stanford-crfm/levanter,aprovado na triagem,2025-05-25,294.0,36.0,46.0,19.0,226.0,17.0,1134.0,1885.0,1277.0
+PriorLabs/TabPFN,aprovado na triagem,2025-05-21,96.0,35.8,11.0,11.0,200.0,17.0,1171.0,2319.0,919.0
+briangu/klongpy,excluído,2025-05-18,15.0,29.4,23.0,12.0,124.0,17.0,214.0,332.0,638.0
+PyLabRobot/pylabrobot,aprovado na triagem,2025-05-28,479.0,33.5,36.0,36.0,988.0,17.0,3001.0,5387.0,2207.0
+wizarrrr/wizarr,aprovado na triagem,2025-06-04,182.0,32.7,5.0,3.0,292.0,16.0,805.0,2145.0,2457.0
+TobikoData/sqlmesh,aprovado na triagem,2025-05-09,1285.0,31.5,6.0,5.0,521.0,17.0,3138.0,7221.0,4753.0
+DogukanUrker/FlaskBlog,aprovado na triagem,2025-07-03,195.0,31.5,7.0,4.0,111.0,15.0,433.0,824.0,1330.0
+langbot-app/LangBot,aprovado na triagem,2025-05-09,296.0,29.0,15.0,14.0,1064.0,17.0,3082.0,5379.0,2403.0
+reflex-dev/reflex-web,aprovado na triagem,2025-04-28,486.0,28.5,67.0,67.0,362.0,18.0,1579.0,2605.0,1479.0
+stanfordnlp/dspy,aprovado na triagem,2025-05-18,970.0,27.8,8.0,8.0,415.0,17.0,2147.0,3900.0,2562.0
+keephq/keep,aprovado na triagem,2025-06-10,1595.0,28.1,7.0,7.0,722.0,16.0,2025.0,3813.0,2837.0
+Significant-Gravitas/AutoGPT,aprovado na triagem,2025-05-22,1332.0,26.2,18.0,13.0,2487.0,17.0,6823.0,19019.0,6896.0
+dropseed/plain,aprovado na triagem,2025-05-23,842.0,238.3,13.0,12.0,1069.0,17.0,6405.0,12014.0,35403.0
+lidofinance/diffyscan,incluído,2025-05-22,36.0,25.9,6.0,6.0,34.0,17.0,159.0,221.0,193.0
+onyx-dot-app/onyx,aprovado na triagem,2025-01-19,1983.0,20.8,5.0,4.0,3620.0,21.0,15555.0,35356.0,10780.0
+PromtEngineer/localGPT,excluído,2025-07-21,7.0,25.9,5.0,1.0,55.0,15.0,105.0,109.0,116.0
+langchain-ai/langsmith-sdk,aprovado na triagem,2025-06-10,508.0,24.4,5.0,5.0,454.0,16.0,1440.0,3275.0,2272.0
+jxxghp/MoviePilot,aprovado na triagem,2025-07-05,1354.0,25.0,5.0,5.0,2165.0,15.0,6618.0,28076.0,8266.0
+wandb/weave,aprovado na triagem,2025-06-02,2396.0,38.3,5.0,3.0,1077.0,16.0,5928.0,12309.0,7331.0
+567-labs/instructor,aprovado na triagem,2024-11-19,673.0,17.2,21.0,20.0,582.0,23.0,1895.0,3098.0,1423.0
+andrewm4894/anomstack,aprovado na triagem,2025-07-04,357.0,24.3,7.0,7.0,130.0,15.0,427.0,865.0,938.0
+stanford-crfm/haliax,excluído,2025-07-15,21.0,37.7,25.0,9.0,82.0,15.0,278.0,360.0,366.0
+BerriAI/litellm,excluído,2025-05-29,5601.0,22.1,6.0,4.0,6950.0,17.0,26213.0,77436.0,24659.0
+roboflow/inference,aprovado na triagem,2025-05-18,651.0,21.6,12.0,11.0,3343.0,17.0,8865.0,14412.0,2296.0
+langchain-ai/langgraph,aprovado na triagem,2025-06-03,2306.0,21.8,6.0,6.0,458.0,16.0,2266.0,5752.0,4186.0
+marimo-team/marimo,aprovado na triagem,2024-12-11,1778.0,15.9,31.0,31.0,2230.0,22.0,10979.0,19837.0,7092.0
+AgentOps-AI/agentops,aprovado na triagem,2024-12-12,402.0,15.9,19.0,18.0,501.0,22.0,1132.0,1866.0,732.0
+microsoft/autogen,aprovado na triagem,2025-06-04,1364.0,21.6,7.0,7.0,546.0,16.0,2061.0,3922.0,2456.0
+mangiucugna/json_repair,incluído,2025-05-18,205.0,20.3,5.0,5.0,50.0,17.0,238.0,617.0,577.0
+crewAIInc/crewAI,aprovado na triagem,2024-12-22,872.0,13.8,42.0,40.0,1393.0,22.0,4792.0,9583.0,2884.0
+Ljzd-PRO/KToolBox,excluído,2025-07-29,31.0,20.7,8.0,0.0,140.0,15.0,345.0,905.0,795.0
+airbytehq/PyAirbyte,incluído,2025-01-28,246.0,12.8,14.0,9.0,261.0,21.0,1140.0,2196.0,588.0
+OEvortex/Webscout,aprovado na triagem,2025-05-20,495.0,14.7,14.0,14.0,318.0,17.0,2801.0,5852.0,1182.0
+Skyvern-AI/skyvern,aprovado na triagem,2025-05-20,1771.0,14.7,11.0,11.0,2511.0,17.0,7756.0,27368.0,7166.0
+julep-ai/julep,excluído,2026-06-10,103.0,0.2,27.0,0.0,478.0,4.0,770.0,2069.0,260.0
+Blaizzy/mlx-vlm,aprovado na triagem,2025-05-17,125.0,13.0,7.0,7.0,1533.0,17.0,3152.0,6163.0,1133.0
+janbjorge/pgqueuer,incluído,2025-06-04,312.0,13.4,17.0,17.0,183.0,16.0,806.0,2393.0,878.0
+unclecode/crawl4ai,excluído,2025-10-22,291.0,17.4,6.0,0.0,495.0,12.0,1073.0,1762.0,556.0
+tomquist/b2500-meter,aprovado na triagem,2025-06-18,52.0,12.1,6.0,6.0,201.0,16.0,462.0,673.0,101.0
+ucbepic/docetl,excluído,2025-07-04,488.0,11.8,5.0,5.0,204.0,15.0,720.0,1645.0,581.0
+ai-shifu/ai-shifu,excluído,2025-04-11,503.0,10.1,5.0,4.0,1214.0,18.0,4144.0,13389.0,2900.0
+Kiln-AI/Kiln,excluído,2025-06-09,897.0,10.2,16.0,14.0,805.0,16.0,2400.0,4569.0,1916.0
+aipotheosis-labs/aci,excluído,2025-05-27,604.0,8.2,10.0,10.0,201.0,17.0,655.0,2231.0,769.0
+bespokelabsai/curator,excluído,2025-01-07,49.0,2.3,6.0,1.0,174.0,21.0,450.0,1442.0,598.0
+browser-use/browser-use,excluído,2025-06-24,770.0,7.8,18.0,17.0,404.0,16.0,2012.0,5459.0,2230.0
+vlm-run/vlmrun-hub,excluído,2025-01-04,27.0,1.8,14.0,14.0,52.0,21.0,103.0,235.0,123.0
+jlowin/fastmcp,excluído,2025-05-17,245.0,5.5,7.0,7.0,880.0,17.0,3467.0,8847.0,2612.0
+microsoft/fabric-cicd,excluído,2025-06-12,126.0,4.9,9.0,9.0,104.0,16.0,480.0,969.0,397.0
+WorkflowAI/WorkflowAI,excluído,,,,28.0,0.0,,,,,227.0
+appdotbuild/agent,excluído,,,,11.0,0.0,,,,,2.0
+willccbb/verifiers,excluído,2025-07-04,376.0,5.0,8.0,7.0,455.0,15.0,2282.0,7835.0,2002.0
+MontrealAI/AGI-Alpha-Agent-v0,excluído,2025-05-17,637.0,3.6,3515.0,3515.0,1198.0,17.0,2418.0,7011.0,5327.0
+disler/single-file-agents,excluído,2025-02-25,74.0,0.4,5.0,4.0,160.0,20.0,116.0,221.0,112.0
+OpenPipe/ART,excluído,2025-05-20,320.0,2.3,9.0,1.0,779.0,17.0,2352.0,5077.0,1138.0
+openai/openai-agents-python,excluído,2025-05-23,208.0,2.4,15.0,11.0,1007.0,17.0,3387.0,6776.0,2333.0
+DannyMac180/meta-agent,excluído,2025-04-03,42.0,0.6,120.0,25.0,189.0,18.0,317.0,635.0,147.0
+featureform/enrichmcp,excluído,2025-06-12,3.0,0.5,71.0,56.0,71.0,16.0,168.0,244.0,83.0
+smat-dev/jinni,excluído,2025-05-17,71.0,1.5,5.0,5.0,23.0,17.0,41.0,184.0,85.0
+microsoft/magentic-ui,excluído,2025-05-20,313.0,6.5,5.0,5.0,162.0,17.0,443.0,556.0,798.0
+KenYu910645/MapleStoryAutoLevelUp,excluído,2025-07-22,141.0,1.7,5.0,5.0,42.0,15.0,54.0,262.0,154.0

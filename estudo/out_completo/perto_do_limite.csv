@@ -1,0 +1,8 @@
+projeto,todos_os_motivos,commits_12m_antes,meses_historico_antes,max_arquivos_py
+dagster-io/dagster,mais de 5.000 arquivos .py num mês,5601,85.4,6057
+PolicyEngine/policyengine-us,mais de 5.000 arquivos .py num mês,1056,44.3,6445
+stanford-crfm/haliax,menos de 30 commits nos 12 meses antes da adoção,21,37.7,82
+BerriAI/litellm,mais de 5.000 arquivos .py num mês,5601,22.1,6950
+ucbepic/docetl,menos de 12 meses de histórico antes da adoção,488,11.8,204
+ai-shifu/ai-shifu,menos de 12 meses de histórico antes da adoção,503,10.1,1214
+Kiln-AI/Kiln,menos de 12 meses de histórico antes da adoção,897,10.2,805

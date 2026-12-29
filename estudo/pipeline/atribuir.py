@@ -153,13 +153,5 @@ def executar(nome):
             motivos.append('sem Python suficiente')
         if res['meses_observados'] < MIN_MESES_OBSERVADOS:
             motivos.append('meses insuficientes após a adoção')
-    if len(ag):
-        d = adocao.normalize()
-        pre_d = int(((h.data >= d - pd.DateOffset(months=12)) & (h.data < d)).sum())
-        res['commits_12m_antes_meia_noite'] = pre_d
-        res['meia_noite_muda_inclusao'] = bool(
-            (pre_d < MIN_COMMITS_ANTES) != (pre12 < MIN_COMMITS_ANTES)
-            or (h.data.min() > d - pd.DateOffset(months=MIN_MESES_ANTES))
-            != (h.data.min() > adocao - pd.DateOffset(months=MIN_MESES_ANTES)))
     res['motivos'] = motivos
     gravar_json(pasta(nome) / 'atribuicao.json', res)

@@ -168,15 +168,9 @@ def ler_commits(nome):
     return h.sort_values('data').reset_index(drop=True)
 
 
-# Adoção = primeiro commit atribuído a agente. Há duas convenções, herdadas dos notebooks (ver README).
 def adocao_de(nome):
-    """Instante do commit (notebooks 02 e 04): critérios de inclusão, rastreamento e verificações."""
+    """Adoção: instante do primeiro commit atribuído a agente (mesma convenção em todos os scripts)."""
     return pd.Timestamp(ler_json(pasta(nome) / 'atribuicao.json')['adocao_ts'])
-
-
-def adocao_dia(nome):
-    """Meia-noite UTC do dia (notebook 05): QP2 e intensidade nas descritivas."""
-    return adocao_de(nome).normalize()
 
 
 def agora():

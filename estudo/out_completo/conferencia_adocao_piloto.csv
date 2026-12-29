@@ -1,0 +1,20 @@
+tabela,linha,coluna,meia_noite_piloto,instante_estudo
+qp2_agregado,"Pós: existentes, só humanos (H)",arquivos,71.0,70.0
+qp2_agregado,"Pós: novos, criados por humanos",arquivos,168.0,160.0
+qp2_agregado,"Pós: novos, criados por agente",arquivos,156.0,164.0
+qp2_agregado,"Pós: novos, criados por humanos",KLOC adicionada,42.96,41.76
+qp2_agregado,"Pós: novos, criados por agente",KLOC adicionada,39.38,40.57
+qp2_agregado,"Pós: novos, criados por humanos",avisos novos por KLOC,13.1,13.4
+qp2_agregado,"Pós: novos, criados por humanos",complexidade nova por KLOC,199.7,200.3
+qp2_agregado,"Pós: novos, criados por agente",complexidade nova por KLOC,166.2,166.6
+qp2_por_projeto,"Pós: existentes, só humanos (H) | NewFuture/DDNS",arquivos,3.0,2.0
+qp2_por_projeto,"Pós: novos, criados por humanos | NewFuture/DDNS",arquivos,53.0,45.0
+qp2_por_projeto,"Pós: novos, criados por agente | NewFuture/DDNS",arquivos,41.0,49.0
+qp2_por_projeto,"Pós: novos, criados por humanos | NewFuture/DDNS",kloc_adicionada,15.214,14.016
+qp2_por_projeto,"Pós: novos, criados por agente | NewFuture/DDNS",kloc_adicionada,6.714,7.912
+qp2_por_projeto,"Pós: novos, criados por humanos | NewFuture/DDNS",avisos_por_kloc,9.9,10.4
+qp2_por_projeto,"Pós: novos, criados por agente | NewFuture/DDNS",avisos_por_kloc,10.4,9.5
+qp2_por_projeto,"Pós: novos, criados por humanos | NewFuture/DDNS",complexidade_por_kloc,216.2,219.3
+qp2_por_projeto,"Pós: novos, criados por agente | NewFuture/DDNS",complexidade_por_kloc,193.2,191.2
+qp3_intensidade,NewFuture/DDNS,commits_py,71.0,70.0
+qp3_intensidade,NewFuture/DDNS,intensidade,0.535,0.543

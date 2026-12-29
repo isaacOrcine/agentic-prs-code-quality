@@ -114,6 +114,19 @@ def valores_dos_criterios(nome):
     return v
 
 
+def perto_do_limite(excluidos):
+    """Excluídos cujos critérios não cumpridos ficaram todos perto do limite. Só informa; nada muda."""
+    perto = {
+        'menos de 12 meses de histórico antes da adoção': lambda e: e['meses_historico_antes'] >= 10,
+        'menos de 30 commits nos 12 meses antes da adoção': lambda e: e['commits_12m_antes'] >= 20,
+        'mais de 5.000 arquivos .py num mês': lambda e: e['max_arquivos_py'] <= 7000,
+    }
+    linhas = [e for e in excluidos
+              if all(m in perto and perto[m](e) for m in e['todos_os_motivos'].split('; '))]
+    return pd.DataFrame(linhas, columns=['projeto', 'todos_os_motivos', 'commits_12m_antes', 'meses_historico_antes',
+                                         'max_arquivos_py'])
+
+
 def tabelas(nomes_todos):
     """Funil, exclusões, verificações e tempos de tudo o que já rodou."""
     excl, ver, tempos, situ = [], [], [], []
@@ -142,8 +155,8 @@ def tabelas(nomes_todos):
                                                ).to_csv(OUT / 'exclusoes.csv', index=False)
     pd.DataFrame([dict(projeto=s['projeto'], situacao=s['situacao'], **valores_dos_criterios(s['projeto']),
                        **{k: (ler_json(OUT / 'projetos' / chave(s['projeto']) / 'atribuicao.json') or {}).get(k)
-                          for k in ['blobs_mensais', 'blobs_janela', 'commits', 'commits_12m_antes_meia_noite',
-                                    'meia_noite_muda_inclusao']}) for s in situ]).to_csv(OUT / 'triagem.csv', index=False)
+                          for k in ['blobs_mensais', 'blobs_janela', 'commits']}) for s in situ]).to_csv(OUT / 'triagem.csv', index=False)
+    perto_do_limite(excl).to_csv(OUT / 'perto_do_limite.csv', index=False)
     pd.DataFrame(ver).to_csv(OUT / 'verificacoes.csv', index=False)
     pd.DataFrame(tempos).to_csv(OUT / 'tempos.csv', index=False)
     resumos_sensibilidade([r['projeto'] for r in situ if r['situacao'] == 'incluído'])
@@ -182,6 +195,7 @@ def main():
     ap.add_argument('--lista')
     ap.add_argument('--todos', action='store_true')
     ap.add_argument('--paralelo', type=int, default=1)
+    ap.add_argument('--max-falhas', type=int, default=5)
     ap.add_argument('--coleta')
     ap.add_argument('--fim')
     ap.add_argument('--ate', choices=[e[0] for e in ETAPAS], help='para depois desta etapa')
@@ -207,7 +221,18 @@ def main():
     if faltam:
         sys.exit(f'fora dos candidatos: {faltam}')
     with ThreadPoolExecutor(a.paralelo) as ex:
-        list(ex.map(lambda n: projeto(n, a.ate), nomes))
+        falhas = []
+
+        def um(n):
+            if len(falhas) > a.max_falhas:
+                print(f'{n}: não iniciado (mais de {a.max_falhas} falhas)', flush=True)
+                return
+            projeto(n, a.ate)
+            if (pasta(n) / 'falha.json').exists():
+                falhas.append(n)
+                print(f'{n}: FALHA {len(falhas)}', flush=True)
+
+        list(ex.map(um, nomes))
     tabelas(todos)
 
 

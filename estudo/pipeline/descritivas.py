@@ -13,9 +13,11 @@ import numpy as np
 import pandas as pd
 from lifelines import KaplanMeierFitter
 
-from comum import COLETA, OUT, TESTE, adocao_dia, alteracoes_por_commit, eh_py, head, ler_commits, pasta, repo_completo
+from comum import COLETA, OUT, TESTE, adocao_de, alteracoes_por_commit, candidatos, eh_py, head, ler_commits, pasta, repo_completo
 
 AGI = 'MontrealAI/AGI-Alpha-Agent-v0'
+MIN_PROJETOS_POR_AGENTE = 5      # QP3: abaixo disso o agente é só descritivo (ver README)
+POUCO_PYTHON_SLOC = 1000
 FAIXAS = [(-6, -2, '-6 a -2'), (0, 5, '0 a 5'), (6, 11, '6 a 11'), (12, 15, '12 a 15')]
 METRICAS = {'avisos_kloc': 'Avisos por KLOC', 'cc_func': 'Complexidade média por função',
             'satd_kloc': 'SATD por KLOC', 'compl_kloc': 'Avisos de complexidade por KLOC',
@@ -30,7 +32,7 @@ def eh_teste(serie):
 def carregar(nomes, testes):
     F, D = [], []
     for n in nomes:
-        a = adocao_dia(n)
+        a = adocao_de(n)
         f = pd.read_parquet(pasta(n) / 'arquivos_mensais.parquet')
         d = pd.read_csv(pasta(n) / 'duplicacao.csv')
         for t in (f, d):
@@ -74,10 +76,10 @@ def qp1(P, nomes):
     return longo, med
 
 
-def toques(nome, testes):
+def toques(nome, testes, adocao_fn):
     repo = repo_completo(nome)
     h = ler_commits(nome)
-    adocao = adocao_dia(nome)
+    adocao = adocao_fn(nome)
     antes = h[h.data < adocao]
     mud = alteracoes_por_commit(repo, antes.iloc[-1].sha if len(antes) else None, head(nome))
     valido = lambda p: eh_py(p) and (testes == 'com' or not TESTE.search(p))
@@ -91,11 +93,11 @@ def taxa(df, col):
     return round(d[col].sum() / d.d_sloc.sum() * 1000, 1) if d.d_sloc.sum() else np.nan
 
 
-def qp2_e_intensidade(F, nomes, testes):
+def qp2_e_intensidade(F, nomes, testes, adocao_fn=adocao_de):
     linhas, pre_l, intens = [], [], []
     for repo in nomes:
         ag_path, hu_path, n_py, n_ag = {}, {}, 0, 0
-        for c, py in toques(repo, testes):
+        for c, py in toques(repo, testes, adocao_fn):
             if not py:
                 continue
             n_py += 1; n_ag += int(c.is_agente)
@@ -210,16 +212,38 @@ def qp4(nomes, testes):
     return agregado, por_proj, med.reset_index(), familias
 
 
-def gerar(nomes, saida):
+def agentes_comparaveis(nomes):
+    """Projetos incluídos por agente principal no AIDev (coluna `agente` de candidatos.csv)."""
+    c = candidatos()
+    n = c[c.full_name.isin(nomes)].agente.value_counts()
+    return pd.DataFrame(dict(agente=n.index, projetos=n.values, comparavel=n.values >= MIN_PROJETOS_POR_AGENTE))
+
+
+def pouco_python(nomes):
+    """SLOC de Python (com testes) no mês −1 de cada projeto."""
+    linhas = []
+    for n in nomes:
+        a = adocao_de(n)
+        f = pd.read_parquet(pasta(n) / 'arquivos_mensais.parquet', columns=['mes', 'sloc'])
+        mes = (a - pd.DateOffset(months=1)).strftime('%Y-%m')
+        sloc = int(f[f.mes == mes].sloc.sum())
+        linhas.append(dict(projeto=n, sloc_mes_menos_1=sloc, sai_na_sensibilidade=sloc < POUCO_PYTHON_SLOC))
+    return pd.DataFrame(linhas)
+
+
+def gerar(nomes, saida, adocao_fn=adocao_de):
     for testes in ['com', 'sem']:
         d = Path(saida) / f'{testes}_testes'
         d.mkdir(parents=True, exist_ok=True)
         F, D = carregar(nomes, testes)
         P = painel(F, D)
         longo, med1 = qp1(P, nomes)
-        agg2, proj2, med2, intens, sanidade = qp2_e_intensidade(F, nomes, testes)
+        agg2, proj2, med2, intens, sanidade = qp2_e_intensidade(F, nomes, testes, adocao_fn)
         I, agg3, proj3, med3 = qp3(P, intens, nomes, testes)
         agg4, proj4, med4, fam = qp4(nomes, testes)
+        comp = agentes_comparaveis(nomes)
+        med3['comparavel'] = med3.ator_ou_autor.isin([*comp[comp.comparavel].agente, 'Humano', 'agente', 'humano'])
+        comp.to_csv(d / 'qp3_agentes_comparaveis.csv', index=False)
         P.to_csv(d / 'painel_mensal.csv', index=False)
         for nome, t, idx in [('qp1_por_projeto', longo, False), ('qp1_mediana', med1, False),
                              ('qp2_agregado', agg2, False), ('qp2_por_projeto', proj2, False), ('qp2_mediana', med2, False),
@@ -241,6 +265,10 @@ def main():
         s = pd.read_csv(OUT / 'situacao.csv')
         nomes = list(s[s.situacao == 'incluído'].projeto)
     gerar(nomes, a.saida)
+    p = pouco_python(nomes)
+    p.to_csv(Path(a.saida) / 'pouco_python.csv', index=False)
+    if p.sai_na_sensibilidade.any():
+        gerar(list(p[~p.sai_na_sensibilidade].projeto), str(Path(a.saida) / 'sem_pouco_python'))
     if AGI in nomes:
         gerar([n for n in nomes if n != AGI], str(Path(a.saida) / 'sem_agi'))
 
