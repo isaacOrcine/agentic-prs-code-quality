@@ -1,0 +1,12 @@
+item,valor
+projetos que faltam,45.0
+blobs que faltam,323021.0
+commits que faltam,226066.0
+download feito GB,2.78
+download que falta GB (tamanho informado pelo GitHub),13.3
+ms por blob no lote 1 (medição+rastreio+limpezas),14.4
+ms por blob no mlflow (idem),30.8
+horas: taxa do lote 1,1.3
+horas: taxa do mlflow (3 etapas),2.8
+"horas: mlflow por blob, todas as etapas",3.0
+"horas: mlflow por commit, todas as etapas",3.2
