@@ -134,10 +134,20 @@ def atribuicao():
                [[x.projeto, fmt(x.commits_reatribuidos), f'{fmt(x.commits_agente)} → {fmt(x.commits_agente_sens)}',
                  f'{fmt(x.avisos_agente)} → {fmt(x.avisos_agente_sens)}',
                  x.adocao if x.adocao == x.adocao_sens else f'{x.adocao} → {x.adocao_sens}'] for x in s.itertuples()]),
-        '### AutoGPT #10304\n\nÚnico caso de discordância entre AIDev e assinatura. O PR saiu de uma branch `codex/…` '
-        'e o primeiro commit, sem assinatura, é o que o AIDev atribui ao OpenAI Codex (a autoria do Codex é inferida '
-        'do nome da branch). Commits posteriores do mesmo PR trazem a marca do Claude Code. O squash mistura os dois. '
-        '**Mantido o rótulo do AIDev**; afeta só o agente mostrado em QP3, não a contagem de commits de agente.'])
+        caso_autogpt()])
+
+
+def caso_autogpt():
+    c = ler(INF / 'casos_citados.csv')
+    c = c[c.caso == 'discordancia']
+    r = c.iloc[0]
+    return (f'### {r.projeto.split("/")[1]} #{int(r.pr)}\n\n'
+            f'Discordâncias entre AIDev e assinatura neste projeto: {fmt(len(c))} (commit `{r.sha[:8]}`; AIDev: {r.aidev}, '
+            f'assinatura: {r.assinatura}). O PR saiu de uma branch `codex/…` e o primeiro commit, sem assinatura, é o que '
+            'sustenta o rótulo do AIDev (a autoria do Codex é inferida do nome da branch). Commits posteriores do mesmo PR '
+            'trazem a marca do Claude Code. O squash mistura os dois. **Mantido o rótulo do AIDev**; afeta só o agente '
+            'mostrado em QP3, não a contagem de commits de agente. Os detalhes dos commits do PR vieram da API do GitHub '
+            'e não estão em CSV.')
 
 
 def qp1(t):
@@ -285,9 +295,16 @@ def identidade():
             f'pela AST, {fmt(s.mantidos_comando_identico.sum())} delas por reformatação ou movimento** (comando idêntico). '
             f'Pelo critério "só a regra", {fmt(s.mantidos_por_so_regra.sum())} remoções por texto continuam presentes.\n\n'
             'A identidade por texto também infla **introduções**: quando a linha de definição de uma função muda (por '
-            'exemplo, ao anotar tipos), os avisos de função reaparecem como novos. No `dropseed/plain`, um único commit '
-            'humano de anotações de tipo responde pela maior parte dos avisos da amostra humana por texto, e quase nenhum '
-            'deles aparece pela regra ou pela AST. Por isso QP4 é mostrada com as três identidades.')
+            'exemplo, ao anotar tipos), os avisos de função reaparecem como novos. ' + caso_plain())
+
+
+def caso_plain():
+    r = ler(INF / 'casos_citados.csv')
+    r = r[r.caso == 'identidade'].iloc[0]
+    return (f'No `{r.projeto}`, o commit humano `{r.sha[:8]}` (anotações de tipo) responde por {fmt(r.commit_texto)} dos '
+            f'{fmt(r.humanos_texto)} avisos da amostra humana por texto, por {fmt(r.commit_regra)} de {fmt(r.humanos_regra)} '
+            f'pela regra e por {fmt(r.commit_ast)} de {fmt(r.humanos_ast)} pela AST. Por isso QP4 é mostrada com as três '
+            'identidades.')
 
 
 def sensibilidades():
@@ -342,9 +359,13 @@ def sensibilidades():
         'O `AGI-Alpha-Agent-v0` foi excluído pelos critérios, então a versão "sem AGI" é o próprio resultado principal.'])
 
 
+def n_piloto():
+    return ler(PIL / 'com_testes' / 'qp1_por_projeto.csv').projeto.nunique()
+
+
 def piloto():
     n = ler(OUT / 'situacao.csv').situacao.eq('incluído').sum()
-    cab = ['Testes', 'Medida', 'Piloto (5)', f'Estudo ({fmt(n)})']
+    cab = ['Testes', 'Medida', f'Piloto ({fmt(n_piloto())})', f'Estudo ({fmt(n)})']
 
     # QP1: avisos por KLOC na faixa 12 a 15
     q1 = []
@@ -411,12 +432,12 @@ def piloto():
                 v = float(v.rstrip('%')) if isinstance(v, str) else v
                 q4.append([t, f'{rot}, {g}', fmt(v, 0 if col.startswith('pct') else casas) if t == 'com' else '—',
                            fmt(a.loc[g, col], casas), fmt(b.loc[g, col], casas)])
-    cab3 = ['Testes', 'Medida', 'Publicado no artigo (5)', 'Piloto recalculado (5)', f'Estudo ({fmt(n)})']
+    cab3 = ['Testes', 'Medida', f'Publicado no artigo ({fmt(n_piloto())})', f'Piloto recalculado ({fmt(n_piloto())})', f'Estudo ({fmt(n)})']
     return '\n\n'.join([
         '"Piloto recalculado" usa as regras atuais (adoção no instante do commit); o artigo contou a adoção à '
         'meia-noite UTC (seção 3). O artigo publicou QP2 e QP4 só com testes.',
         '**QP1: avisos por KLOC, 12 a 15 meses contra o mês −1**', tabela(cab, q1),
-        f'No piloto, sem os testes o sinal se inverte em {fmt(len(pil_alta))} de 5 projetos (' +
+        f'No piloto, sem os testes o sinal se inverte em {muda(PIL)} projetos (' +
         ', '.join(f'{r.projeto.split("/")[1]} {fmt(r.var_pct, 0)}%' for r in pil_alta.itertuples()) +
         '). No estudo, a mediana continua negativa sem os testes.',
         '**QP2: proveniência**', tabela(cab3, q2),
@@ -433,6 +454,7 @@ def piloto():
 def validacao():
     p = ler(OUT / 'validacao' / 'populacoes.csv')
     precisao = OUT / 'validacao' / 'precisao.csv'
+    seg = pd.read_csv(OUT / 'validacao' / 'segundo_avaliador.csv', sep=None, engine='python').amostra.value_counts()
     texto = ('A precisão ainda **não foi medida**: as planilhas estão em `validacao/` para julgamento manual.'
              if not precisao.exists() else tabela(
                  ['Avaliador', 'Amostra', 'Pergunta', 'Recorte', 'Julgados', 'Precisão', 'IC95%'],
@@ -443,7 +465,8 @@ def validacao():
         tabela(['Amostra', 'População', 'Sorteados'], [[r.amostra, fmt(r.populacao), fmt(r.sorteados)] for r in p.itertuples()]),
         'Sorteio sistemático (semente 42) sobre a lista ordenada por agente e projeto. A planilha de commits humanos é '
         'opcional. As definições estão em `validacao/LEIA-ME.md`. Depois de preencher, rode `python amostra_validacao.py --calcular` (IC95% de Wilson). Respostas `dúvida` ficam fora da precisão e são contadas à parte.',
-        '`segundo_avaliador.csv` tem 25 atribuições e 25 remoções sorteadas (semente 42) das duas amostras, sem as '
+        f'`segundo_avaliador.csv` tem {fmt(seg.get("atribuicoes", 0))} atribuições e {fmt(seg.get("remocoes", 0))} remoções '
+        'sorteadas (semente 42) das duas amostras, sem as '
         'respostas do primeiro avaliador. O `--calcular` reporta a concordância e o kappa de Cohen nos itens julgados '
         'pelos dois.',
         texto] + ([] if not (OUT / 'validacao' / 'kappa.csv').exists() else [tabela(
@@ -466,7 +489,7 @@ def main():
         '## 5. QP1: trajetória', qp1('com'), qp1('sem'), base_cs(), influencia(),
         '## 6. QP2: proveniência por arquivo', qp2('com'), qp2('sem'),
         '## 7. QP3: agente e intensidade', qp3('com'), qp3('sem'),
-        '## 8. QP4: persistência', identidade(), qp4('com'), qp4('sem'),
+        '## 8. QP4: persistência', identidade(), qp4('com'), qp4('sem'), exclusao(),
         '## 9. Sensibilidades', sensibilidades(),
         '## 10. Comparação com o piloto', piloto(),
         '## 11. Validação manual', validacao(),
@@ -525,6 +548,64 @@ def holm_familias():
         'pareadas e regressão de QP2, diferenças por agente de QP3 e a comparação geral de QP4.'])
 
 
+def exclusao():
+    """Exclusão de arquivo como remoção: definição, peso entre os eventos e sensibilidade."""
+    ex, ce, au = (ler(INF / f'qp4_{n}.csv') for n in ['exclusoes', 'censura', 'autoria'])
+    pil = ler(ESTUDO / 'out' / 'qp4_resumo.csv').set_index('grupo')['% removidos por agente']
+    tot = ex[(ex.recorte == 'total') & (ex.identidade == 'texto')]
+    top = ex[(ex.recorte != 'total') & (ex.identidade == 'texto')]
+    inclui = lambda lo, hi, nulo: lo <= nulo <= hi
+    n_rr = sum(inclui(r.rr_inf, r.rr_sup, 1) for r in ce.itertuples())
+    n_s = sum(inclui(getattr(r, f'dif_s{t}_inf'), getattr(r, f'dif_s{t}_sup'), 0) for r in ce.itertuples() for t in [90, 365])
+    persistencia = (
+        f'A razão de riscos inclui 1 em {fmt(n_rr)} de {fmt(len(ce))} combinações (testes × identidade × versão), e a '
+        f'diferença de S(t) inclui zero em {fmt(n_s)} de {fmt(2 * len(ce))}. ' +
+        ('**A conclusão sobre persistência não muda ao tratar a exclusão como censura.**'
+         if n_rr == len(ce) and n_s == 2 * len(ce) else '**Há combinações em que o intervalo não inclui o valor nulo.**'))
+    n_ag = sum(not inclui(r.dif_inf, r.dif_sup, 0) for r in au.itertuples())
+    n_par = sum(not inclui(r.par_inf, r.par_sup, 0) for r in au.itertuples())
+    pct = lambda v, lo, hi: f'{fmt(v)} {ic(lo, hi)}'
+    ref = au[(au.testes == 'com') & (au.identidade == 'texto') & (au.versao == 'com exclusões')].iloc[0]
+    return '\n\n'.join([
+        '### Exclusão de arquivo como remoção',
+        '**Definição usada (análise principal):** um aviso introduzido é removido quando a contagem do seu par (regra, '
+        'texto da linha) cai **ou o arquivo é apagado**. A exclusão conta como evento no Kaplan–Meier, no Cox e na autoria '
+        'da remoção, feita pelo commit que apagou. **Sensibilidade:** a exclusão vira censura na data dela, e só a '
+        'correção é evento.',
+        tabela(['Testes', 'Grupo', 'Avisos', 'Eventos', 'Exclusões de arquivo', '% dos eventos', 'Projetos com exclusão'],
+               [[r.testes, r.grupo, fmt(r.avisos), fmt(r.eventos), fmt(r.exclusoes), fmt(r.pct_dos_eventos),
+                 fmt(r.projetos_com_exclusao)] for r in tot.itertuples()]),
+        'Os 3 projetos que mais contribuem em cada grupo:',
+        tabela(['Testes', 'Grupo', 'Projeto', 'Exclusões', '% das exclusões do grupo', '% dos eventos do projeto'],
+               [[r.testes, r.grupo, r.projeto, fmt(r.exclusoes), fmt(r.pct_das_exclusoes), fmt(r.pct_dos_eventos)]
+                for r in top.itertuples()]),
+        '**Persistência: evento contra censura** (razão de riscos agente/humano; IC95% reamostrando repositórios)',
+        tabela(['Testes', 'Identidade', 'Exclusão como', 'Razão de riscos', 'IC95%', 'S(90) agente', 'S(90) humano',
+                'S(365) agente', 'S(365) humano'],
+               [[r.testes, r.identidade, r.versao, fmt(r.razao_de_riscos, 2), ic(r.rr_inf, r.rr_sup, 2), fmt(r.s90_agente, 2),
+                 fmt(r.s90_humano, 2), fmt(r.s365_agente, 2), fmt(r.s365_humano, 2)] for r in ce.itertuples()]),
+        persistencia,
+        '**Autoria da remoção: fração removida por commit de agente (%), total dos avisos**',
+        tabela(['Testes', 'Identidade', 'Eventos', 'Avisos de agente', 'Avisos humanos', 'Diferença (pontos)'],
+               [[r.testes, r.identidade, r.versao, pct(r.agente, r.agente_inf, r.agente_sup),
+                 pct(r.humano, r.humano_inf, r.humano_sup), pct(r.diferenca, r.dif_inf, r.dif_sup)] for r in au.itertuples()]),
+        f'No piloto publicado (com testes e exclusões, identidade por texto): {pil["Introduzidos por agentes"]} nos avisos '
+        f'de agente e {pil["Introduzidos por humanos"]} nos humanos.',
+        '**Autoria da remoção por projeto** (unidade principal do estudo)',
+        tabela(['Testes', 'Identidade', 'Eventos', 'Mediana agente', 'Mediana humano', 'Projetos pareados',
+                'Mediana da diferença', 'IC95%', 'Agente acima / humano acima'],
+               [[r.testes, r.identidade, r.versao, fmt(r.mediana_proj_agente), fmt(r.mediana_proj_humano),
+                 fmt(r.projetos_pareados), fmt(r.mediana_dif_pareada), ic(r.par_inf, r.par_sup),
+                 f'{fmt(r.projetos_agente_acima)} / {fmt(r.projetos_humano_acima)}'] for r in au.itertuples()]),
+        f'**Leitura.** No total dos avisos, o intervalo da diferença exclui zero em {fmt(n_ag)} de {fmt(len(au))} '
+        f'combinações; na diferença pareada por projeto, em {fmt(n_par)} de {fmt(len(au))}. O total é dominado pelos '
+        'projetos com mais remoções. A mediana pareada é baixa porque muitos projetos empatam; com testes, identidade por '
+        f'texto e exclusões, entre os {fmt(ref.projetos_pareados)} pareados o agente fica acima em '
+        f'{fmt(ref.projetos_agente_acima)} e o humano em {fmt(ref.projetos_humano_acima)}. É, no máximo, um **indício fraco** de que avisos introduzidos por agentes são mais '
+        'removidos por agentes: não foi uma comparação prevista com teste, não tem correção para múltiplas comparações e '
+        'se confunde com a intensidade de uso de cada projeto.'])
+
+
 def resumo():
     def le(t, n):
         return ler(INF / f'base_{t}_testes' / f'{n}.csv')
@@ -557,7 +638,9 @@ def resumo():
         f'não confirma ({"; ".join(novos)}): é um indício, não um resultado firme.\n'
         '- **QP3.** Não há associação detectável entre intensidade de uso e variação das métricas, nem diferença '
         'detectável entre os agentes comparáveis e a amostra humana.\n'
-        '- **QP4.** Não há diferença detectável de persistência entre avisos de agentes e da amostra humana.\n'
+        '- **QP4.** Não há diferença detectável de persistência entre avisos de agentes e da amostra humana, com a '
+        'exclusão de arquivo contada como evento ou como censura. Na autoria da remoção há um indício fraco de que '
+        'avisos de agentes saem mais por commits de agentes (ver "Exclusão de arquivo como remoção").\n'
         '- **Limite principal.** Sem grupo nunca tratado, o horizonte causal é curto e sensível a um projeto.',
         tabela(['Testes', 'Avisos/KLOC 12–15 (%)', 'Complexidade 12–15 (%)', 'SATD 12–15 (%)', 'p do salto na adoção',
                 'ATT avisos/KLOC', 'QP2: A − H', 'QP3: menor p (Holm)', 'QP4: razão de riscos'], linhas),

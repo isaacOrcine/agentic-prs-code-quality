@@ -7,7 +7,7 @@ Origem e persistência da degradação de manutenibilidade após a adoção de a
 - **QP1.** Entre 12 e 15 meses depois da adoção, avisos e SATD por KLOC estão abaixo do mês −1 e a complexidade por função está acima. **Isso não é efeito estimado da adoção:** a regressão segmentada não mostra salto na adoção, e o estimador com controles ainda não tratados não distingue o efeito de zero. A única mudança de tendência com p < 0,05 é na complexidade total, controlado o tamanho (com testes: 0,005 por mês em log, p = 0,018), sem correção para múltiplos testes.
 - **QP2.** Em arquivos já existentes, não há diferença detectável entre os tocados por agente e só por humanos. Em arquivos novos, o bootstrap indica menos avisos por KLOC nos criados por agente, mas o Wilcoxon não confirma (com testes -1,4 [-4; -0,6], p = 0,195; sem testes -3,9 [-5,7; -2,1], p = 0,061): é um indício, não um resultado firme.
 - **QP3.** Não há associação detectável entre intensidade de uso e variação das métricas, nem diferença detectável entre os agentes comparáveis e a amostra humana.
-- **QP4.** Não há diferença detectável de persistência entre avisos de agentes e da amostra humana.
+- **QP4.** Não há diferença detectável de persistência entre avisos de agentes e da amostra humana, com a exclusão de arquivo contada como evento ou como censura. Na autoria da remoção há um indício fraco de que avisos de agentes saem mais por commits de agentes (ver "Exclusão de arquivo como remoção").
 - **Limite principal.** Sem grupo nunca tratado, o horizonte causal é curto e sensível a um projeto.
 
 | Testes | Avisos/KLOC 12–15 (%) | Complexidade 12–15 (%) | SATD 12–15 (%) | p do salto na adoção | ATT avisos/KLOC | QP2: A − H | QP3: menor p (Holm) | QP4: razão de riscos |
@@ -209,7 +209,7 @@ Linhas de Python adicionadas pelos PRs (c) e (d), procuradas na principal (piso:
 
 ### AutoGPT #10304
 
-Único caso de discordância entre AIDev e assinatura. O PR saiu de uma branch `codex/…` e o primeiro commit, sem assinatura, é o que o AIDev atribui ao OpenAI Codex (a autoria do Codex é inferida do nome da branch). Commits posteriores do mesmo PR trazem a marca do Claude Code. O squash mistura os dois. **Mantido o rótulo do AIDev**; afeta só o agente mostrado em QP3, não a contagem de commits de agente.
+Discordâncias entre AIDev e assinatura neste projeto: 1 (commit `9fecbe2a`; AIDev: OpenAI_Codex, assinatura: Claude_Code). O PR saiu de uma branch `codex/…` e o primeiro commit, sem assinatura, é o que sustenta o rótulo do AIDev (a autoria do Codex é inferida do nome da branch). Commits posteriores do mesmo PR trazem a marca do Claude Code. O squash mistura os dois. **Mantido o rótulo do AIDev**; afeta só o agente mostrado em QP3, não a contagem de commits de agente. Os detalhes dos commits do PR vieram da API do GitHub e não estão em CSV.
 
 ## 5. QP1: trajetória
 
@@ -541,7 +541,7 @@ Avisos novos por KLOC adicionada, por autor (mediana entre projetos; diferença 
 
 **528 das 4.251 remoções por texto não são remoções pela AST, 261 delas por reformatação ou movimento** (comando idêntico). Pelo critério "só a regra", 1.062 remoções por texto continuam presentes.
 
-A identidade por texto também infla **introduções**: quando a linha de definição de uma função muda (por exemplo, ao anotar tipos), os avisos de função reaparecem como novos. No `dropseed/plain`, um único commit humano de anotações de tipo responde pela maior parte dos avisos da amostra humana por texto, e quase nenhum deles aparece pela regra ou pela AST. Por isso QP4 é mostrada com as três identidades.
+A identidade por texto também infla **introduções**: quando a linha de definição de uma função muda (por exemplo, ao anotar tipos), os avisos de função reaparecem como novos. No `dropseed/plain`, o commit humano `369353f9` (anotações de tipo) responde por 69 dos 74 avisos da amostra humana por texto, por 5 de 8 pela regra e por 5 de 9 pela AST. Por isso QP4 é mostrada com as três identidades.
 
 #### Com testes
 
@@ -632,6 +632,91 @@ Por família de regra (texto):
 | PLR | 2.585 | 3.212 | 1,13 | [0,88; 1,46] | 1,000 |
 | PLW | 325 | 345 | 1,15 | [0,71; 1,86] | 1,000 |
 | SIM | 364 | 585 | 0,95 | [0,65; 1,39] | 1,000 |
+
+### Exclusão de arquivo como remoção
+
+**Definição usada (análise principal):** um aviso introduzido é removido quando a contagem do seu par (regra, texto da linha) cai **ou o arquivo é apagado**. A exclusão conta como evento no Kaplan–Meier, no Cox e na autoria da remoção, feita pelo commit que apagou. **Sensibilidade:** a exclusão vira censura na data dela, e só a correção é evento.
+
+| Testes | Grupo | Avisos | Eventos | Exclusões de arquivo | % dos eventos | Projetos com exclusão |
+|---|---|---|---|---|---|---|
+| com | agente | 8.929 | 2.042 | 429 | 21 | 19 |
+| com | humano | 12.034 | 3.216 | 578 | 18 | 20 |
+| sem | agente | 6.054 | 1.581 | 295 | 18,7 | 15 |
+| sem | humano | 8.729 | 2.255 | 353 | 15,7 | 17 |
+
+Os 3 projetos que mais contribuem em cada grupo:
+
+| Testes | Grupo | Projeto | Exclusões | % das exclusões do grupo | % dos eventos do projeto |
+|---|---|---|---|---|---|
+| com | agente | AgentOps-AI/agentops | 114 | 26,6 | 32,4 |
+| com | agente | OEvortex/Webscout | 75 | 17,5 | 68,2 |
+| com | agente | langbot-app/LangBot | 53 | 12,4 | 31,2 |
+| com | humano | airbytehq/airbyte | 288 | 49,8 | 31,7 |
+| com | humano | Significant-Gravitas/AutoGPT | 67 | 11,6 | 16,5 |
+| com | humano | langbot-app/LangBot | 48 | 8,3 | 32,4 |
+| sem | agente | OEvortex/Webscout | 75 | 25,4 | 68,2 |
+| sem | agente | AgentOps-AI/agentops | 55 | 18,6 | 23,5 |
+| sem | agente | langbot-app/LangBot | 45 | 15,3 | 29,6 |
+| sem | humano | airbytehq/airbyte | 134 | 38 | 54,5 |
+| sem | humano | langbot-app/LangBot | 39 | 11 | 28,5 |
+| sem | humano | OEvortex/Webscout | 35 | 9,9 | 67,3 |
+
+**Persistência: evento contra censura** (razão de riscos agente/humano; IC95% reamostrando repositórios)
+
+| Testes | Identidade | Exclusão como | Razão de riscos | IC95% | S(90) agente | S(90) humano | S(365) agente | S(365) humano |
+|---|---|---|---|---|---|---|---|---|
+| com | texto | evento | 0,86 | [0,58; 1,34] | 0,81 | 0,80 | 0,67 | 0,63 |
+| com | texto | censura | 0,83 | [0,56; 1,26] | 0,85 | 0,82 | 0,73 | 0,70 |
+| com | regra | evento | 0,85 | [0,54; 1,40] | 0,83 | 0,84 | 0,70 | 0,68 |
+| com | regra | censura | 0,82 | [0,52; 1,33] | 0,87 | 0,87 | 0,76 | 0,76 |
+| com | ast | evento | 0,86 | [0,58; 1,32] | 0,80 | 0,80 | 0,65 | 0,62 |
+| com | ast | censura | 0,85 | [0,58; 1,26] | 0,83 | 0,82 | 0,70 | 0,69 |
+| sem | texto | evento | 1,14 | [0,91; 1,52] | 0,80 | 0,81 | 0,62 | 0,64 |
+| sem | texto | censura | 1,11 | [0,91; 1,47] | 0,83 | 0,83 | 0,67 | 0,70 |
+| sem | regra | evento | 1,22 | [0,98; 1,62] | 0,82 | 0,86 | 0,65 | 0,70 |
+| sem | regra | censura | 1,19 | [0,97; 1,55] | 0,86 | 0,89 | 0,71 | 0,77 |
+| sem | ast | evento | 1,13 | [0,90; 1,49] | 0,78 | 0,81 | 0,60 | 0,64 |
+| sem | ast | censura | 1,11 | [0,91; 1,44] | 0,81 | 0,84 | 0,64 | 0,71 |
+
+A razão de riscos inclui 1 em 12 de 12 combinações (testes × identidade × versão), e a diferença de S(t) inclui zero em 24 de 24. **A conclusão sobre persistência não muda ao tratar a exclusão como censura.**
+
+**Autoria da remoção: fração removida por commit de agente (%), total dos avisos**
+
+| Testes | Identidade | Eventos | Avisos de agente | Avisos humanos | Diferença (pontos) |
+|---|---|---|---|---|---|
+| com | texto | com exclusões | 25,5 [14,6; 38,3] | 18,2 [9,7; 26] | 7,3 [0,2; 17,6] |
+| com | texto | só correções | 24,6 [12,9; 37,6] | 15,4 [6,4; 25,3] | 9,1 [0,6; 19,3] |
+| com | regra | com exclusões | 24,8 [13,5; 39,5] | 19,1 [10,4; 27,7] | 5,7 [-3,2; 17,4] |
+| com | regra | só correções | 23,2 [11; 38,8] | 15,6 [6,5; 27,1] | 7,6 [-2,5; 20,7] |
+| com | ast | com exclusões | 25,5 [14; 37,9] | 18,9 [7,2; 26,8] | 6,7 [-0,1; 15,9] |
+| com | ast | só correções | 24,5 [12; 37,3] | 16,3 [6,1; 25,8] | 8,1 [0,6; 17,1] |
+| sem | texto | com exclusões | 25,2 [13,1; 39] | 17,1 [8,5; 24,7] | 8,1 [-0,9; 18,9] |
+| sem | texto | só correções | 24,5 [12,6; 37,9] | 15,1 [6,5; 23,6] | 9,4 [0,7; 19,6] |
+| sem | regra | com exclusões | 24,4 [10,6; 40] | 18,7 [8,1; 26,4] | 5,7 [-4; 18,1] |
+| sem | regra | só correções | 23,2 [10; 38,6] | 16,4 [6,2; 24,9] | 6,8 [-1,2; 18,5] |
+| sem | ast | com exclusões | 25,3 [12,5; 39,1] | 18,3 [7,4; 25,9] | 7 [-0,7; 16,7] |
+| sem | ast | só correções | 24,5 [12,1; 36,8] | 16,5 [5,6; 25,3] | 7,9 [0,6; 16,9] |
+
+No piloto publicado (com testes e exclusões, identidade por texto): 64% nos avisos de agente e 31% nos humanos.
+
+**Autoria da remoção por projeto** (unidade principal do estudo)
+
+| Testes | Identidade | Eventos | Mediana agente | Mediana humano | Projetos pareados | Mediana da diferença | IC95% | Agente acima / humano acima |
+|---|---|---|---|---|---|---|---|---|
+| com | texto | com exclusões | 6,4 | 0 | 37 | 0 | [0; 7,6] | 16 / 6 |
+| com | texto | só correções | 7,4 | 0 | 36 | 0 | [0; 6,9] | 15 / 7 |
+| com | regra | com exclusões | 7,8 | 0 | 32 | 0 | [0; 7,8] | 15 / 6 |
+| com | regra | só correções | 3,7 | 0 | 31 | 0 | [0; 9,7] | 14 / 7 |
+| com | ast | com exclusões | 8,6 | 0 | 36 | 0 | [0; 8,4] | 16 / 7 |
+| com | ast | só correções | 6,8 | 0 | 35 | 0 | [0; 10,4] | 15 / 8 |
+| sem | texto | com exclusões | 5,7 | 0 | 35 | 0 | [0; 7,7] | 15 / 5 |
+| sem | texto | só correções | 5,7 | 0 | 35 | 0 | [0; 11,1] | 15 / 6 |
+| sem | regra | com exclusões | 3,6 | 0 | 30 | 0 | [0; 8,1] | 14 / 6 |
+| sem | regra | só correções | 3,6 | 0 | 30 | 0 | [0; 11,4] | 13 / 7 |
+| sem | ast | com exclusões | 6,2 | 0 | 34 | 0 | [0; 9,1] | 15 / 7 |
+| sem | ast | só correções | 3,8 | 0 | 34 | 0 | [0; 11,1] | 15 / 7 |
+
+**Leitura.** No total dos avisos, o intervalo da diferença exclui zero em 5 de 12 combinações; na diferença pareada por projeto, em 0 de 12. O total é dominado pelos projetos com mais remoções. A mediana pareada é baixa porque muitos projetos empatam; com testes, identidade por texto e exclusões, entre os 37 pareados o agente fica acima em 16 e o humano em 6. É, no máximo, um **indício fraco** de que avisos introduzidos por agentes são mais removidos por agentes: não foi uma comparação prevista com teste, não tem correção para múltiplas comparações e se confunde com a intensidade de uso de cada projeto.
 
 ## 9. Sensibilidades
 

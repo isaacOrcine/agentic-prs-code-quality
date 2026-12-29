@@ -1,0 +1,49 @@
+testes,identidade,grupo,recorte,projeto,avisos,eventos,exclusoes,pct_dos_eventos,pct_das_exclusoes,projetos_com_exclusao
+com,texto,agente,total,,8929,2042,429,21.00881488736533,100.0,19.0
+com,texto,agente,1º projeto,AgentOps-AI/agentops,688,352,114,32.38636363636363,26.573426573426573,
+com,texto,agente,2º projeto,OEvortex/Webscout,115,110,75,68.18181818181819,17.482517482517483,
+com,texto,agente,3º projeto,langbot-app/LangBot,306,170,53,31.176470588235293,12.354312354312354,
+com,texto,humano,total,,12034,3216,578,17.9726368159204,100.0,20.0
+com,texto,humano,1º projeto,airbytehq/airbyte,1606,908,288,31.718061674008812,49.826989619377166,
+com,texto,humano,2º projeto,Significant-Gravitas/AutoGPT,1911,406,67,16.502463054187192,11.591695501730104,
+com,texto,humano,3º projeto,langbot-app/LangBot,538,148,48,32.432432432432435,8.304498269896193,
+com,regra,agente,total,,8286,1657,416,25.105612552806278,100.0,19.0
+com,regra,agente,1º projeto,AgentOps-AI/agentops,671,320,114,35.625,27.403846153846153,
+com,regra,agente,2º projeto,OEvortex/Webscout,85,81,61,75.30864197530865,14.663461538461538,
+com,regra,agente,3º projeto,langbot-app/LangBot,275,148,58,39.189189189189186,13.942307692307692,
+com,regra,humano,total,,10343,2424,569,23.473597359735972,100.0,20.0
+com,regra,humano,1º projeto,airbytehq/airbyte,1532,843,283,33.570581257414,49.73637961335677,
+com,regra,humano,2º projeto,Significant-Gravitas/AutoGPT,1816,298,65,21.812080536912752,11.423550087873462,
+com,regra,humano,3º projeto,langbot-app/LangBot,527,101,48,47.524752475247524,8.43585237258348,
+com,ast,agente,total,,9153,2198,411,18.698817106460417,100.0,20.0
+com,ast,agente,1º projeto,AgentOps-AI/agentops,690,347,114,32.85302593659942,27.73722627737226,
+com,ast,agente,2º projeto,OEvortex/Webscout,99,95,62,65.26315789473684,15.085158150851582,
+com,ast,agente,3º projeto,langbot-app/LangBot,291,167,53,31.736526946107784,12.895377128953772,
+com,ast,humano,total,,12161,3407,600,17.61080129145876,100.0,20.0
+com,ast,humano,1º projeto,airbytehq/airbyte,1647,961,298,31.00936524453694,49.666666666666664,
+com,ast,humano,2º projeto,Significant-Gravitas/AutoGPT,2006,511,72,14.090019569471623,12.0,
+com,ast,humano,3º projeto,langbot-app/LangBot,553,142,48,33.80281690140845,8.0,
+sem,texto,agente,total,,6054,1581,295,18.659076533839343,100.0,15.0
+sem,texto,agente,1º projeto,OEvortex/Webscout,115,110,75,68.18181818181819,25.423728813559322,
+sem,texto,agente,2º projeto,AgentOps-AI/agentops,392,234,55,23.504273504273506,18.64406779661017,
+sem,texto,agente,3º projeto,langbot-app/LangBot,270,152,45,29.605263157894736,15.254237288135593,
+sem,texto,humano,total,,8729,2255,353,15.65410199556541,100.0,17.0
+sem,texto,humano,1º projeto,airbytehq/airbyte,551,246,134,54.47154471544715,37.960339943342774,
+sem,texto,humano,2º projeto,langbot-app/LangBot,467,137,39,28.467153284671532,11.048158640226628,
+sem,texto,humano,3º projeto,OEvortex/Webscout,128,52,35,67.3076923076923,9.91501416430595,
+sem,regra,agente,total,,5505,1264,284,22.468354430379748,100.0,14.0
+sem,regra,agente,1º projeto,OEvortex/Webscout,85,81,61,75.30864197530865,21.47887323943662,
+sem,regra,agente,2º projeto,AgentOps-AI/agentops,381,212,55,25.943396226415093,19.366197183098592,
+sem,regra,agente,3º projeto,langbot-app/LangBot,240,130,50,38.46153846153846,17.6056338028169,
+sem,regra,humano,total,,7268,1571,342,21.769573520050923,100.0,17.0
+sem,regra,humano,1º projeto,airbytehq/airbyte,531,230,130,56.52173913043478,38.01169590643275,
+sem,regra,humano,2º projeto,langbot-app/LangBot,456,90,39,43.333333333333336,11.403508771929825,
+sem,regra,humano,3º projeto,Significant-Gravitas/AutoGPT,1388,236,32,13.559322033898304,9.35672514619883,
+sem,ast,agente,total,,6207,1701,278,16.343327454438565,100.0,13.0
+sem,ast,agente,1º projeto,OEvortex/Webscout,99,95,62,65.26315789473684,22.302158273381295,
+sem,ast,agente,2º projeto,AgentOps-AI/agentops,394,232,55,23.70689655172414,19.784172661870503,
+sem,ast,agente,3º projeto,langbot-app/LangBot,256,149,45,30.201342281879196,16.18705035971223,
+sem,ast,humano,total,,8880,2356,368,15.619694397283531,100.0,16.0
+sem,ast,humano,1º projeto,airbytehq/airbyte,567,262,142,54.19847328244275,38.58695652173913,
+sem,ast,humano,2º projeto,langbot-app/LangBot,481,131,39,29.770992366412212,10.597826086956522,
+sem,ast,humano,3º projeto,Significant-Gravitas/AutoGPT,1549,401,36,8.977556109725686,9.782608695652174,
