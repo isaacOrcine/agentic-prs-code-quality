@@ -50,7 +50,11 @@ couber (regras fixadas antes da consulta):
   os mesmos arquivos com diff diferente.
 - **(e) sem explicação.**
 
-Só (a) e (b) passam a ser atribuídos a agente (`out_completo/prs_localizados_extra.csv`).
+Só (a) e (b) passam a ser atribuídos a agente (`out_completo/prs_localizados_extra.csv`, lido por `atribuir.py`).
+Saídas: `prs_nao_localizados.csv` e `prs_nao_localizados_resumo.csv`.
+
+`presenca_prs.py` é um diagnóstico posterior, sem efeito na atribuição: quanto do Python dos PRs (c) e (d)
+chegou à principal e em commit de agente ou de humano (`prs_presenca_principal.csv`, `prs_presenca_commits.csv`).
 
 ## Identidade dos avisos
 

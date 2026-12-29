@@ -1,0 +1,6 @@
+projeto,commits_agente_antes,commits_agente_depois,prs_localizados_antes,prs_localizados_depois,avisos_introduzidos_antes,avisos_introduzidos_depois
+simonw/simonwillisonblog,90,91,7,8,89,89
+microsoft/lisa,75,76,15,17,103,103
+zenml-io/zenml,41,41,5,7,70,70
+dropseed/plain,20,21,12,13,26,91
+onyx-dot-app/onyx,213,213,4,5,475,475

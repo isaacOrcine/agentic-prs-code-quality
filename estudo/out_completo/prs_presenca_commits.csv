@@ -1,0 +1,73 @@
+projeto,pr,sha,linhas,is_agente,titulo
+mlflow/mlflow,16758,3094ab608b1d91bff5830d5a89aa042ccd3c9acc,100,True,Webhooks support (#16583)
+mlflow/mlflow,16758,2e0adcfe2d80a3c4f6a379d9db85504c05ce2b60,2,True,Merge workspace feature branch into master (#20657)
+mlflow/mlflow,16758,9419fd35bff24427d9e7e6b4da719ee6b08702e8,1,False,Enable artifacts-only mode with workspaces (#24452)
+jaseci-labs/jaseci,1980,7573e93196db4a5129b64ecd73e3dfe1bcf98462,18,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1980,1bec884cfe49e29ec17c52e7aba427932767356f,6,True,Merge pull request #2014 from jaseci-labs/codex/change-target-type-to-sequence-paramvar]
+jaseci-labs/jaseci,1980,e1375548dabe600af2aaf780aa53faff7bce9c1b,1,False,[Formatter]: handle both SEMI and COMMA tokens in exit_import method (#2108)
+jaseci-labs/jaseci,2027,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,3,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,1989,7573e93196db4a5129b64ecd73e3dfe1bcf98462,14,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1984,7573e93196db4a5129b64ecd73e3dfe1bcf98462,16,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1985,7573e93196db4a5129b64ecd73e3dfe1bcf98462,21,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1987,7573e93196db4a5129b64ecd73e3dfe1bcf98462,8,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1952,cb84c95afb27c38a41e240e35d0561aeb0ef28b7,18,False,Merge pull request #1951 from jaseci-labs/printgraph
+jaseci-labs/jaseci,1952,a7045ad87e643cfc8451699267a5a1435e7d7dda,1,False,Merge pull request #2198 from jaseci-labs/move2mermaid
+jaseci-labs/jaseci,2029,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,13,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2031,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,4,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2031,b3737f64fc531ddf89a5111ae32c899470c080c0,1,False,nixed more weird subnodelists
+jaseci-labs/jaseci,2032,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,6,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2033,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,10,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2035,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,12,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2036,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,23,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2036,b3737f64fc531ddf89a5111ae32c899470c080c0,1,False,nixed more weird subnodelists
+jaseci-labs/jaseci,2036,e1375548dabe600af2aaf780aa53faff7bce9c1b,2,False,[Formatter]: handle both SEMI and COMMA tokens in exit_import method (#2108)
+jaseci-labs/jaseci,2046,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,15,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2047,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,8,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2049,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,10,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2050,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,4,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,2051,77cdecfad9c5f27b2607850f2aac80d5ebeae87f,6,False,Merge pull request #2026 from jaseci-labs/subnodelist_fix
+jaseci-labs/jaseci,1990,7573e93196db4a5129b64ecd73e3dfe1bcf98462,8,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1992,7573e93196db4a5129b64ecd73e3dfe1bcf98462,12,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1993,7573e93196db4a5129b64ecd73e3dfe1bcf98462,16,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1995,7573e93196db4a5129b64ecd73e3dfe1bcf98462,14,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1996,56c0373b0d6bfeaf1bbeca6ec9db45c1456c5bb4,1,True,Merge pull request #2005 from jaseci-labs/codex/change-decorators-type-to-sequence-expr]
+jaseci-labs/jaseci,1996,7573e93196db4a5129b64ecd73e3dfe1bcf98462,4,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1997,7573e93196db4a5129b64ecd73e3dfe1bcf98462,25,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1998,7573e93196db4a5129b64ecd73e3dfe1bcf98462,11,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1999,7573e93196db4a5129b64ecd73e3dfe1bcf98462,24,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1979,7573e93196db4a5129b64ecd73e3dfe1bcf98462,9,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+jaseci-labs/jaseci,1981,7573e93196db4a5129b64ecd73e3dfe1bcf98462,7,True,Merge pull request #1978 from jaseci-labs/codex/change-subnodelist-to-sequence-in-globalvars
+stanford-crfm/levanter,1018,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,9,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1051,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,17,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1047,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,17,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1067,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,15,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1067,34ed673a46faa36846dcb5219f667ec6b8141f22,1,False,Fix sequence assignment and revert revert revert (#1260)
+stanford-crfm/levanter,1067,9fde0781a1737e088535c392cf239aba5e1143e2,1,False,Add license header and authorship files (#1153)
+stanford-crfm/levanter,1023,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,10,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1026,1cb20cea3a0f22c3c22fc99a26af11f1609dc41a,2,False,Sliding Window Attention Mask and Attention Sinks (#1124)
+stanford-crfm/levanter,1049,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,39,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1049,3c5ce193aa2329b1e234485cf93982a0d76f334c,2,False,Batch inference generator (#1154)
+stanford-crfm/levanter,1049,7687b26f3411c1761271df15f420d5b0311471aa,1,False,Implement OpenAI compatible inference service. (#1159)
+stanford-crfm/levanter,1033,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,4,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1057,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,1,False,Slightly less ambiitious inference (#1148)
+stanford-crfm/levanter,1059,e5b6be6f1f360f2ca28a696bac2ff4ce8283c95f,3,False,Slightly less ambiitious inference (#1148)
+wizarrrr/wizarr,579,31005dcf874a465a1a7ee5c467e028dc4a07251e,1,False,Fix recent onboarding and media-server bugs (#1318)
+DogukanUrker/FlaskBlog,191,c0001b35b000c91c44a4d35c7591d4bc8a03907b,11,False,Merge pull request #195 from DogukanUrker/epic/daisyUI
+langbot-app/LangBot,1461,a7d2a6863942996788df0b1ba42218de6ccfa7e1,4,False,feat: add supports for testing llm models (#1454)
+Significant-Gravitas/AutoGPT,10064,3f6585f763825aee0881978a4523930fee78e585,14,True,feat(platform/blocks): add AI Image Editor Block powered by flux kontext (#10063)
+Significant-Gravitas/AutoGPT,9966,cddeb185a82d77b0e63e42ce52a41811df5bc12c,6,True,feat(blocks): Add Gmail Draft Reply Block (#10882)
+Significant-Gravitas/AutoGPT,9966,e50366726ceee123ba6143ae7797e0210fe499e4,3,True,feat(blocks/gmail): add Gmail thread blocks (#9965)
+Significant-Gravitas/AutoGPT,9968,e50366726ceee123ba6143ae7797e0210fe499e4,9,True,feat(blocks/gmail): add Gmail thread blocks (#9965)
+Significant-Gravitas/AutoGPT,10095,e50366726ceee123ba6143ae7797e0210fe499e4,1,True,feat(blocks/gmail): add Gmail thread blocks (#9965)
+wandb/weave,4552,b033ca6652177f186aa7bee6b2b3e2a8c72bf3fb,35,True,feat(weave): Fix call attribute mutability and allow summary edits (#4549)
+wandb/weave,4564,8b1c73ab2121004d47f61d86ebd5fbe35e2e4dfe,22,False,fix(weave): Streaming mode is broken for mistral endpoints (#4563)
+567-labs/instructor,1654,bccbd2a72e1a3dfabf7fb90fb8ad880648d05bc1,2,True,Add xAI provider (#1661)
+567-labs/instructor,1654,f4dd2771edc619c1df4a8f6093b4e7dcfcfad62b,25,True,feat: Add native caching support with AutoCache and RedisCache adapters (#1674)
+roboflow/inference,1303,800d8d20b7772109bc08c17499be1ae868c2f661,6,False,Merge pull request #1214 from roboflow/openai-apikey-passthrough
+AgentOps-AI/agentops,729,ef381d2a0132b8d53eb983544ee02adfb5f0db63,55,True,[RELEASE] `v0.4.0`  (#820)
+crewAIInc/crewAI,2335,d42e58e199c90cc78a4f34e15bd06103d83346a6,37,True,adding fingerprints (#2332)
+crewAIInc/crewAI,2342,d42e58e199c90cc78a4f34e15bd06103d83346a6,32,True,adding fingerprints (#2332)
+airbytehq/PyAirbyte,692,04bfd7a3414e01c1cf397197b17eeb2c71dc9053,16,True,"feat: add experimental MCP server to PyAirbyte, add secrets references and secrets hydration features (#696)"
+airbytehq/PyAirbyte,633,9de468a686b9dea2792997c9546e6bcaed2b14e9,3,False,chore: update pyproject.toml python requirement (#599)
+airbytehq/PyAirbyte,669,1b87bda1948d8a815498f949e3547854c63d2782,104,True,feat: add ability to override pk and cursor key values (#668)
+airbytehq/PyAirbyte,670,1b87bda1948d8a815498f949e3547854c63d2782,1,True,feat: add ability to override pk and cursor key values (#668)

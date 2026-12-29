@@ -269,6 +269,12 @@ def main():
     p.to_csv(Path(a.saida) / 'pouco_python.csv', index=False)
     if p.sai_na_sensibilidade.any():
         gerar(list(p[~p.sai_na_sensibilidade].projeto), str(Path(a.saida) / 'sem_pouco_python'))
+    sem = OUT / 'prs_nao_localizados_resumo.csv'
+    if sem.exists():
+        sem = pd.read_csv(sem)
+        fora = set(sem[sem.sai_na_sensibilidade].projeto)
+        if fora & set(nomes):
+            gerar([n for n in nomes if n not in fora], str(Path(a.saida) / 'sem_prs_sem_explicacao'))
     if AGI in nomes:
         gerar([n for n in nomes if n != AGI], str(Path(a.saida) / 'sem_agi'))
 

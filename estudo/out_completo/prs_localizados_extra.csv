@@ -1,0 +1,9 @@
+projeto,pr,agente,sha,criterio
+simonw/simonwillisonblog,536,OpenAI_Codex,ca05a711d6e130286ac24a39b5052ff251f0899d,merge_commit_sha
+microsoft/lisa,3868,Copilot,8d23161afc8bdc91a5570960166f3f2c344e22f4,merge_commit_sha + títulos dos commits (rebase)
+microsoft/lisa,3868,Copilot,6651b40450ececed208fa255828d6837b19669ad,merge_commit_sha + títulos dos commits (rebase)
+microsoft/lisa,3880,Copilot,8d6d369946ccef29c28b89780d222aaaf6d0274c,merge_commit_sha
+zenml-io/zenml,3527,Claude_Code,7ec8c6f2ec18957892191a31c589838a2c44fbe7,patch-id
+zenml-io/zenml,3531,Claude_Code,9b777beca5af02d36f538b46ed98e752a2bfe419,patch-id
+dropseed/plain,45,OpenAI_Codex,ec03d97e0853e3a2a211ae581388d158d4fc148e,patch-id
+onyx-dot-app/onyx,3710,Devin,f27979ef7fe8bba37c64a6623c82783fae28900b,merge_commit_sha

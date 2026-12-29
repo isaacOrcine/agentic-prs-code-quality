@@ -4,7 +4,7 @@ import re
 import pandas as pd
 
 from comum import (ADOCAO_MAXIMA, DATA, LIMITE_ARQUIVOS, MIN_COMMITS_ANTES, MIN_MESES_ANTES,
-                   MIN_MESES_OBSERVADOS, arvore_py, candidato, data_git, eh_py, git, gravar_json, head, meses_da_janela,
+                   MIN_MESES_OBSERVADOS, OUT, arvore_py, candidato, data_git, eh_py, git, gravar_json, head, meses_da_janela,
                    pasta, repo_para_historico)
 
 ERA_AGENTES = pd.Timestamp('2024-03-01', tz='UTC')
@@ -57,6 +57,12 @@ def atribuir(nome):
     shas_pr = pc.merge(prs[['id', 'agent']], left_on='pr_id', right_on='id')
     sha2agente = dict(zip(shas_pr.sha, shas_pr.agent))
 
+    # PRs localizados pela API (merge_commit_sha ou patch-id), gravados por investigar_prs.py
+    extra = OUT / 'prs_localizados_extra.csv'
+    extra = pd.read_csv(extra) if extra.exists() else pd.DataFrame(columns=['projeto', 'pr', 'agente', 'sha'])
+    extra = extra[extra.projeto == nome]
+    sha2extra = dict(zip(extra.sha, extra.agente))
+
     agente, fonte, assin = [], [], []
     for c in h.itertuples():
         a_sig = assinatura(c)
@@ -66,6 +72,8 @@ def atribuir(nome):
             agente.append(num2agente[n]); fonte.append('aidev')
         elif c.sha in sha2agente:
             agente.append(sha2agente[c.sha]); fonte.append('aidev')
+        elif c.sha in sha2extra:
+            agente.append(sha2extra[c.sha]); fonte.append('aidev')
         elif a_sig:
             agente.append(a_sig); fonte.append('assinatura')
         else:
@@ -76,7 +84,7 @@ def atribuir(nome):
     h.drop(columns='msg').to_csv(pasta(nome) / 'commits_atribuidos.csv', index=False)
 
     # PRs do AIDev não localizados no histórico (verificação do notebook 06)
-    achados = {numero_pr(t) for t in h[h.fonte == 'aidev'].titulo}
+    achados = {numero_pr(t) for t in h[(h.fonte == 'aidev') & ~h.sha.isin(sha2extra)].titulo} | set(extra.pr)
     shas_hist, faltam = set(h.sha), []
     for p in prs.itertuples():
         shas = pc[pc.pr_id == p.id].sha
